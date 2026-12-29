@@ -1,0 +1,4 @@
+work/*
+!work/raw/
+!work/spans.jsonl
+*.sqlite*

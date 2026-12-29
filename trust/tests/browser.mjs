@@ -1,0 +1,81 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+const base=process.env.SP_URL||'http://127.0.0.1:8814';
+const browser=await chromium.launch({channel:process.env.CHANNEL||'chrome',headless:true});
+const p=await browser.newPage({viewport:{width:1440,height:960},acceptDownloads:true});
+p.setDefaultTimeout(45000);
+const errors=[],journeys=[];
+p.on('pageerror',x=>errors.push(x.message));
+p.on('console',x=>{if(x.type()==='error')console.log('console',x.text().slice(0,200))});
+const click=async act=>p.locator('[data-act="'+act+'"]:visible').first().click();
+const shot=async name=>{await p.screenshot({path:'trust/screens/'+name+'.png',animations:'disabled'});journeys.push(name);console.log(name)};
+const wait=async selector=>p.locator(selector).first().waitFor();
+const visit=async (name,selector)=>{
+ await p.locator('nav [href="#'+name+'"]').click();
+ await wait(selector);
+ await p.waitForFunction(()=>!document.querySelector('.loading'));
+ assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),name+' overflow');
+};
+try{
+ await p.goto(base+'/');
+ await wait('h1');
+ console.log((await p.locator('body').innerText()).slice(0,360),errors);
+ await wait('.kpis');
+ await shot('overview');
+ await click('theme');
+ await shot('dark');
+ await click('theme');
+ await click('filters');await p.selectOption('select[name=status]','unsupported');await p.click('#filterform button.primary');
+ assert.equal((await p.locator('.kpi strong').first().innerText()),'3');
+ await click('reset');
+ await visit('claims','#search');
+ await p.fill('#search','2140222');
+ await p.locator('button.cell',{hasText:'Pack Quantity'}).click();await wait('#sourceText');
+ await p.locator('[data-ref="final"]').click();
+ assert.ok(await p.locator('mark').textContent());
+ await shot('evidence');await p.keyboard.press('Escape');
+ await p.fill('#search','nonesuch-not-a-product');await wait('.empty');
+ await click('reset');await click('next');await click('prev');
+ await visit('monitor','.timeline');
+ await shot('monitor');await p.locator('.timeline summary').first().click();await wait('.eventinfo');
+ await visit('recovery','.timeline .interrupted');
+ await visit('evaluations','.grade');await shot('evaluations');
+ await click('failure');await wait('.b-error');await click('glass');await wait('#sourceText');
+ assert.match(await p.locator('#drawer').innerText(),/non_food_context/);
+ assert.match(await p.locator('#drawer').innerText(),/SpecProof 1[\s\S]*Fashioned Anchor Fashioned/);
+ await shot('flavor');
+ await p.keyboard.press('Escape');
+ await visit('lab','#method');
+ await p.selectOption('#chooseRun','challenge');
+ await p.waitForSelector('text=Separate controlled stress test');
+ await p.selectOption('#method','guarded');await shot('lab');
+ await visit('api','pre');
+ await visit('playground','#verifyForm');
+ await click('example');
+ await shot('playground');
+ await click('preview');await wait('#preview pre');
+ await p.locator('#upload').setInputFiles({name:'bad.exe',mimeType:'application/octet-stream',buffer:Buffer.from('bad')});
+ await wait('#notice.bad');
+ await p.locator('#upload').setInputFiles({name:'item.txt',mimeType:'text/plain',buffer:Buffer.from('Brand - Toner - Blue\nYields up to 700 pages.')});
+ await p.waitForFunction(()=>document.querySelector('#f_title')?.value==='Brand - Toner - Blue');
+ await p.locator('#upload').setInputFiles({name:'item.json',mimeType:'application/json',buffer:Buffer.from('[{"id":"t1","input_title":"A product"}]')});
+ await wait('[data-act=clearBatch]');await click('clearBatch');
+ await click('regression');await wait('#sourceText');
+ assert.match(await p.locator('#drawer').innerText(),/Protected/);await shot('protected');
+ await p.keyboard.press('Escape');
+ await visit('overview','.kpis');
+ await p.selectOption('#chooseRun','natural');await wait('text=112 products in view');
+ await p.setViewportSize({width:390,height:844});
+ await p.waitForFunction(()=>!document.querySelector('#notice').textContent); await shot('mobile');
+ for(const [name,selector] of [['claims','#search'],['monitor','.timeline'],['evaluations','.grade'],['recovery','.timeline'],['lab','#method'],['api','pre'],['playground','#verifyForm']]){
+   await click('menu');await visit(name,selector)
+ }
+ assert.deepEqual(errors,[]);
+ console.log('All navigation and responsive checks passed.');
+ await writeFile('trust/docs/browser-test.json',JSON.stringify({when:new Date(),chrome:browser.version(),journeys,errors},null,2));
+}catch(err){
+ console.log('Failure',errors,(await p.locator('body').innerText()).slice(0,750));
+ await p.screenshot({path:'trust/state/browser-failure.png'});
+ throw err;
+}finally{await browser.close()}

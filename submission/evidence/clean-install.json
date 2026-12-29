@@ -1,0 +1,157 @@
+{
+  "ready": {
+    "ok": true,
+    "checks": {
+      "node": true,
+      "omega": true,
+      "models": true,
+      "evaluation": true,
+      "queue": true,
+      "database": true
+    }
+  },
+  "local_run": {
+    "started": 1798549066.2980616,
+    "worker": "ab5a0fadf36cb5026f253a51",
+    "receipt": "local_only",
+    "elapsed": 7.350323438644409,
+    "trace": "bc4e50a6b4174845bb1e0b8e6fb9112e",
+    "duplicates": 0,
+    "events": [
+      {
+        "at": 1798549066.2981973,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798549066.3432302,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798549066.3652992,
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "at": 1798549066.431042,
+        "step": "start",
+        "detail": "Omega PID 2972 \u00c2\u00b7 next input"
+      },
+      {
+        "at": 1798549069.7351677,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798549069.820227,
+        "step": "evidence",
+        "detail": "Retrieved 4 candidate spans from 1 product(s)"
+      },
+      {
+        "at": 1798549069.8322637,
+        "step": "extract",
+        "detail": "Finished extract for 1 product(s)"
+      },
+      {
+        "at": 1798549069.8459451,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798549069.8602316,
+        "step": "arbitration",
+        "detail": "0 disputed fields received model advice. 0 selective calls."
+      },
+      {
+        "at": 1798549069.8685641,
+        "step": "review",
+        "detail": "Finished review for 1 product(s)"
+      },
+      {
+        "at": 1798549069.8871968,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798549069.9071918,
+        "step": "conflict",
+        "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798549069.913226,
+        "step": "decision",
+        "detail": "4 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798549069.9206357,
+        "step": "repair",
+        "detail": "Finished repair for 1 product(s)"
+      },
+      {
+        "at": 1798549069.9350457,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798549069.9500837,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798549069.9563508,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 2972"
+      },
+      {
+        "at": 1798549069.989931,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798549070.0075798,
+        "step": "resume",
+        "detail": "Omega PID 22008 \u00c2\u00b7 next stage"
+      },
+      {
+        "at": 1798549073.4922912,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798549073.5040076,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798549073.5181484,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798549073.5737858,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798549073.5818367,
+        "step": "verify",
+        "detail": "Finished verify for 1 product(s)"
+      },
+      {
+        "at": 1798549073.5993793,
+        "step": "complete",
+        "detail": "Omega run workflow_run_43acd2ee-6be3-468d-99f1-af5af54404bf"
+      }
+    ],
+    "withdrawals": 1,
+    "held": [
+      "qa-xss"
+    ],
+    "errors": []
+  },
+  "tests": {
+    "browser": "Skip to content\nSpecProof\nWORKSPACE\nOverview\nPlayground\nClaim inspector\nAgent monitor\nRELIABILITY\nFuture AGI\nResearch lab\nRecovery\nINTEGRATE\nDeveloper API\nCatalog workspace\nLocal workstation\nWorkspace\nOverview\nRecorded\nLive\nVerification overview\n\nCompare raw Qwen and SpecProof against frozen labels.\n\nNew verification\nNatural listings\nStress tests\nWDC archive []\noverview\ndark\nevidence\nmonitor\nevaluations\nflavor\nlab\nplayground\nprotected\nmobile\nAll navigation and responsive checks passed.",
+    "live": "Live browser test passed ab5a0fadf36cb5026f253a51 {\n  Brand: 'Northfield',\n  'Color(s)': 'Cyan',\n  'Manufacturer Stock Number': null,\n  'Pack Quantity': '2-Pack',\n  'Page Yield': '450'\n} 1"
+  }
+}

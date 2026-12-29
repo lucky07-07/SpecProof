@@ -1,0 +1,21 @@
+services:
+  specproof:
+    build:
+      context: ..
+      dockerfile: trust/Dockerfile
+    ports:
+      - "127.0.0.1:8812:8812"
+    environment:
+      SPECPROOF_API_KEY: ${SPECPROOF_API_KEY:?Set a private workspace key}
+      SPECPROOF_ORIGIN: ${SPECPROOF_ORIGIN:-http://127.0.0.1:8812}
+      FI_API_KEY: ${FI_API_KEY:-}
+      FI_SECRET_KEY: ${FI_SECRET_KEY:-}
+    init: true
+    volumes:
+      - catalog:/var/lib/specproof
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  catalog: {}

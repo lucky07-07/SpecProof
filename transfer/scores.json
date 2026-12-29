@@ -1,0 +1,334 @@
+{
+  "utc": "2026-12-29T19:49:35.507337+00:00",
+  "source": "https://raw.githubusercontent.com/wbsg-uni-mannheim/SelfRefinement4ExtractGPT/6fbfdf3a64021db217127a234f107836c92a07e9/data/processed_datasets/oa-mine/",
+  "test_sha256": "36fa25fae436de9b36e41203aca1162e0b062d8da489045e60459877deb74f29",
+  "training_count": 715,
+  "category_maps": {
+    "Breakfast Cereal": [
+      "Grocery And Gourmet Food",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Flavor": "Flavor",
+        "Net content": "Size/Weight",
+        "Container": "Packing Type"
+      }
+    ],
+    "Coffee": [
+      "Grocery And Gourmet Food",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Flavor": "Flavor",
+        "Net content": "Size/Weight",
+        "Container type": "Packing Type"
+      }
+    ],
+    "Conditioner": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Volume": "Capacity"
+      }
+    ],
+    "Laundry Detergent": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Color": "Color(s)"
+      }
+    ],
+    "Safety Mask": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Color": "Color(s)",
+        "Material": "Material",
+        "Closure type": "Closure"
+      }
+    ],
+    "Shoes": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Color": "Color(s)",
+        "Material": "Material",
+        "Closure": "Closure"
+      }
+    ],
+    "Sunscreen": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Color": "Color(s)"
+      }
+    ],
+    "Tea": [
+      "Grocery And Gourmet Food",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Flavor": "Flavor",
+        "Net content": "Size/Weight",
+        "Container type": "Packing Type"
+      }
+    ],
+    "Toothbrush": [
+      "Office Products",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Color": "Color(s)",
+        "Material": "Material"
+      }
+    ],
+    "Vitamin": [
+      "Grocery And Gourmet Food",
+      {
+        "Brand": "Brand",
+        "Pack size": "Pack Quantity",
+        "Flavor": "Flavor",
+        "Net content": "Size/Weight"
+      }
+    ]
+  },
+  "native_accepted": 0,
+  "products": 60,
+  "projected_fields": 240,
+  "original_positive_fields": 301,
+  "selective_calls": 2,
+  "tokens": 286,
+  "status": {
+    "not_routed": 58,
+    "ok": 2
+  },
+  "advice_changed": 1,
+  "methods": {
+    "typed": {
+      "miss": 132,
+      "unquoted": 0,
+      "blank": 90,
+      "match": 9,
+      "wrong": 4,
+      "extra": 5,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.4125,
+      "present_accuracy": 0.06206896551724138,
+      "f1": 0.11042944785276074,
+      "original_positive_coverage": 0.029900332225913623,
+      "gained_by_specproof": 20,
+      "lost_by_specproof": 0
+    },
+    "guarded": {
+      "miss": 132,
+      "unquoted": 0,
+      "blank": 90,
+      "match": 9,
+      "wrong": 4,
+      "extra": 5,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.4125,
+      "present_accuracy": 0.06206896551724138,
+      "f1": 0.11042944785276074,
+      "original_positive_coverage": 0.029900332225913623,
+      "gained_by_specproof": 20,
+      "lost_by_specproof": 0
+    },
+    "original_rules": {
+      "miss": 123,
+      "unquoted": 0,
+      "blank": 79,
+      "match": 13,
+      "extra": 16,
+      "wrong": 9,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.38333333333333336,
+      "present_accuracy": 0.0896551724137931,
+      "f1": 0.14207650273224043,
+      "original_positive_coverage": 0.04318936877076412,
+      "gained_by_specproof": 17,
+      "lost_by_specproof": 1
+    },
+    "training_dictionary": {
+      "miss": 67,
+      "unquoted": 0,
+      "blank": 92,
+      "match": 63,
+      "wrong": 15,
+      "extra": 3,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.6458333333333334,
+      "present_accuracy": 0.43448275862068964,
+      "f1": 0.5575221238938053,
+      "original_positive_coverage": 0.20930232558139536,
+      "gained_by_specproof": 12,
+      "lost_by_specproof": 46
+    },
+    "dictionary_guarded": {
+      "miss": 63,
+      "unquoted": 0,
+      "blank": 87,
+      "match": 66,
+      "wrong": 16,
+      "extra": 8,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.6375,
+      "present_accuracy": 0.45517241379310347,
+      "f1": 0.5617021276595745,
+      "original_positive_coverage": 0.21926910299003322,
+      "gained_by_specproof": 9,
+      "lost_by_specproof": 46
+    },
+    "ranker": {
+      "miss": 98,
+      "unquoted": 0,
+      "blank": 75,
+      "match": 23,
+      "extra": 20,
+      "wrong": 24,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.4083333333333333,
+      "present_accuracy": 0.15862068965517243,
+      "f1": 0.2169811320754717,
+      "original_positive_coverage": 0.07641196013289037,
+      "gained_by_specproof": 8,
+      "lost_by_specproof": 2
+    },
+    "no_advice": {
+      "miss": 99,
+      "unquoted": 0,
+      "blank": 86,
+      "match": 29,
+      "wrong": 17,
+      "extra": 9,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.4791666666666667,
+      "present_accuracy": 0.2,
+      "f1": 0.29,
+      "original_positive_coverage": 0.09634551495016612,
+      "gained_by_specproof": 0,
+      "lost_by_specproof": 0
+    },
+    "specproof": {
+      "miss": 98,
+      "unquoted": 0,
+      "blank": 86,
+      "match": 29,
+      "wrong": 18,
+      "extra": 9,
+      "projected": 240,
+      "annotated": 145,
+      "accuracy": 0.4791666666666667,
+      "present_accuracy": 0.2,
+      "f1": 0.2885572139303483,
+      "original_positive_coverage": 0.09634551495016612,
+      "gained_by_specproof": 0,
+      "lost_by_specproof": 0
+    }
+  },
+  "ranker_changes": 38,
+  "staged": 60,
+  "duplicate_rows": 0,
+  "elapsed_seconds": 61.183767500013346,
+  "verified": 60,
+  "trace": "b72c3a6b1b054699a294949638ac3947",
+  "receipt": "local_only",
+  "events": [
+    {
+      "at": 1798573712.993809,
+      "step": "start",
+      "detail": "Omega PID 3180 · next input"
+    },
+    {
+      "at": 1798573731.2761588,
+      "step": "extract",
+      "detail": "Started extract"
+    },
+    {
+      "at": 1798573732.870843,
+      "step": "extract",
+      "detail": "Finished extract for 60 product(s)"
+    },
+    {
+      "at": 1798573732.8932998,
+      "step": "review",
+      "detail": "Started review"
+    },
+    {
+      "at": 1798573745.8767264,
+      "step": "review",
+      "detail": "Finished review for 60 product(s)"
+    },
+    {
+      "at": 1798573745.897283,
+      "step": "repair",
+      "detail": "Started repair"
+    },
+    {
+      "at": 1798573746.747722,
+      "step": "repair",
+      "detail": "Finished repair for 60 product(s)"
+    },
+    {
+      "at": 1798573746.7653666,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798573747.7214785,
+      "step": "stage",
+      "detail": "Finished stage for 60 product(s)"
+    },
+    {
+      "at": 1798573747.742664,
+      "step": "interrupted",
+      "detail": "Stopped Omega worker 3180"
+    },
+    {
+      "at": 1798573747.797697,
+      "step": "retry",
+      "detail": "Worker exited. Reloading last durable checkpoint."
+    },
+    {
+      "at": 1798573747.8216784,
+      "step": "resume",
+      "detail": "Omega PID 7952 · next stage"
+    },
+    {
+      "at": 1798573771.9721177,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798573772.201922,
+      "step": "stage",
+      "detail": "Finished stage for 60 product(s)"
+    },
+    {
+      "at": 1798573772.2241945,
+      "step": "verify",
+      "detail": "Started verify"
+    },
+    {
+      "at": 1798573774.0061097,
+      "step": "verify",
+      "detail": "Finished verify for 60 product(s)"
+    },
+    {
+      "at": 1798573774.0440583,
+      "step": "complete",
+      "detail": "Omega run workflow_run_bbfb3f64-1ebb-4939-9389-7398c8089442"
+    }
+  ],
+  "sealed": "68141ccf90068d6f4aa3296b445a6272fc8a288fb60e6a59dc2ffb965b0b819e"
+}

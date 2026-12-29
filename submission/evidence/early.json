@@ -1,0 +1,637 @@
+{
+  "run": {
+    "id": "e596da394513e7fe2b5e5a0a",
+    "created": 1798548812.2492049,
+    "kind": "live",
+    "state": "done",
+    "trace": "d04937fd2dc84ab090f25b93e890037a",
+    "receipt": "local_only",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798548812.2494848,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798548812.845247,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798548812.8630977,
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "at": 1798548812.8953004,
+        "step": "start",
+        "detail": "Omega PID 26676 \u00b7 next input"
+      },
+      {
+        "at": 1798548813.0061166,
+        "step": "control",
+        "detail": "Operator requested worker interruption"
+      },
+      {
+        "at": 1798548813.1267962,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 26676"
+      },
+      {
+        "at": 1798548813.1343026,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798548813.1496744,
+        "step": "start",
+        "detail": "Omega PID 25872 \u00b7 next input"
+      },
+      {
+        "at": 1798548816.4064698,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798548816.6120522,
+        "step": "evidence",
+        "detail": "Retrieved 36 candidate spans from 12 product(s)"
+      },
+      {
+        "at": 1798548816.6947703,
+        "step": "extract",
+        "detail": "Finished extract for 12 product(s)"
+      },
+      {
+        "at": 1798548816.706822,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798548816.8556552,
+        "step": "arbitration",
+        "detail": "0 disputed fields received model advice. 0 selective calls."
+      },
+      {
+        "at": 1798548816.861499,
+        "step": "review",
+        "detail": "Finished review for 12 product(s)"
+      },
+      {
+        "at": 1798548816.8830044,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798548817.0052469,
+        "step": "conflict",
+        "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798548817.011362,
+        "step": "decision",
+        "detail": "36 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798548817.0176275,
+        "step": "repair",
+        "detail": "Finished repair for 12 product(s)"
+      },
+      {
+        "at": 1798548817.0310285,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798548817.1620147,
+        "step": "stage",
+        "detail": "Finished stage for 12 product(s)"
+      },
+      {
+        "at": 1798548817.180882,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798548817.5590172,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798548817.5732038,
+        "step": "verify",
+        "detail": "Finished verify for 12 product(s)"
+      },
+      {
+        "at": 1798548817.5972354,
+        "step": "complete",
+        "detail": "Omega run workflow_run_836dbec7-27f5-4a6e-bf42-10e29b884f96"
+      }
+    ],
+    "count": 12,
+    "name": "Manual interruption challenge",
+    "model": "local",
+    "hosted": 0,
+    "crash": 0,
+    "attempts": 1,
+    "finished": 1798548817.6583478,
+    "failure": null,
+    "stop_requested": 0,
+    "mode": "live",
+    "dataset": "workspace",
+    "total": 12,
+    "verified_items": 12,
+    "duplicates": 0,
+    "withdrawals": 0
+  },
+  "products": [
+    {
+      "id": "c9e784ac-0",
+      "title": "Marlin - Toner 2-Pack - Cyan",
+      "description": "Yields up to 349 pages. Compatible with RX-6119.",
+      "output": {
+        "Page Yield": "349",
+        "Color(s)": "Cyan",
+        "Pack Quantity": "2-Pack"
+      },
+      "journal": [
+        {
+          "seq": 80,
+          "id": "c9e784ac-0",
+          "kind": "plan",
+          "at": 1798548817.0403836,
+          "prev": "",
+          "link": "55431a9ba57630b3a1aebf78661c3ed6bde01582129730ea1e316559f2b5f5be",
+          "reason": null
+        },
+        {
+          "seq": 81,
+          "id": "c9e784ac-0",
+          "kind": "decide",
+          "at": 1798548817.0404482,
+          "prev": "55431a9ba57630b3a1aebf78661c3ed6bde01582129730ea1e316559f2b5f5be",
+          "link": "73834bad04c8b9f8104b6692816cd36aba52185199a5d84dd307e1b680de9baa",
+          "reason": null
+        },
+        {
+          "seq": 82,
+          "id": "c9e784ac-0",
+          "kind": "commit",
+          "at": 1798548817.040681,
+          "prev": "73834bad04c8b9f8104b6692816cd36aba52185199a5d84dd307e1b680de9baa",
+          "link": "ee23f3334cb36df209517151f4c28ba2579df08b906bbb63fe7aa9400d073194",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-1",
+      "title": "Marlin - Toner 2-Pack - Yellow",
+      "description": "Yields up to 812 pages. Compatible with RX-6749.",
+      "output": {
+        "Page Yield": "812",
+        "Color(s)": "Yellow",
+        "Pack Quantity": "2-Pack"
+      },
+      "journal": [
+        {
+          "seq": 83,
+          "id": "c9e784ac-1",
+          "kind": "plan",
+          "at": 1798548817.0496101,
+          "prev": "",
+          "link": "6639c243733b02b7931b34dfe37b4ec837b468953df9392cb5deec5572ae5409",
+          "reason": null
+        },
+        {
+          "seq": 84,
+          "id": "c9e784ac-1",
+          "kind": "decide",
+          "at": 1798548817.0496757,
+          "prev": "6639c243733b02b7931b34dfe37b4ec837b468953df9392cb5deec5572ae5409",
+          "link": "0867b46ee7e0792ef3d3ec28c276673b36d31117f9ca92a7614592c075a52f3b",
+          "reason": null
+        },
+        {
+          "seq": 85,
+          "id": "c9e784ac-1",
+          "kind": "commit",
+          "at": 1798548817.0499082,
+          "prev": "0867b46ee7e0792ef3d3ec28c276673b36d31117f9ca92a7614592c075a52f3b",
+          "link": "9b5d540e72adfe459d02f8c3c0d016070644bd2dac93a9bd74ebfcb3b7398c64",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-2",
+      "title": "Marlin - Toner 4-Pack - Magenta",
+      "description": "Yields up to 758 pages. Compatible with RX-4616.",
+      "output": {
+        "Page Yield": "758",
+        "Color(s)": "Magenta",
+        "Pack Quantity": "4-Pack"
+      },
+      "journal": [
+        {
+          "seq": 86,
+          "id": "c9e784ac-2",
+          "kind": "plan",
+          "at": 1798548817.0586603,
+          "prev": "",
+          "link": "60296c2330211702a95c9da331d83cd34f200af26dde9d0b60ae1179b65abfa1",
+          "reason": null
+        },
+        {
+          "seq": 87,
+          "id": "c9e784ac-2",
+          "kind": "decide",
+          "at": 1798548817.058724,
+          "prev": "60296c2330211702a95c9da331d83cd34f200af26dde9d0b60ae1179b65abfa1",
+          "link": "2efb455bcf918fa3bb31a1d4dacbc484c19253ab5ee129c4e27946f050de357c",
+          "reason": null
+        },
+        {
+          "seq": 88,
+          "id": "c9e784ac-2",
+          "kind": "commit",
+          "at": 1798548817.058957,
+          "prev": "2efb455bcf918fa3bb31a1d4dacbc484c19253ab5ee129c4e27946f050de357c",
+          "link": "e9c8a0735a7a03939d386f993442e523ea183dad4995611b00e7413976053b8a",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-3",
+      "title": "Marlin - Toner 3-Pack - Yellow",
+      "description": "Yields up to 705 pages. Compatible with RX-4135.",
+      "output": {
+        "Page Yield": "705",
+        "Color(s)": "Yellow",
+        "Pack Quantity": "3-Pack"
+      },
+      "journal": [
+        {
+          "seq": 89,
+          "id": "c9e784ac-3",
+          "kind": "plan",
+          "at": 1798548817.0753405,
+          "prev": "",
+          "link": "247939dc0019a8800bfcb8f5f9e7c51920118c273d46a7ee48305e713516a694",
+          "reason": null
+        },
+        {
+          "seq": 90,
+          "id": "c9e784ac-3",
+          "kind": "decide",
+          "at": 1798548817.075405,
+          "prev": "247939dc0019a8800bfcb8f5f9e7c51920118c273d46a7ee48305e713516a694",
+          "link": "d999806d6ce024883e1d9b476a22fba778f512089335df697e7522d127a32f87",
+          "reason": null
+        },
+        {
+          "seq": 91,
+          "id": "c9e784ac-3",
+          "kind": "commit",
+          "at": 1798548817.0756721,
+          "prev": "d999806d6ce024883e1d9b476a22fba778f512089335df697e7522d127a32f87",
+          "link": "d2d7a77d8c56af251b295fbd095933bffd3d78ee398114be2199c123c86fccf6",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-4",
+      "title": "Marlin - Toner 6-Pack - Yellow",
+      "description": "Yields up to 437 pages. Compatible with RX-4462.",
+      "output": {
+        "Page Yield": "437",
+        "Color(s)": "Yellow",
+        "Pack Quantity": "6-Pack"
+      },
+      "journal": [
+        {
+          "seq": 92,
+          "id": "c9e784ac-4",
+          "kind": "plan",
+          "at": 1798548817.085121,
+          "prev": "",
+          "link": "e0b5a914fecd08f99c106e5771bd138ddc2d7e9407007ccc8a63c9f11ac699cf",
+          "reason": null
+        },
+        {
+          "seq": 93,
+          "id": "c9e784ac-4",
+          "kind": "decide",
+          "at": 1798548817.0851848,
+          "prev": "e0b5a914fecd08f99c106e5771bd138ddc2d7e9407007ccc8a63c9f11ac699cf",
+          "link": "fa23b28aa2d583a475b2acb73005000b6896e42f0bbec64e9ff4abe78d1f56f7",
+          "reason": null
+        },
+        {
+          "seq": 94,
+          "id": "c9e784ac-4",
+          "kind": "commit",
+          "at": 1798548817.0854175,
+          "prev": "fa23b28aa2d583a475b2acb73005000b6896e42f0bbec64e9ff4abe78d1f56f7",
+          "link": "de10885999a6f57844754da1eb5f63fa7fa6c5bd301aa5cb92b79b221f14b15a",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-5",
+      "title": "Marlin - Toner 2-Pack - Yellow",
+      "description": "Yields up to 972 pages. Compatible with RX-4684.",
+      "output": {
+        "Page Yield": "972",
+        "Color(s)": "Yellow",
+        "Pack Quantity": "2-Pack"
+      },
+      "journal": [
+        {
+          "seq": 95,
+          "id": "c9e784ac-5",
+          "kind": "plan",
+          "at": 1798548817.0953813,
+          "prev": "",
+          "link": "02e7d90fbcbd130c2c78f985dc91c0c5d6f724d79c2809a01fdd96ac6bccbc41",
+          "reason": null
+        },
+        {
+          "seq": 96,
+          "id": "c9e784ac-5",
+          "kind": "decide",
+          "at": 1798548817.095448,
+          "prev": "02e7d90fbcbd130c2c78f985dc91c0c5d6f724d79c2809a01fdd96ac6bccbc41",
+          "link": "2b5e7ee4432badfa9d15c74bc2078b864538d83c01ae6f17e712554ef56851ff",
+          "reason": null
+        },
+        {
+          "seq": 97,
+          "id": "c9e784ac-5",
+          "kind": "commit",
+          "at": 1798548817.0956776,
+          "prev": "2b5e7ee4432badfa9d15c74bc2078b864538d83c01ae6f17e712554ef56851ff",
+          "link": "dfa1065f68b85233facfec5ae6498daecf9e991622111f397379e3e364db6676",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-6",
+      "title": "Marlin - Toner 2-Pack - Magenta",
+      "description": "Yields up to 495 pages. Compatible with RX-2675.",
+      "output": {
+        "Page Yield": "495",
+        "Color(s)": "Magenta",
+        "Pack Quantity": "2-Pack"
+      },
+      "journal": [
+        {
+          "seq": 98,
+          "id": "c9e784ac-6",
+          "kind": "plan",
+          "at": 1798548817.1039972,
+          "prev": "",
+          "link": "526ac250e125b941a6a26d18a1bc5d4b45317ce5104b748514a08a2f387eea15",
+          "reason": null
+        },
+        {
+          "seq": 99,
+          "id": "c9e784ac-6",
+          "kind": "decide",
+          "at": 1798548817.1040633,
+          "prev": "526ac250e125b941a6a26d18a1bc5d4b45317ce5104b748514a08a2f387eea15",
+          "link": "10b9361f4f84f7e60d5139f134acb9694ab7f595892b9520e936f2875c0c02bc",
+          "reason": null
+        },
+        {
+          "seq": 100,
+          "id": "c9e784ac-6",
+          "kind": "commit",
+          "at": 1798548817.104295,
+          "prev": "10b9361f4f84f7e60d5139f134acb9694ab7f595892b9520e936f2875c0c02bc",
+          "link": "3b06122a158578f81ab3a4990c4f66abd95953cd6f66d3d0dcaf30f6094b0d79",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-7",
+      "title": "Marlin - Toner 6-Pack - Black",
+      "description": "Yields up to 755 pages. Compatible with RX-8635.",
+      "output": {
+        "Page Yield": "755",
+        "Color(s)": "Black",
+        "Pack Quantity": "6-Pack"
+      },
+      "journal": [
+        {
+          "seq": 101,
+          "id": "c9e784ac-7",
+          "kind": "plan",
+          "at": 1798548817.1123004,
+          "prev": "",
+          "link": "e7d1561ca438d1d181d6eeae18257284fa3a8a23981de8cf2ba1dd4006059838",
+          "reason": null
+        },
+        {
+          "seq": 102,
+          "id": "c9e784ac-7",
+          "kind": "decide",
+          "at": 1798548817.112366,
+          "prev": "e7d1561ca438d1d181d6eeae18257284fa3a8a23981de8cf2ba1dd4006059838",
+          "link": "3bfc012514ded3dfee98974fa87ce2f6162f87b45e562bf60b76d4eb8b84aa06",
+          "reason": null
+        },
+        {
+          "seq": 103,
+          "id": "c9e784ac-7",
+          "kind": "commit",
+          "at": 1798548817.1125977,
+          "prev": "3bfc012514ded3dfee98974fa87ce2f6162f87b45e562bf60b76d4eb8b84aa06",
+          "link": "e47fd994a413a0812e4d2b571adaf42e80d31c90c6dc197d11347fbdfe63cbe1",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-8",
+      "title": "Marlin - Toner 4-Pack - Yellow",
+      "description": "Yields up to 496 pages. Compatible with RX-9286.",
+      "output": {
+        "Page Yield": "496",
+        "Color(s)": "Yellow",
+        "Pack Quantity": "4-Pack"
+      },
+      "journal": [
+        {
+          "seq": 104,
+          "id": "c9e784ac-8",
+          "kind": "plan",
+          "at": 1798548817.1222816,
+          "prev": "",
+          "link": "8c9c735ec2ce101ab37651ee333898f829c9e4bf83e20206a506cbe8140c4b8e",
+          "reason": null
+        },
+        {
+          "seq": 105,
+          "id": "c9e784ac-8",
+          "kind": "decide",
+          "at": 1798548817.1223464,
+          "prev": "8c9c735ec2ce101ab37651ee333898f829c9e4bf83e20206a506cbe8140c4b8e",
+          "link": "57e32dfdd63f789dc48e2ba3c2c6ae1480414e3a9a7c7d4fdfad2e8645fee9fc",
+          "reason": null
+        },
+        {
+          "seq": 106,
+          "id": "c9e784ac-8",
+          "kind": "commit",
+          "at": 1798548817.1225817,
+          "prev": "57e32dfdd63f789dc48e2ba3c2c6ae1480414e3a9a7c7d4fdfad2e8645fee9fc",
+          "link": "f83a9f43f25e9b0771d462fa03e0144b0bb7a45e8ca6cf929cbf54701d7f69d3",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-9",
+      "title": "Marlin - Toner 4-Pack - Cyan",
+      "description": "Yields up to 921 pages. Compatible with RX-2201.",
+      "output": {
+        "Page Yield": "921",
+        "Color(s)": "Cyan",
+        "Pack Quantity": "4-Pack"
+      },
+      "journal": [
+        {
+          "seq": 107,
+          "id": "c9e784ac-9",
+          "kind": "plan",
+          "at": 1798548817.13111,
+          "prev": "",
+          "link": "3f437d21cc31b49374a7ffa3680bfe8fdc975ced312d924f3374b57f764fe017",
+          "reason": null
+        },
+        {
+          "seq": 108,
+          "id": "c9e784ac-9",
+          "kind": "decide",
+          "at": 1798548817.1311722,
+          "prev": "3f437d21cc31b49374a7ffa3680bfe8fdc975ced312d924f3374b57f764fe017",
+          "link": "7ffb37a4508ece0608ca6e704eb17513b196a191931004eeeecf89267abd8f04",
+          "reason": null
+        },
+        {
+          "seq": 109,
+          "id": "c9e784ac-9",
+          "kind": "commit",
+          "at": 1798548817.131398,
+          "prev": "7ffb37a4508ece0608ca6e704eb17513b196a191931004eeeecf89267abd8f04",
+          "link": "46d5ef17355352925b0562498c193a32a95b6e2b5e373cb80d374fad868fdc78",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-10",
+      "title": "Marlin - Toner 2-Pack - Black",
+      "description": "Yields up to 634 pages. Compatible with RX-2364.",
+      "output": {
+        "Page Yield": "634",
+        "Color(s)": "Black",
+        "Pack Quantity": "2-Pack"
+      },
+      "journal": [
+        {
+          "seq": 110,
+          "id": "c9e784ac-10",
+          "kind": "plan",
+          "at": 1798548817.1400778,
+          "prev": "",
+          "link": "3e5b8909e39203b1c3595cf66e2ff22dca369c0aba373b8991f533bd8080777e",
+          "reason": null
+        },
+        {
+          "seq": 111,
+          "id": "c9e784ac-10",
+          "kind": "decide",
+          "at": 1798548817.1401408,
+          "prev": "3e5b8909e39203b1c3595cf66e2ff22dca369c0aba373b8991f533bd8080777e",
+          "link": "c934f0a336a0942ce028abc0f439fc3c96b3e6235fcb8b786c2fb70cdbfb2fc8",
+          "reason": null
+        },
+        {
+          "seq": 112,
+          "id": "c9e784ac-10",
+          "kind": "commit",
+          "at": 1798548817.14037,
+          "prev": "c934f0a336a0942ce028abc0f439fc3c96b3e6235fcb8b786c2fb70cdbfb2fc8",
+          "link": "fb2fa7374bceac0ae7df26b81ac7b5c8f116a17e8d5e96a9043bd164843cf7a0",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    },
+    {
+      "id": "c9e784ac-11",
+      "title": "Marlin - Toner 4-Pack - Magenta",
+      "description": "Yields up to 745 pages. Compatible with RX-4889.",
+      "output": {
+        "Page Yield": "745",
+        "Color(s)": "Magenta",
+        "Pack Quantity": "4-Pack"
+      },
+      "journal": [
+        {
+          "seq": 113,
+          "id": "c9e784ac-11",
+          "kind": "plan",
+          "at": 1798548817.1524076,
+          "prev": "",
+          "link": "cd4166129b6bc81bbb79a6d7a4cd0fb1681d1663ac30e80df101293f4885c9be",
+          "reason": null
+        },
+        {
+          "seq": 114,
+          "id": "c9e784ac-11",
+          "kind": "decide",
+          "at": 1798548817.1524734,
+          "prev": "cd4166129b6bc81bbb79a6d7a4cd0fb1681d1663ac30e80df101293f4885c9be",
+          "link": "84b406a7b4781b97ee1b2e7600d9e586a2a28d158dd6190534da86631812b226",
+          "reason": null
+        },
+        {
+          "seq": 115,
+          "id": "c9e784ac-11",
+          "kind": "commit",
+          "at": 1798548817.152701,
+          "prev": "84b406a7b4781b97ee1b2e7600d9e586a2a28d158dd6190534da86631812b226",
+          "link": "d1cf9a2f0e8e4f8f98232060d1bf7ccc28e15ec83bbe9ed40f78ff5659828602",
+          "reason": null
+        }
+      ],
+      "readback": 1.0
+    }
+  ]
+}

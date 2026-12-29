@@ -1,0 +1,140 @@
+{
+  "started": 1798574486.9141572,
+  "worker": "25bd8f9367f2f3a9fa1f1360",
+  "receipt": "local_only",
+  "elapsed": 24.753936052322388,
+  "trace": "4069f0327ff94bbd9f0311209b0e6139",
+  "duplicates": 0,
+  "events": [
+    {
+      "at": 1798574486.9144204,
+      "step": "queue",
+      "detail": "Saved source revision and requested fields"
+    },
+    {
+      "at": 1798574491.2778533,
+      "step": "prepare",
+      "detail": "Loading the extraction engine and evaluation SDK"
+    },
+    {
+      "at": 1798574491.3050168,
+      "step": "ready",
+      "detail": "Model and evaluation engine ready"
+    },
+    {
+      "at": 1798574491.4609256,
+      "step": "start",
+      "detail": "Omega PID 21852 · next input"
+    },
+    {
+      "at": 1798574500.5843751,
+      "step": "extract",
+      "detail": "Started extract"
+    },
+    {
+      "at": 1798574500.6859584,
+      "step": "evidence",
+      "detail": "Retrieved 4 candidate spans from 1 product(s)"
+    },
+    {
+      "at": 1798574500.7858243,
+      "step": "extract",
+      "detail": "Finished extract for 1 product(s)"
+    },
+    {
+      "at": 1798574500.8150003,
+      "step": "review",
+      "detail": "Started review"
+    },
+    {
+      "at": 1798574500.9135447,
+      "step": "arbitration",
+      "detail": "0 disputed fields received model advice. 0 selective calls."
+    },
+    {
+      "at": 1798574500.993199,
+      "step": "review",
+      "detail": "Finished review for 1 product(s)"
+    },
+    {
+      "at": 1798574501.030684,
+      "step": "repair",
+      "detail": "Started repair"
+    },
+    {
+      "at": 1798574501.0901132,
+      "step": "conflict",
+      "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
+    },
+    {
+      "at": 1798574501.099959,
+      "step": "decision",
+      "detail": "4 accepted, 0 replacements rejected, 0 rolled back"
+    },
+    {
+      "at": 1798574501.2961702,
+      "step": "repair",
+      "detail": "Finished repair for 1 product(s)"
+    },
+    {
+      "at": 1798574501.3379035,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798574501.4092054,
+      "step": "stage",
+      "detail": "Finished stage for 1 product(s)"
+    },
+    {
+      "at": 1798574501.4199226,
+      "step": "interrupted",
+      "detail": "Stopped Omega worker 21852"
+    },
+    {
+      "at": 1798574501.5385606,
+      "step": "retry",
+      "detail": "Worker exited. Reloading last durable checkpoint."
+    },
+    {
+      "at": 1798574501.6145973,
+      "step": "resume",
+      "detail": "Omega PID 9756 · next stage"
+    },
+    {
+      "at": 1798574511.1170368,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798574511.2137442,
+      "step": "stage",
+      "detail": "Finished stage for 1 product(s)"
+    },
+    {
+      "at": 1798574511.2508116,
+      "step": "verify",
+      "detail": "Started verify"
+    },
+    {
+      "at": 1798574511.3840382,
+      "step": "readback",
+      "detail": "Readback, source and schema checks passed for every item"
+    },
+    {
+      "at": 1798574511.393342,
+      "step": "verify",
+      "detail": "Finished verify for 1 product(s)"
+    },
+    {
+      "at": 1798574511.4332588,
+      "step": "complete",
+      "detail": "Omega run workflow_run_959f83f8-3020-4556-b7df-55a7468b019c"
+    }
+  ],
+  "withdrawals": 1,
+  "held": [
+    "qa-xss"
+  ],
+  "errors": []
+}

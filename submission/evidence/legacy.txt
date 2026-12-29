@@ -1,0 +1,12 @@
+test_invalid_input (test_specproof.Tests.test_invalid_input) ... ok
+test_no_labels_in_prompt (test_specproof.Tests.test_no_labels_in_prompt) ... ok
+test_real_pilot (test_specproof.Tests.test_real_pilot) ... ok
+test_role (test_specproof.Tests.test_role) ... ok
+test_scorer (test_specproof.Tests.test_scorer) ... ok
+test_staging (test_specproof.Tests.test_staging) ... ok
+test_unchanged_totals_hide_losses (test_specproof.Tests.test_unchanged_totals_hide_losses) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 8.767s
+
+OK

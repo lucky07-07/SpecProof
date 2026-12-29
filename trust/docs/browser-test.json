@@ -1,0 +1,17 @@
+{
+  "when": "2026-12-29T20:00:26.028Z",
+  "chrome": "159.0.8154.113",
+  "journeys": [
+    "overview",
+    "dark",
+    "evidence",
+    "monitor",
+    "evaluations",
+    "flavor",
+    "lab",
+    "playground",
+    "protected",
+    "mobile"
+  ],
+  "errors": []
+}

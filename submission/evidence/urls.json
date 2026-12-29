@@ -1,0 +1,86 @@
+{
+  "checked": "2026-12-29T18:28:53.506149+05:30",
+  "urls": {
+    "https://docs.futureagi.com/docs/evaluation/builtin/groundedness": {
+      "http": 200,
+      "final": "https://docs.futureagi.com/docs/evaluation/builtin/groundedness",
+      "title": "Groundedness · Evaluation | Future AGI Docs"
+    },
+    "https://docs.futureagi.com/docs/omega/concepts/workflow-execution/": {
+      "http": 200,
+      "final": "https://docs.futureagi.com/docs/omega/concepts/workflow-execution/",
+      "title": "Workflow execution · Guides | Omega | Future AGI Docs"
+    },
+    "https://docs.futureagi.com/docs/sdk/evals/evaluate/": {
+      "http": 200,
+      "final": "https://docs.futureagi.com/docs/sdk/evals/evaluate/",
+      "title": "Running Evaluations: Future AGI SDK evaluate() Reference · SDK reference | Future AGI Docs"
+    },
+    "https://docs.futureagi.com/docs/sdk/evals/metrics/": {
+      "http": 200,
+      "final": "https://docs.futureagi.com/docs/sdk/evals/metrics/",
+      "title": "Metrics Reference: 72 Local Evaluation Metrics SDK · SDK reference | Future AGI Docs"
+    },
+    "https://github.com/BestBuyAPIs/open-data-set": {
+      "title": "GitHub - BestBuyAPIs/open-data-set · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/BestBuyAPIs/open-data-set",
+      "http": 200
+    },
+    "https://github.com/future-agi/future-agi": {
+      "title": "GitHub - future-agi/future-agi: Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0. · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/future-agi/future-agi",
+      "http": 200
+    },
+    "https://github.com/future-agi/omega": {
+      "title": "GitHub - future-agi/omega: Next-generation open-source framework for long-running, self-improving autonomous AI agents and agent teams (Apache-2.0) · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/future-agi/omega",
+      "http": 200
+    },
+    "https://github.com/future-agi/traceAI": {
+      "title": "GitHub - future-agi/traceAI: Open Source AI Tracing Framework built on Opentelemetry for AI Applications and Frameworks · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/future-agi/traceAI",
+      "http": 200
+    },
+    "https://github.com/wbsg-uni-mannheim/wdc-pave": {
+      "title": "GitHub - wbsg-uni-mannheim/wdc-pave: Web Data Commons - Using LLMs for Product Attribute Value Extraction and Normalization · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/wbsg-uni-mannheim/wdc-pave",
+      "http": 200
+    },
+    "https://github.com/wbsg-uni-mannheim/wdc-pave/tree/main/data/processed_datasets/wdc_with_all_attributes": {
+      "title": "wdc-pave/data/processed_datasets/wdc_with_all_attributes at main · wbsg-uni-mannheim/wdc-pave · GitHub",
+      "client": "Windows HTTPS retry",
+      "final": "https://github.com/wbsg-uni-mannheim/wdc-pave/tree/main/data/processed_datasets/wdc_with_all_attributes",
+      "http": 200
+    },
+    "https://ollama.com/": {
+      "http": 200,
+      "final": "https://ollama.com/",
+      "title": "Ollama · Ready for work"
+    },
+    "https://spaces.geekroom.co.in/dashboard": {
+      "http": 200,
+      "final": "https://spaces.geekroom.co.in/auth?redirect=%2Fdashboard",
+      "title": "Sign In | Spaces"
+    },
+    "https://spaces.geekroom.co.in/hackathons/future-agi-hacks": {
+      "http": 200,
+      "final": "https://spaces.geekroom.co.in/hackathons/future-agi-hacks",
+      "title": "Future AGI Hacks: Online Global Hackathon, Dec 15 - Jan 16 | Spaces"
+    },
+    "https://spaces.geekroom.co.in/images/programs/future-agi-hacks/participant-guide.pdf": {
+      "http": 200,
+      "final": "https://d4808twzxm8g1.cloudfront.net/site/spaces/images/programs/future-agi-hacks/participant-guide.pdf",
+      "title": null
+    },
+    "https://webdatacommons.org/structureddata/wdc-pave/": {
+      "http": 200,
+      "final": "https://webdatacommons.org/structureddata/wdc-pave/",
+      "title": "Web Data Commons Product Attribute-Value Extraction Benchmark (WDC PAVE)"
+    }
+  }
+}

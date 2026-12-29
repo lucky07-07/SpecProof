@@ -1,0 +1,155 @@
+{
+  "natural": {
+    "precision": 0.9964286,
+    "recall": 0.9554795,
+    "f1": 0.9755245,
+    "unsupported_rate": 0.0037313,
+    "coverage": 0.5,
+    "correct": 279,
+    "unsupported": 1,
+    "different": 0,
+    "missed": 13,
+    "blank": 267,
+    "abstention": 0.5,
+    "perfect": 99,
+    "any_additions": 1,
+    "paired": {
+      "retained": 279,
+      "lost": 0,
+      "gained": 1,
+      "new_unsupported": 2,
+      "perfect": {
+        "loss": 2,
+        "gain": 1,
+        "p": 1.0,
+        "p_holm": 1
+      },
+      "clean": {
+        "loss": 2,
+        "gain": 0,
+        "p": 0.5,
+        "p_holm": 0.5
+      },
+      "ci95": {
+        "f1": [
+          -0.0069841,
+          0.0037476
+        ],
+        "recall": [
+          0.0,
+          0.0105634
+        ],
+        "unsupported_rate": [
+          0.0,
+          0.019084
+        ]
+      }
+    },
+    "summed_ms": 136.19350000226405,
+    "calls": 0,
+    "tokens": 0,
+    "post_hoc": true
+  },
+  "challenge": {
+    "precision": 0.9903846,
+    "recall": 0.8728814,
+    "f1": 0.9279279,
+    "unsupported_rate": 0.0081967,
+    "coverage": 0.4333333,
+    "correct": 103,
+    "unsupported": 1,
+    "different": 0,
+    "missed": 15,
+    "blank": 121,
+    "abstention": 0.5666667,
+    "perfect": 34,
+    "any_additions": 1,
+    "paired": {
+      "retained": 103,
+      "lost": 0,
+      "gained": 1,
+      "new_unsupported": 0,
+      "perfect": {
+        "loss": 0,
+        "gain": 1,
+        "p": 1.0,
+        "p_holm": 1
+      },
+      "clean": {
+        "loss": 0,
+        "gain": 0,
+        "p": 1.0,
+        "p_holm": 1
+      },
+      "ci95": {
+        "f1": [
+          0.0,
+          0.0146862
+        ],
+        "recall": [
+          0.0,
+          0.0258621
+        ],
+        "unsupported_rate": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "summed_ms": 66.56979999388568,
+    "calls": 0,
+    "tokens": 0,
+    "post_hoc": true
+  },
+  "retrospective": {
+    "precision": 0.59375,
+    "recall": 0.0164573,
+    "f1": 0.032027,
+    "unsupported_rate": 0.0006337,
+    "coverage": 0.0117109,
+    "correct": 38,
+    "unsupported": 2,
+    "different": 24,
+    "missed": 2247,
+    "blank": 3154,
+    "abstention": 0.9882891,
+    "perfect": 0,
+    "any_additions": 2,
+    "paired": {
+      "retained": 38,
+      "lost": 0,
+      "gained": 1838,
+      "new_unsupported": 30,
+      "perfect": {
+        "loss": 0,
+        "gain": 127,
+        "p": 1.1754943508222875e-38,
+        "p_holm": 1.1754943508222875e-38
+      },
+      "clean": {
+        "loss": 28,
+        "gain": 0,
+        "p": 7.450580596923828e-09,
+        "p_holm": 7.450580596923828e-09
+      },
+      "ci95": {
+        "f1": [
+          0.816533,
+          0.8554621
+        ],
+        "recall": [
+          0.7745937,
+          0.8178328
+        ],
+        "unsupported_rate": [
+          0.006211,
+          0.0131449
+        ]
+      }
+    },
+    "summed_ms": 149.54329999454785,
+    "calls": 0,
+    "tokens": 0,
+    "post_hoc": true
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-29T19:57:20.150Z",
+  "keyboard": "skip, open, dismiss",
+  "results": [
+    {
+      "theme": "light",
+      "route": "overview",
+      "passed": 24,
+      "manual": 2,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "claims",
+      "passed": 25,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "monitor",
+      "passed": 23,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "recovery",
+      "passed": 25,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "evaluations",
+      "passed": 22,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "lab",
+      "passed": 24,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "api",
+      "passed": 24,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "guide",
+      "passed": 21,
+      "manual": 0,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "impact",
+      "passed": 24,
+      "manual": 0,
+      "violations": []
+    },
+    {
+      "theme": "light",
+      "route": "playground",
+      "passed": 24,
+      "manual": 2,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "overview",
+      "passed": 24,
+      "manual": 2,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "claims",
+      "passed": 25,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "monitor",
+      "passed": 23,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "recovery",
+      "passed": 25,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "evaluations",
+      "passed": 22,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "lab",
+      "passed": 24,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "api",
+      "passed": 24,
+      "manual": 1,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "guide",
+      "passed": 21,
+      "manual": 0,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "impact",
+      "passed": 24,
+      "manual": 0,
+      "violations": []
+    },
+    {
+      "theme": "dark",
+      "route": "playground",
+      "passed": 24,
+      "manual": 2,
+      "violations": []
+    }
+  ]
+}

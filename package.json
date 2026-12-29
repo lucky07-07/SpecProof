@@ -1,0 +1,14 @@
+{
+  "name": "specproof",
+  "private": true,
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.15.3"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

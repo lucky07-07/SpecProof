@@ -1,0 +1,2296 @@
+{
+  "n": 354,
+  "fields": 5465,
+  "methods": {
+    "rules": {
+      "precision": 0.7621212,
+      "recall": 0.6535297,
+      "f1": 0.7036605,
+      "unsupported_rate": 0.0440431,
+      "coverage": 0.3623056,
+      "correct": 1509,
+      "unsupported": 139,
+      "different": 332,
+      "missed": 468,
+      "blank": 3017,
+      "abstention": 0.6376944,
+      "perfect": 66,
+      "any_additions": 89,
+      "paired": {
+        "retained": 1424,
+        "lost": 85,
+        "gained": 452,
+        "new_unsupported": 20,
+        "perfect": {
+          "loss": 11,
+          "gain": 72,
+          "p": 3.918121146030225e-12,
+          "p_holm": 3.5263090314272026e-11
+        },
+        "clean": {
+          "loss": 14,
+          "gain": 73,
+          "p": 8.584489517282405e-11,
+          "p_holm": 9.442938469010645e-10
+        },
+        "ci95": {
+          "f1": [
+            0.1470209,
+            0.1825231
+          ],
+          "recall": [
+            0.1387386,
+            0.179771
+          ],
+          "unsupported_rate": [
+            -0.0422889,
+            -0.0256246
+          ]
+        }
+      }
+    },
+    "sequence": {
+      "precision": 0.9144231,
+      "recall": 0.8237332,
+      "f1": 0.8667122,
+      "unsupported_rate": 0.0126743,
+      "coverage": 0.3806038,
+      "correct": 1902,
+      "unsupported": 40,
+      "different": 138,
+      "missed": 269,
+      "blank": 3116,
+      "abstention": 0.6193962,
+      "perfect": 134,
+      "any_additions": 35,
+      "paired": {
+        "retained": 1856,
+        "lost": 46,
+        "gained": 20,
+        "new_unsupported": 2,
+        "perfect": {
+          "loss": 12,
+          "gain": 5,
+          "p": 0.143463134765625,
+          "p_holm": 0.86077880859375
+        },
+        "clean": {
+          "loss": 2,
+          "gain": 7,
+          "p": 0.1796875,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.0048773,
+            0.0080095
+          ],
+          "recall": [
+            -0.0185521,
+            -0.0038411
+          ],
+          "unsupported_rate": [
+            -0.0047786,
+            -0.0006217
+          ]
+        }
+      }
+    },
+    "reranked": {
+      "precision": 0.9174964,
+      "recall": 0.8380251,
+      "f1": 0.875962,
+      "unsupported_rate": 0.0174271,
+      "coverage": 0.3859103,
+      "correct": 1935,
+      "unsupported": 55,
+      "different": 119,
+      "missed": 255,
+      "blank": 3101,
+      "abstention": 0.6140897,
+      "perfect": 145,
+      "any_additions": 48,
+      "paired": {
+        "retained": 1866,
+        "lost": 69,
+        "gained": 10,
+        "new_unsupported": 2,
+        "perfect": {
+          "loss": 21,
+          "gain": 3,
+          "p": 0.0002771615982055664,
+          "p_holm": 0.0019401311874389648
+        },
+        "clean": {
+          "loss": 1,
+          "gain": 19,
+          "p": 4.00543212890625e-05,
+          "p_holm": 0.0002803802490234375
+        },
+        "ci95": {
+          "f1": [
+            -0.0134059,
+            -0.0022597
+          ],
+          "recall": [
+            -0.033204,
+            -0.017927
+          ],
+          "unsupported_rate": [
+            -0.0106452,
+            -0.0042042
+          ]
+        }
+      }
+    },
+    "qwen": {
+      "precision": 0.6402511,
+      "recall": 0.7067995,
+      "f1": 0.6718814,
+      "unsupported_rate": 0.1295944,
+      "coverage": 0.4664227,
+      "correct": 1632,
+      "unsupported": 409,
+      "different": 508,
+      "missed": 169,
+      "blank": 2747,
+      "abstention": 0.5335773,
+      "perfect": 53,
+      "any_additions": 215,
+      "paired": {
+        "retained": 1404,
+        "lost": 228,
+        "gained": 472,
+        "new_unsupported": 20,
+        "perfect": {
+          "loss": 19,
+          "gain": 93,
+          "p": 6.748136083040859e-13,
+          "p_holm": 7.422949691344946e-12
+        },
+        "clean": {
+          "loss": 5,
+          "gain": 190,
+          "p": 9.123992475242546e-50,
+          "p_holm": 1.186119021781531e-48
+        },
+        "ci95": {
+          "f1": [
+            0.1733356,
+            0.2200139
+          ],
+          "recall": [
+            0.0803645,
+            0.1319215
+          ],
+          "unsupported_rate": [
+            -0.1331679,
+            -0.1056517
+          ]
+        }
+      }
+    },
+    "literal": {
+      "precision": 0.6477363,
+      "recall": 0.7063664,
+      "f1": 0.6757821,
+      "unsupported_rate": 0.1289607,
+      "coverage": 0.4607502,
+      "correct": 1631,
+      "unsupported": 407,
+      "different": 480,
+      "missed": 198,
+      "blank": 2749,
+      "abstention": 0.5392498,
+      "perfect": 53,
+      "any_additions": 214,
+      "paired": {
+        "retained": 1404,
+        "lost": 227,
+        "gained": 472,
+        "new_unsupported": 20,
+        "perfect": {
+          "loss": 19,
+          "gain": 93,
+          "p": 6.748136083040859e-13,
+          "p_holm": 7.422949691344946e-12
+        },
+        "clean": {
+          "loss": 5,
+          "gain": 189,
+          "p": 1.778257560662649e-49,
+          "p_holm": 2.1339090727951788e-48
+        },
+        "ci95": {
+          "f1": [
+            0.1699073,
+            0.2159888
+          ],
+          "recall": [
+            0.0807735,
+            0.132442
+          ],
+          "unsupported_rate": [
+            -0.1325569,
+            -0.1050846
+          ]
+        }
+      }
+    },
+    "review": {
+      "precision": 0.7683353,
+      "recall": 0.5716761,
+      "f1": 0.6555749,
+      "unsupported_rate": 0.0323194,
+      "coverage": 0.3143641,
+      "correct": 1320,
+      "unsupported": 102,
+      "different": 296,
+      "missed": 693,
+      "blank": 3054,
+      "abstention": 0.6856359,
+      "perfect": 27,
+      "any_additions": 86,
+      "paired": {
+        "retained": 1162,
+        "lost": 158,
+        "gained": 714,
+        "new_unsupported": 29,
+        "perfect": {
+          "loss": 9,
+          "gain": 109,
+          "p": 5.85515720264212e-23,
+          "p_holm": 7.026188643170544e-22
+        },
+        "clean": {
+          "loss": 19,
+          "gain": 75,
+          "p": 4.8181440754468005e-09,
+          "p_holm": 4.8181440754468003e-08
+        },
+        "ci95": {
+          "f1": [
+            0.1896927,
+            0.2363327
+          ],
+          "recall": [
+            0.2152224,
+            0.2670903
+          ],
+          "unsupported_rate": [
+            -0.0292142,
+            -0.0150468
+          ]
+        }
+      }
+    },
+    "specproof": {
+      "precision": 0.9031521,
+      "recall": 0.8562148,
+      "f1": 0.8790574,
+      "unsupported_rate": 0.017744,
+      "coverage": 0.4005489,
+      "correct": 1977,
+      "unsupported": 56,
+      "different": 156,
+      "missed": 176,
+      "blank": 3100,
+      "abstention": 0.5994511,
+      "perfect": 159,
+      "any_additions": 49,
+      "paired": {
+        "retained": 1867,
+        "lost": 110,
+        "gained": 9,
+        "new_unsupported": 2,
+        "perfect": {
+          "loss": 35,
+          "gain": 3,
+          "p": 6.677873898297548e-08,
+          "p_holm": 5.342299118638039e-07
+        },
+        "clean": {
+          "loss": 1,
+          "gain": 20,
+          "p": 2.09808349609375e-05,
+          "p_holm": 0.0001678466796875
+        },
+        "ci95": {
+          "f1": [
+            -0.0173609,
+            -0.0044727
+          ],
+          "recall": [
+            -0.0524692,
+            -0.0349531
+          ],
+          "unsupported_rate": [
+            -0.0111492,
+            -0.0044039
+          ]
+        }
+      }
+    },
+    "consensus": {
+      "precision": 0.9319424,
+      "recall": 0.8124729,
+      "f1": 0.8681166,
+      "unsupported_rate": 0.0101394,
+      "coverage": 0.368344,
+      "correct": 1876,
+      "unsupported": 32,
+      "different": 105,
+      "missed": 328,
+      "blank": 3124,
+      "abstention": 0.631656,
+      "perfect": 127,
+      "any_additions": 30
+    },
+    "no_llm": {
+      "precision": 0.9312749,
+      "recall": 0.8098744,
+      "f1": 0.8663424,
+      "unsupported_rate": 0.0104563,
+      "coverage": 0.3674291,
+      "correct": 1870,
+      "unsupported": 33,
+      "different": 105,
+      "missed": 334,
+      "blank": 3123,
+      "abstention": 0.6325709,
+      "perfect": 127,
+      "any_additions": 31,
+      "paired": {
+        "retained": 1868,
+        "lost": 2,
+        "gained": 8,
+        "new_unsupported": 0,
+        "perfect": {
+          "loss": 0,
+          "gain": 0,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "clean": {
+          "loss": 0,
+          "gain": 1,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.000262,
+            0.0038928
+          ],
+          "recall": [
+            0.0,
+            0.0053476
+          ],
+          "unsupported_rate": [
+            -0.0009801,
+            0.0
+          ]
+        }
+      }
+    },
+    "no_lock": {
+      "precision": 0.9325337,
+      "recall": 0.8081421,
+      "f1": 0.8658933,
+      "unsupported_rate": 0.0101394,
+      "coverage": 0.3661482,
+      "correct": 1866,
+      "unsupported": 32,
+      "different": 103,
+      "missed": 340,
+      "blank": 3124,
+      "abstention": 0.6338518,
+      "perfect": 125,
+      "any_additions": 30,
+      "paired": {
+        "retained": 1865,
+        "lost": 1,
+        "gained": 11,
+        "new_unsupported": 0,
+        "perfect": {
+          "loss": 0,
+          "gain": 2,
+          "p": 0.5,
+          "p_holm": 1
+        },
+        "clean": {
+          "loss": 0,
+          "gain": 0,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.0004784,
+            0.0051457
+          ],
+          "recall": [
+            0.0016964,
+            0.0074564
+          ],
+          "unsupported_rate": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "no_semantics": {
+      "precision": 0.9302326,
+      "recall": 0.8142053,
+      "f1": 0.8683603,
+      "unsupported_rate": 0.01109,
+      "coverage": 0.3698079,
+      "correct": 1880,
+      "unsupported": 35,
+      "different": 106,
+      "missed": 323,
+      "blank": 3121,
+      "abstention": 0.6301921,
+      "perfect": 127,
+      "any_additions": 32,
+      "paired": {
+        "retained": 1876,
+        "lost": 4,
+        "gained": 0,
+        "new_unsupported": 0,
+        "perfect": {
+          "loss": 0,
+          "gain": 0,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "clean": {
+          "loss": 0,
+          "gain": 2,
+          "p": 0.5,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.0013949,
+            0.0008241
+          ],
+          "recall": [
+            -0.003529,
+            -0.0004234
+          ],
+          "unsupported_rate": [
+            -0.0022089,
+            0.0
+          ]
+        }
+      }
+    },
+    "no_calibration": {
+      "precision": 0.9322118,
+      "recall": 0.8159376,
+      "f1": 0.8702079,
+      "unsupported_rate": 0.0101394,
+      "coverage": 0.3698079,
+      "correct": 1884,
+      "unsupported": 32,
+      "different": 105,
+      "missed": 320,
+      "blank": 3124,
+      "abstention": 0.6301921,
+      "perfect": 128,
+      "any_additions": 30,
+      "paired": {
+        "retained": 1876,
+        "lost": 8,
+        "gained": 0,
+        "new_unsupported": 0,
+        "perfect": {
+          "loss": 1,
+          "gain": 0,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "clean": {
+          "loss": 0,
+          "gain": 0,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.0036184,
+            -0.0007827
+          ],
+          "recall": [
+            -0.0059983,
+            -0.0013015
+          ],
+          "unsupported_rate": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "no_typed": {
+      "precision": 0.935,
+      "recall": 0.8098744,
+      "f1": 0.8679508,
+      "unsupported_rate": 0.0095057,
+      "coverage": 0.3659652,
+      "correct": 1870,
+      "unsupported": 30,
+      "different": 100,
+      "missed": 339,
+      "blank": 3126,
+      "abstention": 0.6340348,
+      "perfect": 126,
+      "any_additions": 28,
+      "paired": {
+        "retained": 1867,
+        "lost": 3,
+        "gained": 9,
+        "new_unsupported": 2,
+        "perfect": {
+          "loss": 0,
+          "gain": 1,
+          "p": 1.0,
+          "p_holm": 1
+        },
+        "clean": {
+          "loss": 2,
+          "gain": 0,
+          "p": 0.5,
+          "p_holm": 1
+        },
+        "ci95": {
+          "f1": [
+            -0.0022594,
+            0.0026887
+          ],
+          "recall": [
+            -0.0004375,
+            0.0061703
+          ],
+          "unsupported_rate": [
+            0.0,
+            0.0016
+          ]
+        }
+      }
+    },
+    "typed_rules": {
+      "precision": 0.6060606,
+      "recall": 0.0173235,
+      "f1": 0.0336842,
+      "unsupported_rate": 0.0006337,
+      "coverage": 0.0120769,
+      "correct": 40,
+      "unsupported": 2,
+      "different": 24,
+      "missed": 2245,
+      "blank": 3154,
+      "abstention": 0.9879231,
+      "perfect": 0,
+      "any_additions": 2,
+      "paired": {
+        "retained": 38,
+        "lost": 2,
+        "gained": 1838,
+        "new_unsupported": 30,
+        "perfect": {
+          "loss": 0,
+          "gain": 127,
+          "p": 1.1754943508222875e-38,
+          "p_holm": 1.5281426560689738e-37
+        },
+        "clean": {
+          "loss": 28,
+          "gain": 0,
+          "p": 7.450580596923828e-09,
+          "p_holm": 6.705522537231445e-08
+        },
+        "ci95": {
+          "f1": [
+            0.8147762,
+            0.8540074
+          ],
+          "recall": [
+            0.7734316,
+            0.8170627
+          ],
+          "unsupported_rate": [
+            0.006211,
+            0.0131449
+          ]
+        }
+      }
+    }
+  },
+  "calibration": {
+    "raw": {
+      "accepted": {
+        "n": 2013,
+        "ece": 0.01809453055141577,
+        "brier": 0.05446555359339295,
+        "bins": [
+          {
+            "bin": 3,
+            "n": 3,
+            "accuracy": 1.0,
+            "confidence": 0.36899
+          },
+          {
+            "bin": 4,
+            "n": 29,
+            "accuracy": 0.5517241379310345,
+            "confidence": 0.45759000000000005
+          },
+          {
+            "bin": 5,
+            "n": 67,
+            "accuracy": 0.6268656716417911,
+            "confidence": 0.5656443283582089
+          },
+          {
+            "bin": 6,
+            "n": 81,
+            "accuracy": 0.7037037037037037,
+            "confidence": 0.6552348148148148
+          },
+          {
+            "bin": 7,
+            "n": 107,
+            "accuracy": 0.822429906542056,
+            "confidence": 0.7546419626168225
+          },
+          {
+            "bin": 8,
+            "n": 171,
+            "accuracy": 0.8713450292397661,
+            "confidence": 0.8535858479532161
+          },
+          {
+            "bin": 9,
+            "n": 1555,
+            "accuracy": 0.9781350482315112,
+            "confidence": 0.9868060643086816
+          }
+        ]
+      },
+      "candidates": {
+        "n": 2833,
+        "ece": 0.02634673843981645,
+        "brier": 0.09010389593226262,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 21,
+            "accuracy": 0.09523809523809523,
+            "confidence": 0.052950476190476194
+          },
+          {
+            "bin": 1,
+            "n": 73,
+            "accuracy": 0.136986301369863,
+            "confidence": 0.1579883561643836
+          },
+          {
+            "bin": 2,
+            "n": 117,
+            "accuracy": 0.3247863247863248,
+            "confidence": 0.24910572649572651
+          },
+          {
+            "bin": 3,
+            "n": 104,
+            "accuracy": 0.3269230769230769,
+            "confidence": 0.34997596153846156
+          },
+          {
+            "bin": 4,
+            "n": 175,
+            "accuracy": 0.5314285714285715,
+            "confidence": 0.4610360000000001
+          },
+          {
+            "bin": 5,
+            "n": 107,
+            "accuracy": 0.5794392523364486,
+            "confidence": 0.5645013084112149
+          },
+          {
+            "bin": 6,
+            "n": 115,
+            "accuracy": 0.7043478260869566,
+            "confidence": 0.6526631304347825
+          },
+          {
+            "bin": 7,
+            "n": 151,
+            "accuracy": 0.7947019867549668,
+            "confidence": 0.7527031125827814
+          },
+          {
+            "bin": 8,
+            "n": 205,
+            "accuracy": 0.8731707317073171,
+            "confidence": 0.8531482439024388
+          },
+          {
+            "bin": 9,
+            "n": 1765,
+            "accuracy": 0.9677053824362606,
+            "confidence": 0.9850763456090651
+          }
+        ]
+      }
+    },
+    "confidence": {
+      "accepted": {
+        "n": 2013,
+        "ece": 0.01951198708395427,
+        "brier": 0.055069859729607554,
+        "bins": [
+          {
+            "bin": 3,
+            "n": 3,
+            "accuracy": 1.0,
+            "confidence": 0.36899
+          },
+          {
+            "bin": 4,
+            "n": 47,
+            "accuracy": 0.6170212765957447,
+            "confidence": 0.4622712765957449
+          },
+          {
+            "bin": 5,
+            "n": 67,
+            "accuracy": 0.6268656716417911,
+            "confidence": 0.5656443283582089
+          },
+          {
+            "bin": 6,
+            "n": 76,
+            "accuracy": 0.7236842105263158,
+            "confidence": 0.6545430263157894
+          },
+          {
+            "bin": 7,
+            "n": 94,
+            "accuracy": 0.8191489361702128,
+            "confidence": 0.7545986170212765
+          },
+          {
+            "bin": 8,
+            "n": 195,
+            "accuracy": 0.8717948717948718,
+            "confidence": 0.8546727692307691
+          },
+          {
+            "bin": 9,
+            "n": 1531,
+            "accuracy": 0.9797517962116263,
+            "confidence": 0.9871641084258653
+          }
+        ]
+      },
+      "candidates": {
+        "n": 2833,
+        "ece": 0.027884232262619074,
+        "brier": 0.09137808252357925,
+        "bins": [
+          {
+            "bin": 0,
+            "n": 22,
+            "accuracy": 0.09090909090909091,
+            "confidence": 0.05440727272727274
+          },
+          {
+            "bin": 1,
+            "n": 73,
+            "accuracy": 0.136986301369863,
+            "confidence": 0.15199589041095893
+          },
+          {
+            "bin": 2,
+            "n": 122,
+            "accuracy": 0.32786885245901637,
+            "confidence": 0.24706778688524594
+          },
+          {
+            "bin": 3,
+            "n": 121,
+            "accuracy": 0.38016528925619836,
+            "confidence": 0.3470677685950414
+          },
+          {
+            "bin": 4,
+            "n": 192,
+            "accuracy": 0.5520833333333334,
+            "confidence": 0.4617677083333333
+          },
+          {
+            "bin": 5,
+            "n": 94,
+            "accuracy": 0.5851063829787234,
+            "confidence": 0.5619041489361701
+          },
+          {
+            "bin": 6,
+            "n": 105,
+            "accuracy": 0.7142857142857143,
+            "confidence": 0.6520308571428571
+          },
+          {
+            "bin": 7,
+            "n": 134,
+            "accuracy": 0.7910447761194029,
+            "confidence": 0.7526920895522388
+          },
+          {
+            "bin": 8,
+            "n": 234,
+            "accuracy": 0.8717948717948718,
+            "confidence": 0.8542824786324786
+          },
+          {
+            "bin": 9,
+            "n": 1736,
+            "accuracy": 0.9694700460829493,
+            "confidence": 0.985564072580645
+          }
+        ]
+      }
+    }
+  },
+  "coverage_curve": [
+    {
+      "threshold": 0,
+      "n": 2013,
+      "coverage": 0.36834400731930467,
+      "accuracy": 0.9319423745653254
+    },
+    {
+      "threshold": 0.5,
+      "n": 1963,
+      "coverage": 0.35919487648673376,
+      "accuracy": 0.9393785022924096
+    },
+    {
+      "threshold": 0.6,
+      "n": 1896,
+      "coverage": 0.34693504117108875,
+      "accuracy": 0.95042194092827
+    },
+    {
+      "threshold": 0.7,
+      "n": 1820,
+      "coverage": 0.33302836230558097,
+      "accuracy": 0.9598901098901099
+    },
+    {
+      "threshold": 0.8,
+      "n": 1726,
+      "coverage": 0.3158279963403477,
+      "accuracy": 0.9675550405561993
+    },
+    {
+      "threshold": 0.9,
+      "n": 1531,
+      "coverage": 0.28014638609332115,
+      "accuracy": 0.9797517962116263
+    },
+    {
+      "threshold": 0.95,
+      "n": 1443,
+      "coverage": 0.26404391582799636,
+      "accuracy": 0.9826749826749827
+    },
+    {
+      "threshold": 0.98,
+      "n": 1280,
+      "coverage": 0.2342177493138152,
+      "accuracy": 0.9859375
+    },
+    {
+      "threshold": 0.99,
+      "n": 1218,
+      "coverage": 0.22287282708142728,
+      "accuracy": 0.9860426929392446
+    }
+  ],
+  "groups": {
+    "Computers And Accessories": {
+      "rules": {
+        "precision": 0.8071066,
+        "recall": 0.7395349,
+        "f1": 0.7718447,
+        "unsupported_rate": 0.0171717,
+        "coverage": 0.3614679,
+        "correct": 477,
+        "unsupported": 17,
+        "different": 97,
+        "missed": 71,
+        "blank": 973,
+        "abstention": 0.6385321,
+        "perfect": 10,
+        "any_additions": 16
+      },
+      "sequence": {
+        "precision": 0.9520548,
+        "recall": 0.8620155,
+        "f1": 0.9048007,
+        "unsupported_rate": 0.0080808,
+        "coverage": 0.3571865,
+        "correct": 556,
+        "unsupported": 8,
+        "different": 20,
+        "missed": 69,
+        "blank": 982,
+        "abstention": 0.6428135,
+        "perfect": 47,
+        "any_additions": 8
+      },
+      "reranked": {
+        "precision": 0.9529412,
+        "recall": 0.8790698,
+        "f1": 0.9145161,
+        "unsupported_rate": 0.0141414,
+        "coverage": 0.3639144,
+        "correct": 567,
+        "unsupported": 14,
+        "different": 14,
+        "missed": 64,
+        "blank": 976,
+        "abstention": 0.6360856,
+        "perfect": 50,
+        "any_additions": 14
+      },
+      "qwen": {
+        "precision": 0.6773296,
+        "recall": 0.7550388,
+        "f1": 0.7140762,
+        "unsupported_rate": 0.1353535,
+        "coverage": 0.4397554,
+        "correct": 487,
+        "unsupported": 134,
+        "different": 98,
+        "missed": 60,
+        "blank": 856,
+        "abstention": 0.5602446,
+        "perfect": 9,
+        "any_additions": 78
+      },
+      "literal": {
+        "precision": 0.6898017,
+        "recall": 0.7550388,
+        "f1": 0.7209474,
+        "unsupported_rate": 0.1353535,
+        "coverage": 0.4318043,
+        "correct": 487,
+        "unsupported": 134,
+        "different": 85,
+        "missed": 73,
+        "blank": 856,
+        "abstention": 0.5681957,
+        "perfect": 9,
+        "any_additions": 78
+      },
+      "review": {
+        "precision": 0.8689956,
+        "recall": 0.6170543,
+        "f1": 0.7216682,
+        "unsupported_rate": 0.0191919,
+        "coverage": 0.2801223,
+        "correct": 398,
+        "unsupported": 19,
+        "different": 41,
+        "missed": 206,
+        "blank": 971,
+        "abstention": 0.7198777,
+        "perfect": 3,
+        "any_additions": 19
+      },
+      "specproof": {
+        "precision": 0.9353796,
+        "recall": 0.8976744,
+        "f1": 0.9161392,
+        "unsupported_rate": 0.0141414,
+        "coverage": 0.3785933,
+        "correct": 579,
+        "unsupported": 14,
+        "different": 26,
+        "missed": 40,
+        "blank": 976,
+        "abstention": 0.6214067,
+        "perfect": 60,
+        "any_additions": 14
+      },
+      "consensus": {
+        "precision": 0.965096,
+        "recall": 0.8573643,
+        "f1": 0.908046,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3504587,
+        "correct": 553,
+        "unsupported": 7,
+        "different": 13,
+        "missed": 79,
+        "blank": 983,
+        "abstention": 0.6495413,
+        "perfect": 45,
+        "any_additions": 7
+      },
+      "no_llm": {
+        "precision": 0.965035,
+        "recall": 0.855814,
+        "f1": 0.9071487,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3498471,
+        "correct": 552,
+        "unsupported": 7,
+        "different": 13,
+        "missed": 80,
+        "blank": 983,
+        "abstention": 0.6501529,
+        "perfect": 45,
+        "any_additions": 7
+      },
+      "no_lock": {
+        "precision": 0.9597198,
+        "recall": 0.8496124,
+        "f1": 0.9013158,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3492355,
+        "correct": 548,
+        "unsupported": 7,
+        "different": 16,
+        "missed": 81,
+        "blank": 983,
+        "abstention": 0.6507645,
+        "perfect": 44,
+        "any_additions": 7
+      },
+      "no_semantics": {
+        "precision": 0.965096,
+        "recall": 0.8573643,
+        "f1": 0.908046,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3504587,
+        "correct": 553,
+        "unsupported": 7,
+        "different": 13,
+        "missed": 79,
+        "blank": 983,
+        "abstention": 0.6495413,
+        "perfect": 45,
+        "any_additions": 7
+      },
+      "no_calibration": {
+        "precision": 0.965096,
+        "recall": 0.8573643,
+        "f1": 0.908046,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3504587,
+        "correct": 553,
+        "unsupported": 7,
+        "different": 13,
+        "missed": 79,
+        "blank": 983,
+        "abstention": 0.6495413,
+        "perfect": 45,
+        "any_additions": 7
+      },
+      "no_typed": {
+        "precision": 0.965096,
+        "recall": 0.8573643,
+        "f1": 0.908046,
+        "unsupported_rate": 0.0070707,
+        "coverage": 0.3504587,
+        "correct": 553,
+        "unsupported": 7,
+        "different": 13,
+        "missed": 79,
+        "blank": 983,
+        "abstention": 0.6495413,
+        "perfect": 45,
+        "any_additions": 7
+      },
+      "typed_rules": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "unsupported_rate": 0.0,
+        "coverage": 0.0006116,
+        "correct": 0,
+        "unsupported": 0,
+        "different": 1,
+        "missed": 644,
+        "blank": 990,
+        "abstention": 0.9993884,
+        "perfect": 0,
+        "any_additions": 0
+      }
+    },
+    "Grocery And Gourmet Food": {
+      "rules": {
+        "precision": 0.8217822,
+        "recall": 0.6535433,
+        "f1": 0.7280702,
+        "unsupported_rate": 0.030303,
+        "coverage": 0.63125,
+        "correct": 83,
+        "unsupported": 1,
+        "different": 17,
+        "missed": 27,
+        "blank": 32,
+        "abstention": 0.36875,
+        "perfect": 3,
+        "any_additions": 1
+      },
+      "sequence": {
+        "precision": 0.8773585,
+        "recall": 0.7322835,
+        "f1": 0.7982833,
+        "unsupported_rate": 0.1818182,
+        "coverage": 0.6625,
+        "correct": 93,
+        "unsupported": 6,
+        "different": 7,
+        "missed": 27,
+        "blank": 27,
+        "abstention": 0.3375,
+        "perfect": 4,
+        "any_additions": 5
+      },
+      "reranked": {
+        "precision": 0.8660714,
+        "recall": 0.7637795,
+        "f1": 0.8117155,
+        "unsupported_rate": 0.2121212,
+        "coverage": 0.7,
+        "correct": 97,
+        "unsupported": 7,
+        "different": 8,
+        "missed": 22,
+        "blank": 26,
+        "abstention": 0.3,
+        "perfect": 7,
+        "any_additions": 6
+      },
+      "qwen": {
+        "precision": 0.7615385,
+        "recall": 0.7795276,
+        "f1": 0.770428,
+        "unsupported_rate": 0.1515152,
+        "coverage": 0.8125,
+        "correct": 99,
+        "unsupported": 5,
+        "different": 26,
+        "missed": 2,
+        "blank": 28,
+        "abstention": 0.1875,
+        "perfect": 6,
+        "any_additions": 4
+      },
+      "literal": {
+        "precision": 0.7734375,
+        "recall": 0.7795276,
+        "f1": 0.7764706,
+        "unsupported_rate": 0.1515152,
+        "coverage": 0.8,
+        "correct": 99,
+        "unsupported": 5,
+        "different": 24,
+        "missed": 4,
+        "blank": 28,
+        "abstention": 0.2,
+        "perfect": 6,
+        "any_additions": 4
+      },
+      "review": {
+        "precision": 0.8494624,
+        "recall": 0.6220472,
+        "f1": 0.7181818,
+        "unsupported_rate": 0.030303,
+        "coverage": 0.58125,
+        "correct": 79,
+        "unsupported": 1,
+        "different": 13,
+        "missed": 35,
+        "blank": 32,
+        "abstention": 0.41875,
+        "perfect": 3,
+        "any_additions": 1
+      },
+      "specproof": {
+        "precision": 0.8655462,
+        "recall": 0.8110236,
+        "f1": 0.8373984,
+        "unsupported_rate": 0.2121212,
+        "coverage": 0.74375,
+        "correct": 103,
+        "unsupported": 7,
+        "different": 9,
+        "missed": 15,
+        "blank": 26,
+        "abstention": 0.25625,
+        "perfect": 7,
+        "any_additions": 6
+      },
+      "consensus": {
+        "precision": 0.9074074,
+        "recall": 0.7716535,
+        "f1": 0.8340426,
+        "unsupported_rate": 0.0909091,
+        "coverage": 0.675,
+        "correct": 98,
+        "unsupported": 3,
+        "different": 7,
+        "missed": 22,
+        "blank": 30,
+        "abstention": 0.325,
+        "perfect": 4,
+        "any_additions": 3
+      },
+      "no_llm": {
+        "precision": 0.9047619,
+        "recall": 0.7480315,
+        "f1": 0.8189655,
+        "unsupported_rate": 0.0909091,
+        "coverage": 0.65625,
+        "correct": 95,
+        "unsupported": 3,
+        "different": 7,
+        "missed": 25,
+        "blank": 30,
+        "abstention": 0.34375,
+        "perfect": 4,
+        "any_additions": 3
+      },
+      "no_lock": {
+        "precision": 0.9074074,
+        "recall": 0.7716535,
+        "f1": 0.8340426,
+        "unsupported_rate": 0.0909091,
+        "coverage": 0.675,
+        "correct": 98,
+        "unsupported": 3,
+        "different": 7,
+        "missed": 22,
+        "blank": 30,
+        "abstention": 0.325,
+        "perfect": 4,
+        "any_additions": 3
+      },
+      "no_semantics": {
+        "precision": 0.8828829,
+        "recall": 0.7716535,
+        "f1": 0.8235294,
+        "unsupported_rate": 0.1818182,
+        "coverage": 0.69375,
+        "correct": 98,
+        "unsupported": 6,
+        "different": 7,
+        "missed": 22,
+        "blank": 27,
+        "abstention": 0.30625,
+        "perfect": 4,
+        "any_additions": 5
+      },
+      "no_calibration": {
+        "precision": 0.9074074,
+        "recall": 0.7716535,
+        "f1": 0.8340426,
+        "unsupported_rate": 0.0909091,
+        "coverage": 0.675,
+        "correct": 98,
+        "unsupported": 3,
+        "different": 7,
+        "missed": 22,
+        "blank": 30,
+        "abstention": 0.325,
+        "perfect": 4,
+        "any_additions": 3
+      },
+      "no_typed": {
+        "precision": 0.9108911,
+        "recall": 0.7244094,
+        "f1": 0.8070175,
+        "unsupported_rate": 0.0909091,
+        "coverage": 0.63125,
+        "correct": 92,
+        "unsupported": 3,
+        "different": 6,
+        "missed": 29,
+        "blank": 30,
+        "abstention": 0.36875,
+        "perfect": 4,
+        "any_additions": 3
+      },
+      "typed_rules": {
+        "precision": 0.8947368,
+        "recall": 0.1338583,
+        "f1": 0.2328767,
+        "unsupported_rate": 0.0,
+        "coverage": 0.11875,
+        "correct": 17,
+        "unsupported": 0,
+        "different": 2,
+        "missed": 108,
+        "blank": 33,
+        "abstention": 0.88125,
+        "perfect": 0,
+        "any_additions": 0
+      }
+    },
+    "Home And Garden": {
+      "rules": {
+        "precision": 0.657197,
+        "recall": 0.5265554,
+        "f1": 0.5846672,
+        "unsupported_rate": 0.0785013,
+        "coverage": 0.2966292,
+        "correct": 347,
+        "unsupported": 88,
+        "different": 93,
+        "missed": 219,
+        "blank": 1033,
+        "abstention": 0.7033708,
+        "perfect": 1,
+        "any_additions": 48
+      },
+      "sequence": {
+        "precision": 0.8953488,
+        "recall": 0.8179059,
+        "f1": 0.8548771,
+        "unsupported_rate": 0.0133809,
+        "coverage": 0.3382022,
+        "correct": 539,
+        "unsupported": 15,
+        "different": 48,
+        "missed": 72,
+        "blank": 1106,
+        "abstention": 0.6617978,
+        "perfect": 23,
+        "any_additions": 13
+      },
+      "reranked": {
+        "precision": 0.9130435,
+        "recall": 0.8285281,
+        "f1": 0.8687351,
+        "unsupported_rate": 0.0124888,
+        "coverage": 0.3359551,
+        "correct": 546,
+        "unsupported": 14,
+        "different": 38,
+        "missed": 75,
+        "blank": 1107,
+        "abstention": 0.6640449,
+        "perfect": 22,
+        "any_additions": 12
+      },
+      "qwen": {
+        "precision": 0.5347938,
+        "recall": 0.629742,
+        "f1": 0.5783972,
+        "unsupported_rate": 0.1462979,
+        "coverage": 0.4359551,
+        "correct": 415,
+        "unsupported": 164,
+        "different": 197,
+        "missed": 47,
+        "blank": 957,
+        "abstention": 0.5640449,
+        "perfect": 6,
+        "any_additions": 72
+      },
+      "literal": {
+        "precision": 0.5411765,
+        "recall": 0.6282246,
+        "f1": 0.5814607,
+        "unsupported_rate": 0.1454059,
+        "coverage": 0.4297753,
+        "correct": 414,
+        "unsupported": 163,
+        "different": 188,
+        "missed": 57,
+        "blank": 958,
+        "abstention": 0.5702247,
+        "perfect": 6,
+        "any_additions": 72
+      },
+      "review": {
+        "precision": 0.6563707,
+        "recall": 0.5159332,
+        "f1": 0.57774,
+        "unsupported_rate": 0.0428189,
+        "coverage": 0.2910112,
+        "correct": 340,
+        "unsupported": 48,
+        "different": 130,
+        "missed": 189,
+        "blank": 1073,
+        "abstention": 0.7089888,
+        "perfect": 3,
+        "any_additions": 36
+      },
+      "specproof": {
+        "precision": 0.8971061,
+        "recall": 0.8467375,
+        "f1": 0.8711944,
+        "unsupported_rate": 0.0133809,
+        "coverage": 0.3494382,
+        "correct": 558,
+        "unsupported": 15,
+        "different": 49,
+        "missed": 52,
+        "blank": 1106,
+        "abstention": 0.6505618,
+        "perfect": 23,
+        "any_additions": 13
+      },
+      "consensus": {
+        "precision": 0.9153713,
+        "recall": 0.8042489,
+        "f1": 0.8562197,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3252809,
+        "correct": 530,
+        "unsupported": 13,
+        "different": 36,
+        "missed": 93,
+        "blank": 1108,
+        "abstention": 0.6747191,
+        "perfect": 19,
+        "any_additions": 11
+      },
+      "no_llm": {
+        "precision": 0.9182609,
+        "recall": 0.801214,
+        "f1": 0.8557536,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3230337,
+        "correct": 528,
+        "unsupported": 13,
+        "different": 34,
+        "missed": 97,
+        "blank": 1108,
+        "abstention": 0.6769663,
+        "perfect": 19,
+        "any_additions": 11
+      },
+      "no_lock": {
+        "precision": 0.9133449,
+        "recall": 0.7996965,
+        "f1": 0.8527508,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3241573,
+        "correct": 527,
+        "unsupported": 13,
+        "different": 37,
+        "missed": 95,
+        "blank": 1108,
+        "abstention": 0.6758427,
+        "perfect": 18,
+        "any_additions": 11
+      },
+      "no_semantics": {
+        "precision": 0.9153713,
+        "recall": 0.8042489,
+        "f1": 0.8562197,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3252809,
+        "correct": 530,
+        "unsupported": 13,
+        "different": 36,
+        "missed": 93,
+        "blank": 1108,
+        "abstention": 0.6747191,
+        "perfect": 19,
+        "any_additions": 11
+      },
+      "no_calibration": {
+        "precision": 0.9153713,
+        "recall": 0.8042489,
+        "f1": 0.8562197,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3252809,
+        "correct": 530,
+        "unsupported": 13,
+        "different": 36,
+        "missed": 93,
+        "blank": 1108,
+        "abstention": 0.6747191,
+        "perfect": 19,
+        "any_additions": 11
+      },
+      "no_typed": {
+        "precision": 0.9166667,
+        "recall": 0.801214,
+        "f1": 0.8550607,
+        "unsupported_rate": 0.0115968,
+        "coverage": 0.3235955,
+        "correct": 528,
+        "unsupported": 13,
+        "different": 35,
+        "missed": 96,
+        "blank": 1108,
+        "abstention": 0.6764045,
+        "perfect": 19,
+        "any_additions": 11
+      },
+      "typed_rules": {
+        "precision": 0.2,
+        "recall": 0.0030349,
+        "f1": 0.0059791,
+        "unsupported_rate": 0.0,
+        "coverage": 0.005618,
+        "correct": 2,
+        "unsupported": 0,
+        "different": 8,
+        "missed": 649,
+        "blank": 1121,
+        "abstention": 0.994382,
+        "perfect": 0,
+        "any_additions": 0
+      }
+    },
+    "Jewelry": {
+      "rules": {
+        "precision": 0.9649682,
+        "recall": 0.9680511,
+        "f1": 0.9665072,
+        "unsupported_rate": 0.0285714,
+        "coverage": 0.562724,
+        "correct": 303,
+        "unsupported": 7,
+        "different": 4,
+        "missed": 6,
+        "blank": 238,
+        "abstention": 0.437276,
+        "perfect": 51,
+        "any_additions": 6
+      },
+      "sequence": {
+        "precision": 0.9869281,
+        "recall": 0.9648562,
+        "f1": 0.9757674,
+        "unsupported_rate": 0.0040816,
+        "coverage": 0.5483871,
+        "correct": 302,
+        "unsupported": 1,
+        "different": 3,
+        "missed": 8,
+        "blank": 244,
+        "abstention": 0.4516129,
+        "perfect": 53,
+        "any_additions": 1
+      },
+      "reranked": {
+        "precision": 0.9620253,
+        "recall": 0.971246,
+        "f1": 0.9666137,
+        "unsupported_rate": 0.0285714,
+        "coverage": 0.5663082,
+        "correct": 304,
+        "unsupported": 7,
+        "different": 5,
+        "missed": 4,
+        "blank": 238,
+        "abstention": 0.4336918,
+        "perfect": 52,
+        "any_additions": 6
+      },
+      "qwen": {
+        "precision": 0.8646865,
+        "recall": 0.8370607,
+        "f1": 0.8506494,
+        "unsupported_rate": 0.0285714,
+        "coverage": 0.5430108,
+        "correct": 262,
+        "unsupported": 7,
+        "different": 34,
+        "missed": 17,
+        "blank": 238,
+        "abstention": 0.4569892,
+        "perfect": 28,
+        "any_additions": 7
+      },
+      "literal": {
+        "precision": 0.8646865,
+        "recall": 0.8370607,
+        "f1": 0.8506494,
+        "unsupported_rate": 0.0285714,
+        "coverage": 0.5430108,
+        "correct": 262,
+        "unsupported": 7,
+        "different": 34,
+        "missed": 17,
+        "blank": 238,
+        "abstention": 0.4569892,
+        "perfect": 28,
+        "any_additions": 7
+      },
+      "review": {
+        "precision": 0.9037657,
+        "recall": 0.6900958,
+        "f1": 0.7826087,
+        "unsupported_rate": 0.0040816,
+        "coverage": 0.4283154,
+        "correct": 216,
+        "unsupported": 1,
+        "different": 22,
+        "missed": 75,
+        "blank": 244,
+        "abstention": 0.5716846,
+        "perfect": 16,
+        "any_additions": 1
+      },
+      "specproof": {
+        "precision": 0.9622642,
+        "recall": 0.9776358,
+        "f1": 0.9698891,
+        "unsupported_rate": 0.0285714,
+        "coverage": 0.5698925,
+        "correct": 306,
+        "unsupported": 7,
+        "different": 5,
+        "missed": 2,
+        "blank": 238,
+        "abstention": 0.4301075,
+        "perfect": 52,
+        "any_additions": 6
+      },
+      "consensus": {
+        "precision": 0.9868421,
+        "recall": 0.9584665,
+        "f1": 0.9724473,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5448029,
+        "correct": 300,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 9,
+        "blank": 245,
+        "abstention": 0.4551971,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "no_llm": {
+        "precision": 0.9868421,
+        "recall": 0.9584665,
+        "f1": 0.9724473,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5448029,
+        "correct": 300,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 9,
+        "blank": 245,
+        "abstention": 0.4551971,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "no_lock": {
+        "precision": 0.9868421,
+        "recall": 0.9584665,
+        "f1": 0.9724473,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5448029,
+        "correct": 300,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 9,
+        "blank": 245,
+        "abstention": 0.4551971,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "no_semantics": {
+        "precision": 0.9868852,
+        "recall": 0.9616613,
+        "f1": 0.97411,
+        "unsupported_rate": 0.0,
+        "coverage": 0.546595,
+        "correct": 301,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 8,
+        "blank": 245,
+        "abstention": 0.453405,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "no_calibration": {
+        "precision": 0.9868421,
+        "recall": 0.9584665,
+        "f1": 0.9724473,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5448029,
+        "correct": 300,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 9,
+        "blank": 245,
+        "abstention": 0.4551971,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "no_typed": {
+        "precision": 0.9868421,
+        "recall": 0.9584665,
+        "f1": 0.9724473,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5448029,
+        "correct": 300,
+        "unsupported": 0,
+        "different": 4,
+        "missed": 9,
+        "blank": 245,
+        "abstention": 0.4551971,
+        "perfect": 52,
+        "any_additions": 0
+      },
+      "typed_rules": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "unsupported_rate": 0.0,
+        "coverage": 0.0053763,
+        "correct": 0,
+        "unsupported": 0,
+        "different": 3,
+        "missed": 310,
+        "blank": 245,
+        "abstention": 0.9946237,
+        "perfect": 0,
+        "any_additions": 0
+      }
+    },
+    "Office Products": {
+      "rules": {
+        "precision": 0.6704036,
+        "recall": 0.5292035,
+        "f1": 0.5914936,
+        "unsupported_rate": 0.0338983,
+        "coverage": 0.3348348,
+        "correct": 299,
+        "unsupported": 26,
+        "different": 121,
+        "missed": 145,
+        "blank": 741,
+        "abstention": 0.6651652,
+        "perfect": 1,
+        "any_additions": 18
+      },
+      "sequence": {
+        "precision": 0.8547718,
+        "recall": 0.7292035,
+        "f1": 0.7870105,
+        "unsupported_rate": 0.0130378,
+        "coverage": 0.3618619,
+        "correct": 412,
+        "unsupported": 10,
+        "different": 60,
+        "missed": 93,
+        "blank": 757,
+        "abstention": 0.6381381,
+        "perfect": 7,
+        "any_additions": 8
+      },
+      "reranked": {
+        "precision": 0.8627049,
+        "recall": 0.7451327,
+        "f1": 0.7996201,
+        "unsupported_rate": 0.0169492,
+        "coverage": 0.3663664,
+        "correct": 421,
+        "unsupported": 13,
+        "different": 54,
+        "missed": 90,
+        "blank": 754,
+        "abstention": 0.6336336,
+        "perfect": 14,
+        "any_additions": 10
+      },
+      "qwen": {
+        "precision": 0.5942029,
+        "recall": 0.6530973,
+        "f1": 0.6222597,
+        "unsupported_rate": 0.1290743,
+        "coverage": 0.4662162,
+        "correct": 369,
+        "unsupported": 99,
+        "different": 153,
+        "missed": 43,
+        "blank": 668,
+        "abstention": 0.5337838,
+        "perfect": 4,
+        "any_additions": 54
+      },
+      "literal": {
+        "precision": 0.599026,
+        "recall": 0.6530973,
+        "f1": 0.6248942,
+        "unsupported_rate": 0.1277705,
+        "coverage": 0.4624625,
+        "correct": 369,
+        "unsupported": 98,
+        "different": 149,
+        "missed": 47,
+        "blank": 669,
+        "abstention": 0.5375375,
+        "perfect": 4,
+        "any_additions": 53
+      },
+      "review": {
+        "precision": 0.7,
+        "recall": 0.5079646,
+        "f1": 0.5887179,
+        "unsupported_rate": 0.0430248,
+        "coverage": 0.3078078,
+        "correct": 287,
+        "unsupported": 33,
+        "different": 90,
+        "missed": 188,
+        "blank": 734,
+        "abstention": 0.6921922,
+        "perfect": 2,
+        "any_additions": 29
+      },
+      "specproof": {
+        "precision": 0.8434442,
+        "recall": 0.7628319,
+        "f1": 0.8011152,
+        "unsupported_rate": 0.0169492,
+        "coverage": 0.3836336,
+        "correct": 431,
+        "unsupported": 13,
+        "different": 67,
+        "missed": 67,
+        "blank": 754,
+        "abstention": 0.6163664,
+        "perfect": 17,
+        "any_additions": 10
+      },
+      "consensus": {
+        "precision": 0.8797327,
+        "recall": 0.699115,
+        "f1": 0.7790927,
+        "unsupported_rate": 0.011734,
+        "coverage": 0.3370871,
+        "correct": 395,
+        "unsupported": 9,
+        "different": 45,
+        "missed": 125,
+        "blank": 758,
+        "abstention": 0.6629129,
+        "perfect": 7,
+        "any_additions": 9
+      },
+      "no_llm": {
+        "precision": 0.8738938,
+        "recall": 0.699115,
+        "f1": 0.7767945,
+        "unsupported_rate": 0.0130378,
+        "coverage": 0.3393393,
+        "correct": 395,
+        "unsupported": 10,
+        "different": 47,
+        "missed": 123,
+        "blank": 757,
+        "abstention": 0.6606607,
+        "perfect": 7,
+        "any_additions": 10
+      },
+      "no_lock": {
+        "precision": 0.8911565,
+        "recall": 0.6955752,
+        "f1": 0.7813121,
+        "unsupported_rate": 0.011734,
+        "coverage": 0.3310811,
+        "correct": 393,
+        "unsupported": 9,
+        "different": 39,
+        "missed": 133,
+        "blank": 758,
+        "abstention": 0.6689189,
+        "perfect": 7,
+        "any_additions": 9
+      },
+      "no_semantics": {
+        "precision": 0.8785872,
+        "recall": 0.7044248,
+        "f1": 0.7819253,
+        "unsupported_rate": 0.011734,
+        "coverage": 0.3400901,
+        "correct": 398,
+        "unsupported": 9,
+        "different": 46,
+        "missed": 121,
+        "blank": 758,
+        "abstention": 0.6599099,
+        "perfect": 7,
+        "any_additions": 9
+      },
+      "no_calibration": {
+        "precision": 0.8818381,
+        "recall": 0.7132743,
+        "f1": 0.7886497,
+        "unsupported_rate": 0.011734,
+        "coverage": 0.3430931,
+        "correct": 403,
+        "unsupported": 9,
+        "different": 45,
+        "missed": 117,
+        "blank": 758,
+        "abstention": 0.6569069,
+        "perfect": 8,
+        "any_additions": 9
+      },
+      "no_typed": {
+        "precision": 0.8901345,
+        "recall": 0.7026549,
+        "f1": 0.785361,
+        "unsupported_rate": 0.0091265,
+        "coverage": 0.3348348,
+        "correct": 397,
+        "unsupported": 7,
+        "different": 42,
+        "missed": 126,
+        "blank": 760,
+        "abstention": 0.6651652,
+        "perfect": 6,
+        "any_additions": 7
+      },
+      "typed_rules": {
+        "precision": 0.6363636,
+        "recall": 0.0371681,
+        "f1": 0.0702341,
+        "unsupported_rate": 0.0026076,
+        "coverage": 0.0247748,
+        "correct": 21,
+        "unsupported": 2,
+        "different": 10,
+        "missed": 534,
+        "blank": 765,
+        "abstention": 0.9752252,
+        "perfect": 0,
+        "any_additions": 2
+      }
+    },
+    "previously_evaluated": {
+      "rules": {
+        "precision": 0.7621212,
+        "recall": 0.6535297,
+        "f1": 0.7036605,
+        "unsupported_rate": 0.0440431,
+        "coverage": 0.3623056,
+        "correct": 1509,
+        "unsupported": 139,
+        "different": 332,
+        "missed": 468,
+        "blank": 3017,
+        "abstention": 0.6376944,
+        "perfect": 66,
+        "any_additions": 89
+      },
+      "sequence": {
+        "precision": 0.9144231,
+        "recall": 0.8237332,
+        "f1": 0.8667122,
+        "unsupported_rate": 0.0126743,
+        "coverage": 0.3806038,
+        "correct": 1902,
+        "unsupported": 40,
+        "different": 138,
+        "missed": 269,
+        "blank": 3116,
+        "abstention": 0.6193962,
+        "perfect": 134,
+        "any_additions": 35
+      },
+      "reranked": {
+        "precision": 0.9174964,
+        "recall": 0.8380251,
+        "f1": 0.875962,
+        "unsupported_rate": 0.0174271,
+        "coverage": 0.3859103,
+        "correct": 1935,
+        "unsupported": 55,
+        "different": 119,
+        "missed": 255,
+        "blank": 3101,
+        "abstention": 0.6140897,
+        "perfect": 145,
+        "any_additions": 48
+      },
+      "qwen": {
+        "precision": 0.6402511,
+        "recall": 0.7067995,
+        "f1": 0.6718814,
+        "unsupported_rate": 0.1295944,
+        "coverage": 0.4664227,
+        "correct": 1632,
+        "unsupported": 409,
+        "different": 508,
+        "missed": 169,
+        "blank": 2747,
+        "abstention": 0.5335773,
+        "perfect": 53,
+        "any_additions": 215
+      },
+      "literal": {
+        "precision": 0.6477363,
+        "recall": 0.7063664,
+        "f1": 0.6757821,
+        "unsupported_rate": 0.1289607,
+        "coverage": 0.4607502,
+        "correct": 1631,
+        "unsupported": 407,
+        "different": 480,
+        "missed": 198,
+        "blank": 2749,
+        "abstention": 0.5392498,
+        "perfect": 53,
+        "any_additions": 214
+      },
+      "review": {
+        "precision": 0.7683353,
+        "recall": 0.5716761,
+        "f1": 0.6555749,
+        "unsupported_rate": 0.0323194,
+        "coverage": 0.3143641,
+        "correct": 1320,
+        "unsupported": 102,
+        "different": 296,
+        "missed": 693,
+        "blank": 3054,
+        "abstention": 0.6856359,
+        "perfect": 27,
+        "any_additions": 86
+      },
+      "specproof": {
+        "precision": 0.9031521,
+        "recall": 0.8562148,
+        "f1": 0.8790574,
+        "unsupported_rate": 0.017744,
+        "coverage": 0.4005489,
+        "correct": 1977,
+        "unsupported": 56,
+        "different": 156,
+        "missed": 176,
+        "blank": 3100,
+        "abstention": 0.5994511,
+        "perfect": 159,
+        "any_additions": 49
+      },
+      "consensus": {
+        "precision": 0.9319424,
+        "recall": 0.8124729,
+        "f1": 0.8681166,
+        "unsupported_rate": 0.0101394,
+        "coverage": 0.368344,
+        "correct": 1876,
+        "unsupported": 32,
+        "different": 105,
+        "missed": 328,
+        "blank": 3124,
+        "abstention": 0.631656,
+        "perfect": 127,
+        "any_additions": 30
+      },
+      "no_llm": {
+        "precision": 0.9312749,
+        "recall": 0.8098744,
+        "f1": 0.8663424,
+        "unsupported_rate": 0.0104563,
+        "coverage": 0.3674291,
+        "correct": 1870,
+        "unsupported": 33,
+        "different": 105,
+        "missed": 334,
+        "blank": 3123,
+        "abstention": 0.6325709,
+        "perfect": 127,
+        "any_additions": 31
+      },
+      "no_lock": {
+        "precision": 0.9325337,
+        "recall": 0.8081421,
+        "f1": 0.8658933,
+        "unsupported_rate": 0.0101394,
+        "coverage": 0.3661482,
+        "correct": 1866,
+        "unsupported": 32,
+        "different": 103,
+        "missed": 340,
+        "blank": 3124,
+        "abstention": 0.6338518,
+        "perfect": 125,
+        "any_additions": 30
+      },
+      "no_semantics": {
+        "precision": 0.9302326,
+        "recall": 0.8142053,
+        "f1": 0.8683603,
+        "unsupported_rate": 0.01109,
+        "coverage": 0.3698079,
+        "correct": 1880,
+        "unsupported": 35,
+        "different": 106,
+        "missed": 323,
+        "blank": 3121,
+        "abstention": 0.6301921,
+        "perfect": 127,
+        "any_additions": 32
+      },
+      "no_calibration": {
+        "precision": 0.9322118,
+        "recall": 0.8159376,
+        "f1": 0.8702079,
+        "unsupported_rate": 0.0101394,
+        "coverage": 0.3698079,
+        "correct": 1884,
+        "unsupported": 32,
+        "different": 105,
+        "missed": 320,
+        "blank": 3124,
+        "abstention": 0.6301921,
+        "perfect": 128,
+        "any_additions": 30
+      },
+      "no_typed": {
+        "precision": 0.935,
+        "recall": 0.8098744,
+        "f1": 0.8679508,
+        "unsupported_rate": 0.0095057,
+        "coverage": 0.3659652,
+        "correct": 1870,
+        "unsupported": 30,
+        "different": 100,
+        "missed": 339,
+        "blank": 3126,
+        "abstention": 0.6340348,
+        "perfect": 126,
+        "any_additions": 28
+      },
+      "typed_rules": {
+        "precision": 0.6060606,
+        "recall": 0.0173235,
+        "f1": 0.0336842,
+        "unsupported_rate": 0.0006337,
+        "coverage": 0.0120769,
+        "correct": 40,
+        "unsupported": 2,
+        "different": 24,
+        "missed": 2245,
+        "blank": 3154,
+        "abstention": 0.9879231,
+        "perfect": 0,
+        "any_additions": 2
+      }
+    }
+  },
+  "resources": {
+    "rules": {
+      "summed_ms": 227.394,
+      "calls": 0,
+      "tokens": 0,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "sequence": {
+      "summed_ms": 1284.32,
+      "calls": 0,
+      "tokens": 0,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "reranked": {
+      "summed_ms": 4818.79,
+      "calls": 0,
+      "tokens": 0,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "typed_rules": {
+      "summed_ms": 156.641,
+      "calls": 0,
+      "tokens": 0,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "qwen": {
+      "summed_ms": 4447159.14,
+      "calls": 354,
+      "tokens": 147759,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "literal": {
+      "summed_ms": 4447299.927,
+      "calls": 354,
+      "tokens": 147759,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "review": {
+      "summed_ms": 6263146.04,
+      "calls": 708,
+      "tokens": 282350,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "specproof": {
+      "summed_ms": 6268256.264,
+      "calls": 708,
+      "tokens": 282350,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    },
+    "consensus": {
+      "summed_ms": 62011.27,
+      "calls": 79,
+      "tokens": 17681,
+      "local_api_fee_usd": 0,
+      "energy_usd": null
+    }
+  },
+  "timing": {
+    "typed_rules_ms": 156.6410999657819,
+    "draft_ms": 4447159.140000003,
+    "draft_tokens": 147759,
+    "draft_calls": 354,
+    "review_ms": 1815986.9000000001,
+    "review_tokens": 134591,
+    "review_calls": 354,
+    "selective_calls": 79,
+    "selective_tokens": 17681,
+    "selective_ms": 45527.25600000001,
+    "literal_ms": 140.78670003800653,
+    "rules_ms": 227.39449989967397,
+    "extract_ms": 1511.7140999827825,
+    "rank_ms": 3307.075700009591,
+    "resolve_ms": 150.64749998782645,
+    "v2_tool_ms": 62011.27020000001,
+    "v2_verification_ms": 9101.584599999995
+  },
+  "review_status": {
+    "not_routed": 275,
+    "ok": 79
+  },
+  "correction_status": {
+    "accept": 1973,
+    "abstain": 3450,
+    "reject": 40,
+    "escalate": 2
+  },
+  "call_saving": 0.8884180790960452,
+  "edited_by_llm": 13
+}

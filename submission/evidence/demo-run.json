@@ -1,0 +1,673 @@
+{
+  "run": {
+    "id": "bd1646151c174d5632f02dc9",
+    "created": 1798548149.3572848,
+    "kind": "live",
+    "state": "done",
+    "trace": "ae3c145818a34b00b820c66e699b46a4",
+    "receipt": "local_only",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798548149.357777,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798548149.3829381,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798548149.4327826,
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "at": 1798548149.5122142,
+        "step": "start",
+        "detail": "Omega PID 27036 · next input"
+      },
+      {
+        "at": 1798548165.2871919,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798548165.3325188,
+        "step": "evidence",
+        "detail": "Retrieved 4 candidate spans from 1 product(s)"
+      },
+      {
+        "at": 1798548165.3888648,
+        "step": "extract",
+        "detail": "Finished extract for 1 product(s)"
+      },
+      {
+        "at": 1798548165.423769,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798548165.4428122,
+        "step": "arbitration",
+        "detail": "0 disputed fields received model advice. 0 selective calls."
+      },
+      {
+        "at": 1798548165.4506698,
+        "step": "review",
+        "detail": "Finished review for 1 product(s)"
+      },
+      {
+        "at": 1798548165.46513,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798548165.5073373,
+        "step": "conflict",
+        "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798548165.5166836,
+        "step": "decision",
+        "detail": "4 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798548165.5241156,
+        "step": "repair",
+        "detail": "Finished repair for 1 product(s)"
+      },
+      {
+        "at": 1798548165.5423667,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798548165.561074,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798548165.567323,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 27036"
+      },
+      {
+        "at": 1798548165.6051004,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798548165.6197543,
+        "step": "resume",
+        "detail": "Omega PID 24068 · next stage"
+      },
+      {
+        "at": 1798548169.5024993,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798548169.5139935,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798548169.5343435,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798548169.5720122,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798548169.5907247,
+        "step": "verify",
+        "detail": "Finished verify for 1 product(s)"
+      },
+      {
+        "at": 1798548169.627087,
+        "step": "complete",
+        "detail": "Omega run workflow_run_a1a2d09f-dcdd-4077-8587-0cc8704ab797"
+      }
+    ],
+    "count": 1,
+    "name": "Incoming supplier listing",
+    "model": "local",
+    "hosted": 0,
+    "crash": 1,
+    "attempts": 1,
+    "finished": 1798548169.698051,
+    "failure": null,
+    "stop_requested": 0,
+    "mode": "live",
+    "dataset": "workspace",
+    "total": 1,
+    "verified_items": 1,
+    "duplicates": 0,
+    "withdrawals": 0
+  },
+  "products": [
+    {
+      "id": "review-1798548148478",
+      "title": "Alpine - Toner Cartridge 4-Pack - Magenta",
+      "category": "Office Products",
+      "source": {
+        "id": "review-1798548148478",
+        "category": "Office Products",
+        "input_title": "Alpine - Toner Cartridge 4-Pack - Magenta",
+        "input_description": "Yields up to 1,720 pages. Compatible with model RT-832.",
+        "fields": [
+          "Brand",
+          "Color(s)",
+          "Manufacturer Stock Number",
+          "Pack Quantity",
+          "Page Yield"
+        ]
+      },
+      "fields": [
+        {
+          "field": "Brand",
+          "original": null,
+          "original_source": "Span ranker",
+          "original_check": "missing",
+          "original_quote": null,
+          "value": "Alpine",
+          "status": "verified",
+          "changed": true,
+          "reason": "Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "previous_version": null,
+          "previous_result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Brand",
+            "source_id": "review-1798548148478",
+            "revision": "2abce19b0710485f08c8737b00806c82402e3987a046ae5f9cc8622cc476fa9f",
+            "value": "Alpine",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "review-1798548148478/input_title",
+              "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+              "start": 0,
+              "end": 6,
+              "quote": "Alpine",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.966,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "Alpine",
+                "normalized": "alpine",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "review-1798548148478/input_title",
+                  "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+                  "start": 0,
+                  "end": 6,
+                  "quote": "Alpine",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "title brand position"
+                ],
+                "typed": 0.966,
+                "sequence": 0,
+                "support": 0,
+                "absent": 0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.966,
+                "confidence": 0.99
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "Alpine",
+                "preflight": "Alpine",
+                "after": "Alpine",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.01,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Color(s)",
+          "original": "Black",
+          "original_source": "Submitted claim",
+          "original_check": "unsupported",
+          "original_quote": null,
+          "value": "Magenta",
+          "status": "verified",
+          "changed": true,
+          "reason": "No trusted source quote for the original claim. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "previous_version": null,
+          "previous_result": null,
+          "regression": false,
+          "ranker": "Magenta",
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Color(s)",
+            "source_id": "review-1798548148478",
+            "revision": "2abce19b0710485f08c8737b00806c82402e3987a046ae5f9cc8622cc476fa9f",
+            "value": "Magenta",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "review-1798548148478/input_title",
+              "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+              "start": 34,
+              "end": 41,
+              "quote": "Magenta",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.977,
+            "provenance": [
+              "ranker",
+              "dictionary",
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "Magenta",
+                "normalized": "magenta",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "review-1798548148478/input_title",
+                  "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+                  "start": 34,
+                  "end": 41,
+                  "quote": "Magenta",
+                  "trusted": true
+                },
+                "provenance": [
+                  "ranker",
+                  "dictionary",
+                  "typed"
+                ],
+                "roles": [
+                  "named color variant"
+                ],
+                "typed": 0.977,
+                "sequence": 0,
+                "support": 0.8759,
+                "absent": 0.0308,
+                "rule": true,
+                "check": "supported",
+                "raw": 0.977,
+                "confidence": 0.99
+              }
+            ],
+            "history": [
+              {
+                "before": "Magenta",
+                "proposed": "Magenta",
+                "preflight": "Magenta",
+                "after": "Magenta",
+                "outcome": "accept",
+                "locked": true,
+                "risk": 0.01,
+                "prior_risk": 0.01,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Manufacturer Stock Number",
+          "original": null,
+          "original_source": "Span ranker",
+          "original_check": "missing",
+          "original_quote": null,
+          "value": null,
+          "status": "blank",
+          "changed": false,
+          "reason": "Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "previous_version": null,
+          "previous_result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Manufacturer Stock Number",
+            "source_id": "review-1798548148478",
+            "revision": "2abce19b0710485f08c8737b00806c82402e3987a046ae5f9cc8622cc476fa9f",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "original": "6-Pack",
+          "original_source": "Submitted claim",
+          "original_check": "unsupported",
+          "original_quote": null,
+          "value": "4-Pack",
+          "status": "verified",
+          "changed": true,
+          "reason": "No trusted source quote for the original claim. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "previous_version": null,
+          "previous_result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Pack Quantity",
+            "source_id": "review-1798548148478",
+            "revision": "2abce19b0710485f08c8737b00806c82402e3987a046ae5f9cc8622cc476fa9f",
+            "value": "4-Pack",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "review-1798548148478/input_title",
+              "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+              "start": 25,
+              "end": 31,
+              "quote": "4-Pack",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.97,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "4-Pack",
+                "normalized": "4 pack",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "review-1798548148478/input_title",
+                  "revision": "3a90e8c02730c14f1a00b82d551102090cc8e7c236ac37534bda37dacd19ee05",
+                  "start": 25,
+                  "end": 31,
+                  "quote": "4-Pack",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "pack and count unit"
+                ],
+                "typed": 0.97,
+                "sequence": 0,
+                "support": 0,
+                "absent": 0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.97,
+                "confidence": 0.99
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "4-Pack",
+                "preflight": "4-Pack",
+                "after": "4-Pack",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.01,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Page Yield",
+          "original": "832",
+          "original_source": "Submitted claim",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_description",
+            "source_id": "review-1798548148478/input_description",
+            "revision": "f63b325102d7cdf25b7fe4d3b771040c7b69bf9476eab262afa11854757e2f88",
+            "start": 51,
+            "end": 54,
+            "quote": "832",
+            "trusted": true
+          },
+          "value": "1,720",
+          "status": "verified",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.8675,
+          "reference": null,
+          "result": null,
+          "previous_version": null,
+          "previous_result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Page Yield",
+            "source_id": "review-1798548148478",
+            "revision": "2abce19b0710485f08c8737b00806c82402e3987a046ae5f9cc8622cc476fa9f",
+            "value": "1,720",
+            "evidence": {
+              "source": "input_description",
+              "source_id": "review-1798548148478/input_description",
+              "revision": "f63b325102d7cdf25b7fe4d3b771040c7b69bf9476eab262afa11854757e2f88",
+              "start": 13,
+              "end": 18,
+              "quote": "1,720",
+              "trusted": true
+            },
+            "confidence": 0.8675,
+            "raw": 0.965,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "1,720",
+                "normalized": "1720",
+                "evidence": {
+                  "source": "input_description",
+                  "source_id": "review-1798548148478/input_description",
+                  "revision": "f63b325102d7cdf25b7fe4d3b771040c7b69bf9476eab262afa11854757e2f88",
+                  "start": 13,
+                  "end": 18,
+                  "quote": "1,720",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "page yield unit"
+                ],
+                "typed": 0.965,
+                "sequence": 0,
+                "support": 0,
+                "absent": 0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.965,
+                "confidence": 0.8675
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "1,720",
+                "preflight": "1,720",
+                "after": "1,720",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.1325,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        }
+      ],
+      "assessments": {
+        "readback": {
+          "status": "measured",
+          "score": 1,
+          "reason": ""
+        },
+        "schema": {
+          "status": "measured",
+          "score": 1,
+          "reason": ""
+        },
+        "evidence": {
+          "status": "measured",
+          "score": 1,
+          "reason": ""
+        },
+        "grounding": {
+          "status": "disabled"
+        },
+        "escalation": false,
+        "step_ms": 22.0048
+      },
+      "reference_checks": null,
+      "review": {
+        "choices": {},
+        "advice": {},
+        "attempts": [],
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0,
+        "status": "not_routed",
+        "step_ms": 0.2141
+      },
+      "baseline": {
+        "values": {
+          "Brand": null,
+          "Color(s)": "Magenta",
+          "Manufacturer Stock Number": null,
+          "Pack Quantity": null,
+          "Page Yield": null
+        },
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0,
+        "status": "ok",
+        "engine": "Span ranker"
+      },
+      "journal": [
+        {
+          "seq": 5,
+          "id": "review-1798548148478",
+          "kind": "plan",
+          "at": 1798548165.5523012,
+          "prev": "",
+          "link": "7afedc90ca156fa45ed6fe0b3ab387201f59581a50a11cd5d062325d924a90aa",
+          "reason": null
+        },
+        {
+          "seq": 6,
+          "id": "review-1798548148478",
+          "kind": "decide",
+          "at": 1798548165.5523903,
+          "prev": "7afedc90ca156fa45ed6fe0b3ab387201f59581a50a11cd5d062325d924a90aa",
+          "link": "c771b0ea3fb64dc0cb87c1380bb284210d32efb318872f1f888bf08de5570dfa",
+          "reason": null
+        },
+        {
+          "seq": 7,
+          "id": "review-1798548148478",
+          "kind": "commit",
+          "at": 1798548165.5529878,
+          "prev": "c771b0ea3fb64dc0cb87c1380bb284210d32efb318872f1f888bf08de5570dfa",
+          "link": "286f02e960657a8ba28ea8ab4ac12f78f9a17f41cbcce44a39f5b4b0234c1530",
+          "reason": null
+        }
+      ],
+      "withdrawn": false
+    }
+  ]
+}

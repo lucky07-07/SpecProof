@@ -1,0 +1,7 @@
+Live browser test passed a5f65fb298311aed35c536bd {
+  Brand: 'Northfield',
+  'Color(s)': 'Cyan',
+  'Manufacturer Stock Number': null,
+  'Pack Quantity': '2-Pack',
+  'Page Yield': '450'
+} 1

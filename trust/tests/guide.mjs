@@ -1,0 +1,54 @@
+import {chromium} from 'playwright-core';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const base=process.env.SP_URL||'http://127.0.0.1:8814';
+const browser=await chromium.launch({channel:process.env.CHANNEL||'chrome',headless:true});
+const p=await browser.newPage({viewport:{width:1280,height:850},acceptDownloads:true});
+const errors=[];
+p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+p.setDefaultTimeout(18000);
+const act=id=>p.locator('[data-demo="'+id+'"]').first().click();
+const fits=async()=>assert.ok(await p.evaluate(()=>document.body.scrollWidth<=innerWidth+1),'horizontal overflow');
+const fill=(key,value)=>p.fill('[name="'+key+'"]',value);
+try{
+ await p.goto(base+'/#guide');
+ await p.waitForSelector('.guide blockquote mark');
+ assert.equal(await p.innerText('.guide h1'),'What flavor is a rocks glass?');
+ await p.screenshot({path:'trust/screens/guided.png'});
+ await act(1);assert.match(await p.innerText('#gcontent'),/S3500015/);
+ await act(2);assert.match(await p.innerText('#gcontent'),/0 \/ 1[\s\S]*1 \/ 1/);
+ await act(3);
+ await fill('claims','{');await p.click('#demoForm button.primary');
+ await p.waitForSelector('#demofail:not(:empty)');
+ await fill('claims','{"Color(s)":"Black","Page Yield":"832"}');
+ await fill('description','Yields up to 1,740 pages. Compatible with printer RT-832.');
+ await p.click('#demoForm button.primary');
+ await p.waitForSelector('#jobSummary');
+ await p.waitForSelector('[data-demo="again"],#jobControls [role="alert"],#gcontent [role="alert"]',{timeout:360000});
+ console.log(await p.innerText('#gcontent'));
+ await p.screenshot({path:'trust/screens/feed.png',fullPage:true});
+ assert.match(await p.innerText('#gcontent'),/1 ready for export · 2 held/);
+ const d=p.waitForEvent('download');await p.getByText('Download ready catalog',{exact:true}).click();
+ const feed=JSON.parse(await readFile(await (await d).path(),'utf8'));
+ assert.equal(feed.published,false);assert.equal(feed.products.length,1);
+ assert.equal(feed.products[0].attributes['Page Yield'],'1,740');
+ const r=await (await p.request.get(base+'/api/runs/'+feed.job)).json();
+ assert.equal(r.duplicates,0);assert.equal(r.verified_items,3);
+ assert.equal(r.events.filter(x=>x.step==='interrupted').length,1);
+ assert.equal(r.events.filter(x=>x.step==='resume').length,1);
+ await p.click('[data-act="impact"]');
+ for(const [k,v] of Object.entries({count:'600',before:'4',after:'2',rate:'10',cost:'50'}))await fill(k,v);
+ assert.match(await p.innerText('#estimate'),/\$150\.00/);
+ await fill('after','6');assert.match(await p.innerText('#estimate'),/-\$250\.00/);
+ await fill('cost','-1');assert.doesNotMatch(await p.innerText('#estimate'),/\$/);
+ await p.click('#impactForm [type=reset]');await fits();
+ await p.goto(base+'/#lab');await p.getByText(/External test · OA-Mine/).waitFor();
+ for(const score of ['97.55%','97.39%','56.17%','28.86%'])assert.ok((await p.innerText('#main')).includes(score),score);
+ await p.setViewportSize({width:375,height:812});
+ await p.goto(base+'/#guide');await p.waitForSelector('.guide blockquote mark');await fits();
+ await p.screenshot({path:'trust/screens/guided-mobile.png'});
+ for(const id of [1,2,3]){await act(id);await fits()}
+ await act('latest');await p.waitForSelector('[data-demo="again"]');await fits();
+ await act('inspect');await p.waitForSelector('.tablewrap,table');await fits();
+ assert.deepEqual(errors,[]);console.log('PASS guide, challenge, restart, download, calculator, research and mobile')
+}finally{await browser.close()}

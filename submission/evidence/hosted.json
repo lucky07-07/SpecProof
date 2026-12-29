@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-29T12:37:15.442783+00:00",
+  "product": 10576019,
+  "trace": "0d0e1cfc204c4ea2af721e2f195c92ae",
+  "receipt": "confirmed",
+  "groundedness": {
+    "v1": {
+      "status": "measured",
+      "score": 0.0,
+      "reason": "The output incorrectly identifies 'Fashioned Anchor Fashioned' as a flavor, whereas the context lists this as part of the product name and type. The context describes the item as a 'Double Old Fashioned Glass', not a flavored product. Ensure that attributes are mapped to the correct categories based on the provided product description."
+    },
+    "v2": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": "All attributes provided in the output are explicitly supported by the context. The manufacturer stock number S3500015, the pack quantity of 6 each per case, and the size of 11 oz are all directly stated in the provided text. No external information was added."
+    }
+  },
+  "previous": {
+    "original-recheck": {
+      "trace": "a4d75a9c007d425ca91bf396110b7bf0",
+      "receipt": "confirmed"
+    },
+    "natural.fi": {
+      "trace": "c0e703a403bc49b387d67eae92888f52",
+      "receipt": "confirmed"
+    },
+    "natural.predictions.run": {
+      "trace": "c9f03bcbe7c34e4b92262d4aa5552f9b",
+      "receipt": "confirmed"
+    },
+    "challenge.fi": {
+      "trace": "951f08fb7bde450bb843e34b28b947ab",
+      "receipt": "confirmed"
+    },
+    "challenge.predictions.run": {
+      "trace": "c935ea923b524e06af1631a9ef25be03",
+      "receipt": "confirmed"
+    },
+    "retrospective.fi": {
+      "trace": "124a6ecf5599453892c99991509bbbca",
+      "receipt": "confirmed"
+    },
+    "retrospective.predictions.run": {
+      "trace": "2bc43580d6b842e4a90c97709575d7f1",
+      "receipt": "confirmed"
+    },
+    "production-smoke": {
+      "trace": "c0a9a8842a9340e796520f44ba5d4861",
+      "receipt": "confirmed"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+state/
+dist/
+.env
+*.log
+*.sqlite*
+__pycache__/

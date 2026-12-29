@@ -1,0 +1,179 @@
+1
+00:00:00,140 --> 00:00:01,994
+What flavor is a rocks glass?
+
+2
+00:00:01,994 --> 00:00:05,023
+Our first catalog system answered that question.
+
+3
+00:00:05,023 --> 00:00:08,423
+It copied three words straight from the product title.
+
+4
+00:00:10,140 --> 00:00:11,967
+Fashioned Anchor Fashioned.
+
+5
+00:00:11,967 --> 00:00:13,338
+Every word was real.
+
+6
+00:00:13,338 --> 00:00:18,037
+The relationship between those words and the flavor field was invented.
+
+7
+00:00:18,037 --> 00:00:19,603
+Raw Qwen left it blank.
+
+8
+00:00:20,140 --> 00:00:24,779
+If a retailer imports the field, shoppers could get a meaningless flavor filter.
+
+9
+00:00:24,779 --> 00:00:28,273
+A search for the exact phrase would confirm all three words.
+
+10
+00:00:31,140 --> 00:00:33,750
+Here is another problem on the same glass.
+
+11
+00:00:33,750 --> 00:00:37,088
+A new Qwen draft dropped a zero from the stock number.
+
+12
+00:00:37,088 --> 00:00:40,063
+SpecProof recovered the exact code in the title.
+
+13
+00:00:43,140 --> 00:00:45,176
+Now we will check a new listing.
+
+14
+00:00:45,176 --> 00:00:50,853
+I supplied a wrong color, a wrong pack count, and a printer number disguised as page yield.
+
+15
+00:00:53,140 --> 00:00:54,788
+This is a real local run.
+
+16
+00:00:54,788 --> 00:01:00,682
+The agent finds candidate phrases, checks what each one describes, and decides what to keep.
+
+17
+00:01:00,682 --> 00:01:03,914
+In this mode it uses learned extraction and rules.
+
+18
+00:01:03,914 --> 00:01:08,224
+We asked it to stop the Omega worker just after the database write.
+
+19
+00:01:08,224 --> 00:01:09,681
+Watch for the restart.
+
+20
+00:01:14,140 --> 00:01:19,117
+The saved record says magenta, four pack, and seventeen hundred twenty pages.
+
+21
+00:01:19,117 --> 00:01:21,031
+The stock number stays blank.
+
+22
+00:01:21,031 --> 00:01:24,732
+The compatible printer model belongs to a different item.
+
+23
+00:01:25,140 --> 00:01:28,729
+Open any decision to see the draft and the highlighted evidence.
+
+24
+00:01:28,729 --> 00:01:32,373
+Without independent labels we cannot call this an accuracy score.
+
+25
+00:01:34,140 --> 00:01:37,052
+Sometimes the safest correction is no change.
+
+26
+00:01:37,052 --> 00:01:39,395
+On this drive, the agent kept S A S.
+
+27
+00:01:39,395 --> 00:01:45,220
+The longer replacement lacked stronger evidence and would have failed the exact match test.
+
+28
+00:01:45,220 --> 00:01:47,562
+The lock can also preserve mistakes.
+
+29
+00:01:48,140 --> 00:01:53,475
+Back in the live job, two different process identifiers show the interruption and restart.
+
+30
+00:01:53,475 --> 00:01:56,758
+The agent repeated the stage step and saved one record.
+
+31
+00:01:58,140 --> 00:02:01,756
+Here is a separate hosted trace from the glassware run.
+
+32
+00:02:01,756 --> 00:02:03,887
+You can see both stage attempts.
+
+33
+00:02:03,887 --> 00:02:08,536
+We also sent both versions to Future A G I for a fresh grounding check.
+
+34
+00:02:08,536 --> 00:02:10,215
+The original scored zero.
+
+35
+00:02:10,215 --> 00:02:12,217
+The revised output scored one.
+
+36
+00:02:13,140 --> 00:02:18,031
+On a hundred and twelve natural listings, raw Qwen filled eighteen fields marked absent.
+
+37
+00:02:18,031 --> 00:02:23,417
+SpecProof filled three and increased correct values from two hundred fifty to two hundred eighty.
+
+38
+00:02:25,140 --> 00:02:27,389
+Typed rules narrowly won on F one.
+
+39
+00:02:27,389 --> 00:02:30,794
+Selective model advice changed no scored field here.
+
+40
+00:02:30,794 --> 00:02:37,412
+On a separate historical test, the new policy reduced unsupported claims but lost correct information.
+
+41
+00:02:37,412 --> 00:02:38,762
+Those losses matter.
+
+42
+00:02:39,140 --> 00:02:41,919
+Give SpecProof a listing it has never seen.
+
+43
+00:02:41,919 --> 00:02:44,129
+Interrupt it and inspect its work.
+
+44
+00:02:44,129 --> 00:02:46,213
+Today it stages catalog records.
+
+45
+00:02:46,213 --> 00:02:49,813
+Next we want to measure review time with a new merchant.

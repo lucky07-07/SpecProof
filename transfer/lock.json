@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-29T19:47:42.752839+00:00",
+  "hashes": {
+    "transfer/PROTOCOL.md": "89ca106b8560a9d79dfd4f1757e23881453389baf04f3d3f8032fe11b3884a64",
+    "transfer/study.py": "ea3fa303a7848105d53c8297a8286ba262bd6efb166a3d6bceacee2c44f4f3e6",
+    "trust/worker.py": "d177a9121ae554d0fe5ddb4b1eeee4d329b4c737fce36965feaa249f5e068ff4",
+    "v2/challenger.py": "cbcb9960c8ba1d9c4165ba2640b097754bee9f8f761db48b8221e2d327a2f233",
+    "data/fields.json": "159c75ffd99b94cacb159fa87c8fff0b0c64f622d92908af8c5cfc2661c275e6",
+    "v2/reports/policy-lock.json": "fb911e429c5b55502706ec6d7a627ced425a61c2e410c98e85b7a23b7e2546e5",
+    "v2/reports/model.json": "a7960ed19f6b225ace096c10d6dfe9fd777bbfd79cadd0f0306ff19628668877",
+    "product_validator": "f34e4425cd87d61b728ad5d26d42ca6abfd23abbc13220d36550708a8578d732"
+  },
+  "url": "https://raw.githubusercontent.com/wbsg-uni-mannheim/SelfRefinement4ExtractGPT/6fbfdf3a64021db217127a234f107836c92a07e9/data/processed_datasets/oa-mine/"
+}

@@ -1,0 +1,862 @@
+{
+  "run": {
+    "id": "abd7932f90b5ddc0c960e666",
+    "created": 1798546758.4933963,
+    "kind": "live",
+    "state": "done",
+    "trace": "c0a9a8842a9340e796520f44ba5d4861",
+    "receipt": "confirmed",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798546758.4935083,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798546758.5165062,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798546962.5978067,
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "at": 1798546973.0780234,
+        "step": "start",
+        "detail": "Omega PID 27216 \u00b7 next input"
+      },
+      {
+        "at": 1798547084.457068,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798547084.5799067,
+        "step": "evidence",
+        "detail": "Retrieved 4 candidate spans from 1 product(s)"
+      },
+      {
+        "at": 1798547092.249525,
+        "step": "extract",
+        "detail": "Finished extract for 1 product(s)"
+      },
+      {
+        "at": 1798547092.263849,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798547097.9099066,
+        "step": "arbitration",
+        "detail": "1 disputed fields received model advice. 1 selective calls."
+      },
+      {
+        "at": 1798547097.9210804,
+        "step": "review",
+        "detail": "Finished review for 1 product(s)"
+      },
+      {
+        "at": 1798547097.945643,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798547097.986926,
+        "step": "conflict",
+        "detail": "0 unresolved conflicts, 1 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798547097.993351,
+        "step": "decision",
+        "detail": "3 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798547098.001796,
+        "step": "repair",
+        "detail": "Finished repair for 1 product(s)"
+      },
+      {
+        "at": 1798547098.0230782,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798547098.1417215,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798547098.1549582,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 27216"
+      },
+      {
+        "at": 1798547098.1863606,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798547098.2112718,
+        "step": "resume",
+        "detail": "Omega PID 11092 \u00b7 next stage"
+      },
+      {
+        "at": 1798547256.6394491,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798547256.7110095,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798547256.7334628,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798547262.4575737,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798547262.4644573,
+        "step": "verify",
+        "detail": "Finished verify for 1 product(s)"
+      },
+      {
+        "at": 1798547262.541275,
+        "step": "complete",
+        "detail": "Omega run workflow_run_073c3ed3-5a32-4bb5-a25f-dee1ceb7b3f3"
+      }
+    ],
+    "count": 1,
+    "name": "Glassware \u00b7 public WDC recheck",
+    "model": "hybrid",
+    "hosted": 1,
+    "crash": 1,
+    "attempts": 1,
+    "finished": 1798547266.676399,
+    "failure": null,
+    "stop_requested": 0,
+    "mode": "live",
+    "dataset": "workspace",
+    "total": 1,
+    "verified_items": 1,
+    "duplicates": 0,
+    "withdrawals": 0
+  },
+  "products": [
+    {
+      "id": "10576019",
+      "title": "Anchor Hocking S3500015 Glass Old Fashioned Anchor Fashioned | Rocks Glass",
+      "category": "Grocery And Gourmet Food",
+      "source": {
+        "id": "10576019",
+        "category": "Grocery And Gourmet Food",
+        "input_title": "Anchor Hocking S3500015 Glass Old Fashioned Anchor Fashioned | Rocks Glass",
+        "input_description": "Double Old Fashioned Glass, 11 oz., Stolzle, New York Series (priced per case, packed 6 each per case)",
+        "fields": [
+          "Brand",
+          "Flavor",
+          "Manufacturer Stock Number",
+          "Pack Quantity",
+          "Packing Type",
+          "Product Type",
+          "Retail UPC",
+          "Size/Weight"
+        ]
+      },
+      "fields": [
+        {
+          "field": "Brand",
+          "original": "Anchor",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_title",
+            "source_id": "10576019/input_title",
+            "revision": "e130e2a3f2f078cd424384749b5c3996b3b14b4f200300b603a269ff93e85867",
+            "start": 0,
+            "end": 6,
+            "quote": "Anchor",
+            "trusted": true
+          },
+          "value": null,
+          "status": "uncertain",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Brand",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        },
+        {
+          "field": "Flavor",
+          "original": null,
+          "original_source": "Qwen draft",
+          "original_check": "missing",
+          "original_quote": null,
+          "value": null,
+          "status": "uncertain",
+          "changed": false,
+          "reason": "No sufficient source evidence. Blocked: non_food_context",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": "Fashioned Anchor Fashioned",
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Flavor",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [
+              {
+                "value": "Fashioned Anchor Fashioned",
+                "reason": "non_food_context"
+              }
+            ],
+            "candidates": [
+              {
+                "value": "Fashioned Anchor Fashioned",
+                "normalized": "fashioned anchor fashioned",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "10576019/input_title",
+                  "revision": "e130e2a3f2f078cd424384749b5c3996b3b14b4f200300b603a269ff93e85867",
+                  "start": 34,
+                  "end": 60,
+                  "quote": "Fashioned Anchor Fashioned",
+                  "trusted": true
+                },
+                "provenance": [
+                  "ranker",
+                  "sequence"
+                ],
+                "roles": [],
+                "typed": 0.0,
+                "sequence": 0.6318,
+                "support": 0.5129,
+                "absent": 0.1026,
+                "rule": false,
+                "check": "non_food_context",
+                "raw": 0.50059,
+                "confidence": 0.50059
+              }
+            ],
+            "history": [
+              {
+                "before": "Fashioned Anchor Fashioned",
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": 0.49941,
+                "review": null,
+                "reason": "No sufficient source evidence. Blocked: non_food_context"
+              }
+            ],
+            "reason": "No sufficient source evidence. Blocked: non_food_context"
+          }
+        },
+        {
+          "field": "Manufacturer Stock Number",
+          "original": "S350015",
+          "original_source": "Qwen draft",
+          "original_check": "unsupported",
+          "original_quote": null,
+          "value": "S3500015",
+          "status": "verified",
+          "changed": true,
+          "reason": "No trusted source quote for the original claim. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.59,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Manufacturer Stock Number",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": "S3500015",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "10576019/input_title",
+              "revision": "e130e2a3f2f078cd424384749b5c3996b3b14b4f200300b603a269ff93e85867",
+              "start": 15,
+              "end": 23,
+              "quote": "S3500015",
+              "trusted": true
+            },
+            "confidence": 0.59,
+            "raw": 0.59,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "S3500015",
+                "normalized": "s3500015",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "10576019/input_title",
+                  "revision": "e130e2a3f2f078cd424384749b5c3996b3b14b4f200300b603a269ff93e85867",
+                  "start": 15,
+                  "end": 23,
+                  "quote": "S3500015",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "code morphology"
+                ],
+                "typed": 0.59,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.59,
+                "confidence": 0.59
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "S3500015",
+                "preflight": "S3500015",
+                "after": "S3500015",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.41,
+                "prior_risk": null,
+                "review": {
+                  "choice": "S3500015",
+                  "index": "0"
+                },
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "original": "6",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_description",
+            "source_id": "10576019/input_description",
+            "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+            "start": 86,
+            "end": 87,
+            "quote": "6",
+            "trusted": true
+          },
+          "value": "6 each per case",
+          "status": "verified",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.97,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Pack Quantity",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": "6 each per case",
+            "evidence": {
+              "source": "input_description",
+              "source_id": "10576019/input_description",
+              "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+              "start": 86,
+              "end": 101,
+              "quote": "6 each per case",
+              "trusted": true
+            },
+            "confidence": 0.97,
+            "raw": 0.97,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "6 each per case",
+                "normalized": "6 each per case",
+                "evidence": {
+                  "source": "input_description",
+                  "source_id": "10576019/input_description",
+                  "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+                  "start": 86,
+                  "end": 101,
+                  "quote": "6 each per case",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "pack and count unit"
+                ],
+                "typed": 0.97,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.97,
+                "confidence": 0.97
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "6 each per case",
+                "preflight": "6 each per case",
+                "after": "6 each per case",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.03,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Packing Type",
+          "original": "case",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_description",
+            "source_id": "10576019/input_description",
+            "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+            "start": 73,
+            "end": 77,
+            "quote": "case",
+            "trusted": true
+          },
+          "value": null,
+          "status": "uncertain",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Packing Type",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        },
+        {
+          "field": "Product Type",
+          "original": "Glass",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_title",
+            "source_id": "10576019/input_title",
+            "revision": "e130e2a3f2f078cd424384749b5c3996b3b14b4f200300b603a269ff93e85867",
+            "start": 24,
+            "end": 29,
+            "quote": "Glass",
+            "trusted": true
+          },
+          "value": null,
+          "status": "uncertain",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Product Type",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        },
+        {
+          "field": "Retail UPC",
+          "original": null,
+          "original_source": "Qwen draft",
+          "original_check": "missing",
+          "original_quote": null,
+          "value": null,
+          "status": "blank",
+          "changed": false,
+          "reason": "Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Retail UPC",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        },
+        {
+          "field": "Size/Weight",
+          "original": "11 oz.",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_description",
+            "source_id": "10576019/input_description",
+            "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+            "start": 28,
+            "end": 34,
+            "quote": "11 oz.",
+            "trusted": true
+          },
+          "value": "11 oz",
+          "status": "verified",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.89533,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": "11 oz",
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Size/Weight",
+            "source_id": "10576019",
+            "revision": "92e08bb951aa6e313b68596f09e9937ce7837191aa8947b7c31859db8e5064dd",
+            "value": "11 oz",
+            "evidence": {
+              "source": "input_description",
+              "source_id": "10576019/input_description",
+              "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+              "start": 28,
+              "end": 33,
+              "quote": "11 oz",
+              "trusted": true
+            },
+            "confidence": 0.89533,
+            "raw": 0.89533,
+            "provenance": [
+              "ranker",
+              "sequence",
+              "dictionary"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "11 oz",
+                "normalized": "11 oz",
+                "evidence": {
+                  "source": "input_description",
+                  "source_id": "10576019/input_description",
+                  "revision": "ecb764ea945b345c8889349daf2450008722fe963a468c26a8893e3ff0042682",
+                  "start": 28,
+                  "end": 33,
+                  "quote": "11 oz",
+                  "trusted": true
+                },
+                "provenance": [
+                  "ranker",
+                  "sequence",
+                  "dictionary"
+                ],
+                "roles": [],
+                "typed": 0.0,
+                "sequence": 0.81909,
+                "support": 0.865,
+                "absent": 0.0389,
+                "rule": true,
+                "check": "supported",
+                "raw": 0.89533,
+                "confidence": 0.89533
+              }
+            ],
+            "history": [
+              {
+                "before": "11 oz",
+                "proposed": "11 oz",
+                "preflight": "11 oz",
+                "after": "11 oz",
+                "outcome": "accept",
+                "locked": true,
+                "risk": 0.10467,
+                "prior_risk": 0.10467,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        }
+      ],
+      "assessments": {
+        "readback": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "schema": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "evidence": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "grounding": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": "The extracted attributes are fully supported by the provided context. The manufacturer stock number S3500015, the pack quantity of 6 each per case, and the size of 11 oz are all explicitly stated in the source text. No external information was added, and all claims are directly traceable."
+        },
+        "escalation": false,
+        "step_ms": 5682.2743
+      },
+      "reference_checks": null,
+      "review": {
+        "choices": {
+          "Manufacturer Stock Number": [
+            "S3500015"
+          ]
+        },
+        "advice": {
+          "Manufacturer Stock Number": {
+            "choice": "S3500015",
+            "index": "0"
+          }
+        },
+        "attempts": [
+          {
+            "attempt": 1,
+            "token_reservation": 873,
+            "tokens": 170,
+            "response": "{\"Manufacturer Stock Number\": \"0\"}",
+            "outcome": "completed"
+          }
+        ],
+        "calls": 1,
+        "tokens": 170,
+        "ms": 5431.24,
+        "status": "ok",
+        "request_hash": "60191f7da06be863c2698b751224b69bb4c9e09a9f6f2b9e36db0871316694f8",
+        "step_ms": 5431.4613
+      },
+      "baseline": {
+        "values": {
+          "Brand": "Anchor",
+          "Flavor": null,
+          "Manufacturer Stock Number": "S350015",
+          "Pack Quantity": "6",
+          "Packing Type": "case",
+          "Product Type": "Glass",
+          "Retail UPC": null,
+          "Size/Weight": "11 oz."
+        },
+        "status": "ok",
+        "started": 1798547084.5848439,
+        "ms": 7655.08,
+        "calls": 1,
+        "tokens": 267,
+        "request": "9441ab9e4d5acb11c8beb0f8008136f25c49fdb6d1c622a12bf3e6186485afa6",
+        "engine": "Qwen draft"
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "id": "10576019",
+          "kind": "plan",
+          "at": 1798547098.0379837,
+          "prev": "",
+          "link": "f8a75c25ea85eed7893da8dbead6906740c6e7211d163e49b03e61af6c746802",
+          "reason": null
+        },
+        {
+          "seq": 2,
+          "id": "10576019",
+          "kind": "decide",
+          "at": 1798547098.118899,
+          "prev": "f8a75c25ea85eed7893da8dbead6906740c6e7211d163e49b03e61af6c746802",
+          "link": "77fe5c15e1d17dd18bf77b7af1256993f5676c68fe0815e34dc45f46921deda0",
+          "reason": null
+        },
+        {
+          "seq": 3,
+          "id": "10576019",
+          "kind": "commit",
+          "at": 1798547098.1351125,
+          "prev": "77fe5c15e1d17dd18bf77b7af1256993f5676c68fe0815e34dc45f46921deda0",
+          "link": "d548e639b12e847eb6c0e96cea2e9aa146a271ad44f02f9a352f0f6a64f7e3d8",
+          "reason": null
+        }
+      ],
+      "withdrawn": false
+    }
+  ]
+}

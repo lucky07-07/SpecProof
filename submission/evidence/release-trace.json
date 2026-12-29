@@ -1,0 +1,67 @@
+{
+  "trace": "c0a9a8842a9340e796520f44ba5d4861",
+  "service": "api.futureagi.com",
+  "checked": "2026-12-29T20:02:32.595717+00:00",
+  "spans": [
+    {
+      "level": 0,
+      "name": "specproof.omega",
+      "start_time": "2026-12-29T12:22:53.041728Z",
+      "end_time": "2026-12-29T12:27:42.583231Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.extract",
+      "start_time": "2026-12-29T12:24:44.486492Z",
+      "end_time": "2026-12-29T12:24:52.249059Z"
+    },
+    {
+      "level": 2,
+      "name": "specproof.baseline",
+      "start_time": "2026-12-29T12:24:44.584802Z",
+      "end_time": "2026-12-29T12:24:52.240013Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.review",
+      "start_time": "2026-12-29T12:24:52.273197Z",
+      "end_time": "2026-12-29T12:24:57.920717Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.repair",
+      "start_time": "2026-12-29T12:24:57.955083Z",
+      "end_time": "2026-12-29T12:24:58.001322Z"
+    },
+    {
+      "level": 2,
+      "name": "specproof.decision",
+      "start_time": "2026-12-29T12:24:57.958566Z",
+      "end_time": "2026-12-29T12:24:57.958944Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.stage",
+      "start_time": "2026-12-29T12:24:58.033889Z",
+      "end_time": "2026-12-29T12:24:58.141084Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.stage",
+      "start_time": "2026-12-29T12:27:36.702979Z",
+      "end_time": "2026-12-29T12:27:36.710643Z"
+    },
+    {
+      "level": 1,
+      "name": "specproof.verify",
+      "start_time": "2026-12-29T12:27:36.752763Z",
+      "end_time": "2026-12-29T12:27:42.464012Z"
+    },
+    {
+      "level": 2,
+      "name": "specproof.groundedness",
+      "start_time": "2026-12-29T12:27:39.093379Z",
+      "end_time": "2026-12-29T12:27:42.436630Z"
+    }
+  ]
+}

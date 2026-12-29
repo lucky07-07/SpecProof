@@ -1,0 +1,431 @@
+{
+  "natural": {
+    "post_hoc": true,
+    "additions": [
+      {
+        "id": 7441869,
+        "field": "Page Yield",
+        "quote": "620 Page",
+        "value": "620"
+      }
+    ],
+    "methods": {
+      "rules": {
+        "counts": {
+          "missed": 136,
+          "different": 36,
+          "blank": 260,
+          "match": 121,
+          "unsupported": 7
+        },
+        "precision": 0.7378048780487805,
+        "recall": 0.4129692832764505,
+        "f1": 0.5295404814004376,
+        "unsupported_rate": 0.026217228464419477,
+        "coverage": 0.29285714285714287
+      },
+      "sequence": {
+        "counts": {
+          "missed": 164,
+          "blank": 263,
+          "match": 111,
+          "different": 18,
+          "unsupported": 4
+        },
+        "precision": 0.8345864661654135,
+        "recall": 0.378839590443686,
+        "f1": 0.5211267605633803,
+        "unsupported_rate": 0.0149812734082397,
+        "coverage": 0.2375
+      },
+      "reranked": {
+        "counts": {
+          "missed": 121,
+          "different": 34,
+          "blank": 259,
+          "match": 138,
+          "unsupported": 8
+        },
+        "precision": 0.7666666666666667,
+        "recall": 0.4709897610921502,
+        "f1": 0.5835095137420718,
+        "unsupported_rate": 0.0299625468164794,
+        "coverage": 0.32142857142857145
+      },
+      "qwen": {
+        "counts": {
+          "match": 251,
+          "blank": 250,
+          "different": 33,
+          "unsupported": 17,
+          "missed": 9
+        },
+        "precision": 0.8338870431893688,
+        "recall": 0.856655290102389,
+        "f1": 0.8451178451178452,
+        "unsupported_rate": 0.06367041198501873,
+        "coverage": 0.5375
+      },
+      "literal": {
+        "counts": {
+          "match": 251,
+          "blank": 250,
+          "different": 33,
+          "unsupported": 17,
+          "missed": 9
+        },
+        "precision": 0.8338870431893688,
+        "recall": 0.856655290102389,
+        "f1": 0.8451178451178452,
+        "unsupported_rate": 0.06367041198501873,
+        "coverage": 0.5375
+      },
+      "review": {
+        "counts": {
+          "match": 213,
+          "blank": 256,
+          "different": 31,
+          "missed": 49,
+          "unsupported": 11
+        },
+        "precision": 0.8352941176470589,
+        "recall": 0.726962457337884,
+        "f1": 0.7773722627737226,
+        "unsupported_rate": 0.04119850187265917,
+        "coverage": 0.45535714285714285
+      },
+      "specproof": {
+        "counts": {
+          "match": 181,
+          "different": 35,
+          "blank": 253,
+          "missed": 77,
+          "unsupported": 14
+        },
+        "precision": 0.7869565217391304,
+        "recall": 0.6177474402730375,
+        "f1": 0.6921606118546845,
+        "unsupported_rate": 0.052434456928838954,
+        "coverage": 0.4107142857142857
+      },
+      "consensus": {
+        "counts": {
+          "match": 281,
+          "blank": 265,
+          "missed": 12,
+          "unsupported": 2
+        },
+        "precision": 0.9929328621908127,
+        "recall": 0.9590443686006825,
+        "f1": 0.9756944444444444,
+        "unsupported_rate": 0.00749063670411985,
+        "coverage": 0.5053571428571428
+      },
+      "no_llm": {
+        "counts": {
+          "match": 281,
+          "blank": 265,
+          "missed": 12,
+          "unsupported": 2
+        },
+        "precision": 0.9929328621908127,
+        "recall": 0.9590443686006825,
+        "f1": 0.9756944444444444,
+        "unsupported_rate": 0.00749063670411985,
+        "coverage": 0.5053571428571428
+      },
+      "no_lock": {
+        "counts": {
+          "match": 281,
+          "blank": 266,
+          "missed": 12,
+          "unsupported": 1
+        },
+        "precision": 0.9964539007092199,
+        "recall": 0.9590443686006825,
+        "f1": 0.9773913043478261,
+        "unsupported_rate": 0.003745318352059925,
+        "coverage": 0.5035714285714286
+      },
+      "no_semantics": {
+        "counts": {
+          "match": 281,
+          "blank": 265,
+          "missed": 12,
+          "unsupported": 2
+        },
+        "precision": 0.9929328621908127,
+        "recall": 0.9590443686006825,
+        "f1": 0.9756944444444444,
+        "unsupported_rate": 0.00749063670411985,
+        "coverage": 0.5053571428571428
+      },
+      "no_calibration": {
+        "counts": {
+          "match": 286,
+          "blank": 258,
+          "unsupported": 9,
+          "missed": 7
+        },
+        "precision": 0.9694915254237289,
+        "recall": 0.9761092150170648,
+        "f1": 0.9727891156462585,
+        "unsupported_rate": 0.033707865168539325,
+        "coverage": 0.5267857142857143
+      },
+      "no_typed": {
+        "counts": {
+          "missed": 178,
+          "blank": 265,
+          "match": 103,
+          "different": 12,
+          "unsupported": 2
+        },
+        "precision": 0.8803418803418803,
+        "recall": 0.3515358361774744,
+        "f1": 0.5024390243902439,
+        "unsupported_rate": 0.00749063670411985,
+        "coverage": 0.20892857142857144
+      },
+      "typed_rules": {
+        "counts": {
+          "match": 280,
+          "blank": 267,
+          "missed": 13
+        },
+        "precision": 1.0,
+        "recall": 0.9556313993174061,
+        "f1": 0.9773123909249564,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5
+      },
+      "guarded_rules": {
+        "counts": {
+          "match": 280,
+          "blank": 267,
+          "missed": 13
+        },
+        "precision": 1.0,
+        "recall": 0.9556313993174061,
+        "f1": 0.9773123909249564,
+        "unsupported_rate": 0.0,
+        "coverage": 0.5
+      }
+    }
+  },
+  "challenge": {
+    "post_hoc": true,
+    "additions": [
+      {
+        "id": 4660138,
+        "field": "Page Yield",
+        "quote": "240 Page",
+        "value": "240"
+      }
+    ],
+    "methods": {
+      "rules": {
+        "counts": {
+          "missed": 55,
+          "blank": 121,
+          "match": 52,
+          "different": 12
+        },
+        "precision": 0.8125,
+        "recall": 0.4369747899159664,
+        "f1": 0.5683060109289617,
+        "unsupported_rate": 0.0,
+        "coverage": 0.26666666666666666
+      },
+      "sequence": {
+        "counts": {
+          "missed": 69,
+          "blank": 112,
+          "match": 41,
+          "unsupported": 9,
+          "different": 9
+        },
+        "precision": 0.6949152542372882,
+        "recall": 0.3445378151260504,
+        "f1": 0.4606741573033708,
+        "unsupported_rate": 0.0743801652892562,
+        "coverage": 0.24583333333333332
+      },
+      "reranked": {
+        "counts": {
+          "missed": 47,
+          "blank": 113,
+          "match": 56,
+          "unsupported": 8,
+          "different": 16
+        },
+        "precision": 0.7,
+        "recall": 0.47058823529411764,
+        "f1": 0.5628140703517588,
+        "unsupported_rate": 0.06611570247933884,
+        "coverage": 0.3333333333333333
+      },
+      "qwen": {
+        "counts": {
+          "match": 97,
+          "different": 17,
+          "blank": 84,
+          "unsupported": 37,
+          "missed": 5
+        },
+        "precision": 0.6423841059602649,
+        "recall": 0.8151260504201681,
+        "f1": 0.7185185185185186,
+        "unsupported_rate": 0.30578512396694213,
+        "coverage": 0.6291666666666667
+      },
+      "literal": {
+        "counts": {
+          "match": 97,
+          "different": 17,
+          "blank": 84,
+          "unsupported": 37,
+          "missed": 5
+        },
+        "precision": 0.6423841059602649,
+        "recall": 0.8151260504201681,
+        "f1": 0.7185185185185186,
+        "unsupported_rate": 0.30578512396694213,
+        "coverage": 0.6291666666666667
+      },
+      "review": {
+        "counts": {
+          "match": 77,
+          "different": 11,
+          "blank": 107,
+          "missed": 31,
+          "unsupported": 14
+        },
+        "precision": 0.7549019607843137,
+        "recall": 0.6470588235294118,
+        "f1": 0.6968325791855203,
+        "unsupported_rate": 0.11570247933884298,
+        "coverage": 0.425
+      },
+      "specproof": {
+        "counts": {
+          "match": 73,
+          "missed": 29,
+          "blank": 109,
+          "unsupported": 12,
+          "different": 17
+        },
+        "precision": 0.7156862745098039,
+        "recall": 0.6134453781512605,
+        "f1": 0.6606334841628959,
+        "unsupported_rate": 0.09917355371900827,
+        "coverage": 0.425
+      },
+      "consensus": {
+        "counts": {
+          "match": 104,
+          "blank": 120,
+          "missed": 15,
+          "unsupported": 1
+        },
+        "precision": 0.9904761904761905,
+        "recall": 0.8739495798319328,
+        "f1": 0.9285714285714286,
+        "unsupported_rate": 0.008264462809917356,
+        "coverage": 0.4375
+      },
+      "no_llm": {
+        "counts": {
+          "match": 104,
+          "blank": 120,
+          "missed": 15,
+          "unsupported": 1
+        },
+        "precision": 0.9904761904761905,
+        "recall": 0.8739495798319328,
+        "f1": 0.9285714285714286,
+        "unsupported_rate": 0.008264462809917356,
+        "coverage": 0.4375
+      },
+      "no_lock": {
+        "counts": {
+          "match": 104,
+          "blank": 120,
+          "missed": 15,
+          "unsupported": 1
+        },
+        "precision": 0.9904761904761905,
+        "recall": 0.8739495798319328,
+        "f1": 0.9285714285714286,
+        "unsupported_rate": 0.008264462809917356,
+        "coverage": 0.4375
+      },
+      "no_semantics": {
+        "counts": {
+          "match": 104,
+          "blank": 108,
+          "unsupported": 13,
+          "missed": 14,
+          "different": 1
+        },
+        "precision": 0.8813559322033898,
+        "recall": 0.8739495798319328,
+        "f1": 0.8776371308016878,
+        "unsupported_rate": 0.10743801652892562,
+        "coverage": 0.49166666666666664
+      },
+      "no_calibration": {
+        "counts": {
+          "match": 106,
+          "blank": 114,
+          "unsupported": 7,
+          "missed": 13
+        },
+        "precision": 0.9380530973451328,
+        "recall": 0.8907563025210085,
+        "f1": 0.9137931034482759,
+        "unsupported_rate": 0.05785123966942149,
+        "coverage": 0.4708333333333333
+      },
+      "no_typed": {
+        "counts": {
+          "missed": 75,
+          "blank": 121,
+          "match": 40,
+          "different": 4
+        },
+        "precision": 0.9090909090909091,
+        "recall": 0.33613445378151263,
+        "f1": 0.49079754601226994,
+        "unsupported_rate": 0.0,
+        "coverage": 0.18333333333333332
+      },
+      "typed_rules": {
+        "counts": {
+          "match": 103,
+          "blank": 108,
+          "unsupported": 13,
+          "missed": 16
+        },
+        "precision": 0.8879310344827587,
+        "recall": 0.865546218487395,
+        "f1": 0.8765957446808511,
+        "unsupported_rate": 0.10743801652892562,
+        "coverage": 0.48333333333333334
+      },
+      "guarded_rules": {
+        "counts": {
+          "match": 103,
+          "blank": 120,
+          "missed": 16,
+          "unsupported": 1
+        },
+        "precision": 0.9903846153846154,
+        "recall": 0.865546218487395,
+        "f1": 0.9237668161434978,
+        "unsupported_rate": 0.008264462809917356,
+        "coverage": 0.43333333333333335
+      }
+    }
+  }
+}

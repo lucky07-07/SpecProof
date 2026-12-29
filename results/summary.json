@@ -1,0 +1,716 @@
+{
+  "products": 354,
+  "fields": 5465,
+  "methods": {
+    "rules": {
+      "match": 1509,
+      "different": 332,
+      "missed": 468,
+      "unsupported": 139,
+      "blank": 3017,
+      "absence_rate": 0.044043,
+      "recall": 0.65353,
+      "precision": 0.762121,
+      "f1": 0.703661,
+      "products_with_additions": 89,
+      "fully_exact": 66,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 477,
+          "different": 97,
+          "missed": 71,
+          "unsupported": 17,
+          "blank": 973,
+          "absence_rate": 0.017172,
+          "recall": 0.739535,
+          "precision": 0.807107,
+          "f1": 0.771845
+        },
+        "Grocery And Gourmet Food": {
+          "match": 83,
+          "different": 17,
+          "missed": 27,
+          "unsupported": 1,
+          "blank": 32,
+          "absence_rate": 0.030303,
+          "recall": 0.653543,
+          "precision": 0.821782,
+          "f1": 0.72807
+        },
+        "Home And Garden": {
+          "match": 347,
+          "different": 93,
+          "missed": 219,
+          "unsupported": 88,
+          "blank": 1033,
+          "absence_rate": 0.078501,
+          "recall": 0.526555,
+          "precision": 0.657197,
+          "f1": 0.584667
+        },
+        "Jewelry": {
+          "match": 303,
+          "different": 4,
+          "missed": 6,
+          "unsupported": 7,
+          "blank": 238,
+          "absence_rate": 0.028571,
+          "recall": 0.968051,
+          "precision": 0.964968,
+          "f1": 0.966507
+        },
+        "Office Products": {
+          "match": 299,
+          "different": 121,
+          "missed": 145,
+          "unsupported": 26,
+          "blank": 741,
+          "absence_rate": 0.033898,
+          "recall": 0.529204,
+          "precision": 0.670404,
+          "f1": 0.591494
+        }
+      },
+      "paired": {
+        "lost": 29,
+        "gained": 497,
+        "recall_delta_ci": [
+          0.183208,
+          0.222552
+        ],
+        "absence_delta_ci": [
+          -0.034494,
+          -0.01802
+        ]
+      },
+      "summed_ms": 227.39
+    },
+    "sequence": {
+      "match": 1902,
+      "different": 138,
+      "missed": 269,
+      "unsupported": 40,
+      "blank": 3116,
+      "absence_rate": 0.012674,
+      "recall": 0.823733,
+      "precision": 0.914423,
+      "f1": 0.866712,
+      "products_with_additions": 35,
+      "fully_exact": 134,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 556,
+          "different": 20,
+          "missed": 69,
+          "unsupported": 8,
+          "blank": 982,
+          "absence_rate": 0.008081,
+          "recall": 0.862016,
+          "precision": 0.952055,
+          "f1": 0.904801
+        },
+        "Grocery And Gourmet Food": {
+          "match": 93,
+          "different": 7,
+          "missed": 27,
+          "unsupported": 6,
+          "blank": 27,
+          "absence_rate": 0.181818,
+          "recall": 0.732283,
+          "precision": 0.877358,
+          "f1": 0.798283
+        },
+        "Home And Garden": {
+          "match": 539,
+          "different": 48,
+          "missed": 72,
+          "unsupported": 15,
+          "blank": 1106,
+          "absence_rate": 0.013381,
+          "recall": 0.817906,
+          "precision": 0.895349,
+          "f1": 0.854877
+        },
+        "Jewelry": {
+          "match": 302,
+          "different": 3,
+          "missed": 8,
+          "unsupported": 1,
+          "blank": 244,
+          "absence_rate": 0.004082,
+          "recall": 0.964856,
+          "precision": 0.986928,
+          "f1": 0.975767
+        },
+        "Office Products": {
+          "match": 412,
+          "different": 60,
+          "missed": 93,
+          "unsupported": 10,
+          "blank": 757,
+          "absence_rate": 0.013038,
+          "recall": 0.729204,
+          "precision": 0.854772,
+          "f1": 0.787011
+        }
+      },
+      "paired": {
+        "lost": 19,
+        "gained": 94,
+        "recall_delta_ci": [
+          0.024028,
+          0.04134
+        ],
+        "absence_delta_ci": [
+          0.002147,
+          0.008475
+        ]
+      },
+      "summed_ms": 1284.32
+    },
+    "reranked": {
+      "match": 1935,
+      "different": 119,
+      "missed": 255,
+      "unsupported": 55,
+      "blank": 3101,
+      "absence_rate": 0.017427,
+      "recall": 0.838025,
+      "precision": 0.917496,
+      "f1": 0.875962,
+      "products_with_additions": 48,
+      "fully_exact": 145,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 567,
+          "different": 14,
+          "missed": 64,
+          "unsupported": 14,
+          "blank": 976,
+          "absence_rate": 0.014141,
+          "recall": 0.87907,
+          "precision": 0.952941,
+          "f1": 0.914516
+        },
+        "Grocery And Gourmet Food": {
+          "match": 97,
+          "different": 8,
+          "missed": 22,
+          "unsupported": 7,
+          "blank": 26,
+          "absence_rate": 0.212121,
+          "recall": 0.76378,
+          "precision": 0.866071,
+          "f1": 0.811715
+        },
+        "Home And Garden": {
+          "match": 546,
+          "different": 38,
+          "missed": 75,
+          "unsupported": 14,
+          "blank": 1107,
+          "absence_rate": 0.012489,
+          "recall": 0.828528,
+          "precision": 0.913043,
+          "f1": 0.868735
+        },
+        "Jewelry": {
+          "match": 304,
+          "different": 5,
+          "missed": 4,
+          "unsupported": 7,
+          "blank": 238,
+          "absence_rate": 0.028571,
+          "recall": 0.971246,
+          "precision": 0.962025,
+          "f1": 0.966614
+        },
+        "Office Products": {
+          "match": 421,
+          "different": 54,
+          "missed": 90,
+          "unsupported": 13,
+          "blank": 754,
+          "absence_rate": 0.016949,
+          "recall": 0.745133,
+          "precision": 0.862705,
+          "f1": 0.79962
+        }
+      },
+      "paired": {
+        "lost": 8,
+        "gained": 50,
+        "recall_delta_ci": [
+          0.011868,
+          0.024605
+        ],
+        "absence_delta_ci": [
+          -0.001606,
+          0.00245
+        ]
+      },
+      "summed_ms": 4818.79
+    },
+    "qwen": {
+      "match": 1632,
+      "different": 508,
+      "missed": 169,
+      "unsupported": 409,
+      "blank": 2747,
+      "absence_rate": 0.129594,
+      "recall": 0.706799,
+      "precision": 0.640251,
+      "f1": 0.671881,
+      "products_with_additions": 215,
+      "fully_exact": 53,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 487,
+          "different": 98,
+          "missed": 60,
+          "unsupported": 134,
+          "blank": 856,
+          "absence_rate": 0.135354,
+          "recall": 0.755039,
+          "precision": 0.67733,
+          "f1": 0.714076
+        },
+        "Grocery And Gourmet Food": {
+          "match": 99,
+          "different": 26,
+          "missed": 2,
+          "unsupported": 5,
+          "blank": 28,
+          "absence_rate": 0.151515,
+          "recall": 0.779528,
+          "precision": 0.761538,
+          "f1": 0.770428
+        },
+        "Home And Garden": {
+          "match": 415,
+          "different": 197,
+          "missed": 47,
+          "unsupported": 164,
+          "blank": 957,
+          "absence_rate": 0.146298,
+          "recall": 0.629742,
+          "precision": 0.534794,
+          "f1": 0.578397
+        },
+        "Jewelry": {
+          "match": 262,
+          "different": 34,
+          "missed": 17,
+          "unsupported": 7,
+          "blank": 238,
+          "absence_rate": 0.028571,
+          "recall": 0.837061,
+          "precision": 0.864686,
+          "f1": 0.850649
+        },
+        "Office Products": {
+          "match": 369,
+          "different": 153,
+          "missed": 43,
+          "unsupported": 99,
+          "blank": 668,
+          "absence_rate": 0.129074,
+          "recall": 0.653097,
+          "precision": 0.594203,
+          "f1": 0.62226
+        }
+      },
+      "paired": {
+        "lost": 151,
+        "gained": 496,
+        "recall_delta_ci": [
+          0.125889,
+          0.173742
+        ],
+        "absence_delta_ci": [
+          -0.125946,
+          -0.097603
+        ]
+      },
+      "summed_ms": 2223579.57
+    },
+    "literal": {
+      "match": 1631,
+      "different": 480,
+      "missed": 198,
+      "unsupported": 407,
+      "blank": 2749,
+      "absence_rate": 0.128961,
+      "recall": 0.706366,
+      "precision": 0.647736,
+      "f1": 0.675782,
+      "products_with_additions": 214,
+      "fully_exact": 53,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 487,
+          "different": 85,
+          "missed": 73,
+          "unsupported": 134,
+          "blank": 856,
+          "absence_rate": 0.135354,
+          "recall": 0.755039,
+          "precision": 0.689802,
+          "f1": 0.720947
+        },
+        "Grocery And Gourmet Food": {
+          "match": 99,
+          "different": 24,
+          "missed": 4,
+          "unsupported": 5,
+          "blank": 28,
+          "absence_rate": 0.151515,
+          "recall": 0.779528,
+          "precision": 0.773438,
+          "f1": 0.776471
+        },
+        "Home And Garden": {
+          "match": 414,
+          "different": 188,
+          "missed": 57,
+          "unsupported": 163,
+          "blank": 958,
+          "absence_rate": 0.145406,
+          "recall": 0.628225,
+          "precision": 0.541176,
+          "f1": 0.581461
+        },
+        "Jewelry": {
+          "match": 262,
+          "different": 34,
+          "missed": 17,
+          "unsupported": 7,
+          "blank": 238,
+          "absence_rate": 0.028571,
+          "recall": 0.837061,
+          "precision": 0.864686,
+          "f1": 0.850649
+        },
+        "Office Products": {
+          "match": 369,
+          "different": 149,
+          "missed": 47,
+          "unsupported": 98,
+          "blank": 669,
+          "absence_rate": 0.127771,
+          "recall": 0.653097,
+          "precision": 0.599026,
+          "f1": 0.624894
+        }
+      },
+      "paired": {
+        "lost": 150,
+        "gained": 496,
+        "recall_delta_ci": [
+          0.126376,
+          0.174301
+        ],
+        "absence_delta_ci": [
+          -0.125273,
+          -0.097061
+        ]
+      },
+      "summed_ms": 2223720.36
+    },
+    "review": {
+      "match": 1320,
+      "different": 296,
+      "missed": 693,
+      "unsupported": 102,
+      "blank": 3054,
+      "absence_rate": 0.032319,
+      "recall": 0.571676,
+      "precision": 0.768335,
+      "f1": 0.655575,
+      "products_with_additions": 86,
+      "fully_exact": 27,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 398,
+          "different": 41,
+          "missed": 206,
+          "unsupported": 19,
+          "blank": 971,
+          "absence_rate": 0.019192,
+          "recall": 0.617054,
+          "precision": 0.868996,
+          "f1": 0.721668
+        },
+        "Grocery And Gourmet Food": {
+          "match": 79,
+          "different": 13,
+          "missed": 35,
+          "unsupported": 1,
+          "blank": 32,
+          "absence_rate": 0.030303,
+          "recall": 0.622047,
+          "precision": 0.849462,
+          "f1": 0.718182
+        },
+        "Home And Garden": {
+          "match": 340,
+          "different": 130,
+          "missed": 189,
+          "unsupported": 48,
+          "blank": 1073,
+          "absence_rate": 0.042819,
+          "recall": 0.515933,
+          "precision": 0.656371,
+          "f1": 0.57774
+        },
+        "Jewelry": {
+          "match": 216,
+          "different": 22,
+          "missed": 75,
+          "unsupported": 1,
+          "blank": 244,
+          "absence_rate": 0.004082,
+          "recall": 0.690096,
+          "precision": 0.903766,
+          "f1": 0.782609
+        },
+        "Office Products": {
+          "match": 287,
+          "different": 90,
+          "missed": 188,
+          "unsupported": 33,
+          "blank": 734,
+          "absence_rate": 0.043025,
+          "recall": 0.507965,
+          "precision": 0.7,
+          "f1": 0.588718
+        }
+      },
+      "paired": {
+        "lost": 97,
+        "gained": 754,
+        "recall_delta_ci": [
+          0.260623,
+          0.30906
+        ],
+        "absence_delta_ci": [
+          -0.0219,
+          -0.007381
+        ]
+      },
+      "summed_ms": 3131573.02
+    },
+    "specproof": {
+      "match": 1977,
+      "different": 156,
+      "missed": 176,
+      "unsupported": 56,
+      "blank": 3100,
+      "absence_rate": 0.017744,
+      "recall": 0.856215,
+      "precision": 0.903152,
+      "f1": 0.879057,
+      "products_with_additions": 49,
+      "fully_exact": 159,
+      "categories": {
+        "Computers And Accessories": {
+          "match": 579,
+          "different": 26,
+          "missed": 40,
+          "unsupported": 14,
+          "blank": 976,
+          "absence_rate": 0.014141,
+          "recall": 0.897674,
+          "precision": 0.93538,
+          "f1": 0.916139
+        },
+        "Grocery And Gourmet Food": {
+          "match": 103,
+          "different": 9,
+          "missed": 15,
+          "unsupported": 7,
+          "blank": 26,
+          "absence_rate": 0.212121,
+          "recall": 0.811024,
+          "precision": 0.865546,
+          "f1": 0.837398
+        },
+        "Home And Garden": {
+          "match": 558,
+          "different": 49,
+          "missed": 52,
+          "unsupported": 15,
+          "blank": 1106,
+          "absence_rate": 0.013381,
+          "recall": 0.846737,
+          "precision": 0.897106,
+          "f1": 0.871194
+        },
+        "Jewelry": {
+          "match": 306,
+          "different": 5,
+          "missed": 2,
+          "unsupported": 7,
+          "blank": 238,
+          "absence_rate": 0.028571,
+          "recall": 0.977636,
+          "precision": 0.962264,
+          "f1": 0.969889
+        },
+        "Office Products": {
+          "match": 431,
+          "different": 67,
+          "missed": 67,
+          "unsupported": 13,
+          "blank": 754,
+          "absence_rate": 0.016949,
+          "recall": 0.762832,
+          "precision": 0.843444,
+          "f1": 0.801115
+        }
+      },
+      "summed_ms": 3136683.24
+    }
+  },
+  "job": {
+    "id": "737fba6b6f51db3498e6bd5d",
+    "created": 1798494321.8519797,
+    "kind": "benchmark",
+    "state": "done",
+    "trace": "a8015f8d9ffa444d85a303cbc82157ba",
+    "receipt": "confirmed",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798494321.9017544,
+        "step": "start",
+        "detail": "Omega PID 18424 \u00b7 next input"
+      },
+      {
+        "at": 1798494325.5438843,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798494328.6975524,
+        "step": "extract",
+        "detail": "Finished extract for 354 product(s)"
+      },
+      {
+        "at": 1798494328.7111526,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798494331.912674,
+        "step": "review",
+        "detail": "Finished review for 354 product(s)"
+      },
+      {
+        "at": 1798494331.9260077,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798494347.4581966,
+        "step": "repair",
+        "detail": "Finished repair for 354 product(s)"
+      },
+      {
+        "at": 1798494347.4735632,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798494352.4143105,
+        "step": "stage",
+        "detail": "Finished stage for 354 product(s)"
+      },
+      {
+        "at": 1798494352.4203804,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 18424"
+      },
+      {
+        "at": 1798494352.4401703,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798494352.4767,
+        "step": "resume",
+        "detail": "Omega PID 22108 \u00b7 next stage"
+      },
+      {
+        "at": 1798494356.3421898,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798494357.5451684,
+        "step": "stage",
+        "detail": "Finished stage for 354 product(s)"
+      },
+      {
+        "at": 1798494357.5899217,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798494374.0091486,
+        "step": "verify",
+        "detail": "Finished verify for 354 product(s)"
+      },
+      {
+        "at": 1798494374.0241444,
+        "step": "complete",
+        "detail": "Omega run workflow_run_72e4ad65-b6cb-4de0-ad82-d03459f9710e"
+      }
+    ],
+    "count": 354
+  },
+  "grounding": [
+    {
+      "id": 7230884,
+      "status": "measured",
+      "score": 1.0
+    },
+    {
+      "id": 3316138,
+      "status": "measured",
+      "score": 1.0
+    },
+    {
+      "id": 7979318,
+      "status": "measured",
+      "score": 1.0
+    },
+    {
+      "id": 10576019,
+      "status": "measured",
+      "score": 0.0
+    },
+    {
+      "id": 16147776,
+      "status": "measured",
+      "score": 1.0
+    }
+  ],
+  "scoring_trace": "85c77664acc84baf8a758b1d24e1d505",
+  "scoring_receipt": "confirmed",
+  "fi_measured": 354,
+  "fi_no_additions": 305,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "calls": 708,
+  "inference_status": {
+    "ok": 708
+  },
+  "inference_wall_seconds": 1047.47
+}

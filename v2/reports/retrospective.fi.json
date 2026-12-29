@@ -1,0 +1,20 @@
+{
+  "trace": "124a6ecf5599453892c99991509bbbca",
+  "receipt": "confirmed",
+  "correctness": {
+    "measured": 354,
+    "passed": 127
+  },
+  "sufficiency": {
+    "measured": 354,
+    "passed": 246
+  },
+  "non_regression": {
+    "measured": 354,
+    "passed": 290
+  },
+  "correction": {
+    "measured": 136,
+    "passed": 52
+  }
+}

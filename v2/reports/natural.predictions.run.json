@@ -1,0 +1,105 @@
+{
+  "id": "8aabf67c6c3de34bcd3c11e9",
+  "created": 1798543755.0711052,
+  "kind": "natural",
+  "state": "done",
+  "trace": "c9f03bcbe7c34e4b92262d4aa5552f9b",
+  "receipt": "confirmed",
+  "completed": [
+    "input",
+    "extract",
+    "review",
+    "repair",
+    "stage",
+    "verify"
+  ],
+  "events": [
+    {
+      "at": 1798543755.139777,
+      "step": "start",
+      "detail": "Omega PID 23460 \u00b7 next input"
+    },
+    {
+      "at": 1798543844.8624637,
+      "step": "extract",
+      "detail": "Started extract"
+    },
+    {
+      "at": 1798543851.6128995,
+      "step": "extract",
+      "detail": "Finished extract for 112 product(s)"
+    },
+    {
+      "at": 1798543851.6453037,
+      "step": "review",
+      "detail": "Started review"
+    },
+    {
+      "at": 1798543884.2330246,
+      "step": "review",
+      "detail": "Finished review for 112 product(s)"
+    },
+    {
+      "at": 1798543884.3420947,
+      "step": "repair",
+      "detail": "Started repair"
+    },
+    {
+      "at": 1798543888.618492,
+      "step": "repair",
+      "detail": "Finished repair for 112 product(s)"
+    },
+    {
+      "at": 1798543888.7346377,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798543891.9442933,
+      "step": "stage",
+      "detail": "Finished stage for 112 product(s)"
+    },
+    {
+      "at": 1798543891.9516447,
+      "step": "interrupted",
+      "detail": "Stopped Omega worker 23460"
+    },
+    {
+      "at": 1798543891.978056,
+      "step": "retry",
+      "detail": "Worker exited. Reloading last durable checkpoint."
+    },
+    {
+      "at": 1798543892.0120485,
+      "step": "resume",
+      "detail": "Omega PID 26036 \u00b7 next stage"
+    },
+    {
+      "at": 1798543930.6289747,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798543934.6267848,
+      "step": "stage",
+      "detail": "Finished stage for 112 product(s)"
+    },
+    {
+      "at": 1798543934.6616251,
+      "step": "verify",
+      "detail": "Started verify"
+    },
+    {
+      "at": 1798543943.714062,
+      "step": "verify",
+      "detail": "Finished verify for 112 product(s)"
+    },
+    {
+      "at": 1798543943.8066368,
+      "step": "complete",
+      "detail": "Omega run workflow_run_e5130d45-fcf6-4577-9bb2-7886fc34b0ee"
+    }
+  ],
+  "count": 112,
+  "digest": "663c6cf33ad1584f3b130eea636e67a2307f24d3b9d84699bda2161d304d9207"
+}

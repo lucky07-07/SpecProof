@@ -1,0 +1,80 @@
+{
+  "id": "e7c629831e8b0d6d3a913531",
+  "created": 1798544040.9551845,
+  "kind": "retrospective",
+  "state": "done",
+  "trace": "2bc43580d6b842e4a90c97709575d7f1",
+  "receipt": "confirmed",
+  "completed": [
+    "input",
+    "extract",
+    "review",
+    "repair",
+    "stage",
+    "verify"
+  ],
+  "events": [
+    {
+      "at": 1798544041.2110965,
+      "step": "start",
+      "detail": "Omega PID 27568 \u00b7 next input"
+    },
+    {
+      "at": 1798544076.2339532,
+      "step": "extract",
+      "detail": "Started extract"
+    },
+    {
+      "at": 1798544101.4271624,
+      "step": "extract",
+      "detail": "Finished extract for 354 product(s)"
+    },
+    {
+      "at": 1798544101.5549016,
+      "step": "review",
+      "detail": "Started review"
+    },
+    {
+      "at": 1798544179.0967174,
+      "step": "review",
+      "detail": "Finished review for 354 product(s)"
+    },
+    {
+      "at": 1798544179.4151971,
+      "step": "repair",
+      "detail": "Started repair"
+    },
+    {
+      "at": 1798544244.7358792,
+      "step": "repair",
+      "detail": "Finished repair for 354 product(s)"
+    },
+    {
+      "at": 1798544244.9882207,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798544289.4329898,
+      "step": "stage",
+      "detail": "Finished stage for 354 product(s)"
+    },
+    {
+      "at": 1798544289.6135156,
+      "step": "verify",
+      "detail": "Started verify"
+    },
+    {
+      "at": 1798544322.3825269,
+      "step": "verify",
+      "detail": "Finished verify for 354 product(s)"
+    },
+    {
+      "at": 1798544322.407766,
+      "step": "complete",
+      "detail": "Omega run workflow_run_c220bf08-2f48-4d4e-a360-b418f533529f"
+    }
+  ],
+  "count": 354,
+  "digest": "6f23adc40a6704cec76b9a93412d904a1a5e43f5c4693016b11a333745bd3897"
+}

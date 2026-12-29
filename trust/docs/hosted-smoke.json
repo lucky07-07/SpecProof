@@ -1,0 +1,713 @@
+{
+  "run": {
+    "id": "8a10a6918d84c8d0dd866681",
+    "created": 1798545539.8273325,
+    "kind": "live",
+    "state": "done",
+    "trace": "e834f472451e4bf19ff18a37d1a266ca",
+    "receipt": "confirmed",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798545539.8275566,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798545539.9102688,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798545684.8779733,
+        "step": "start",
+        "detail": "Omega PID 14968 \u00b7 next input"
+      },
+      {
+        "at": 1798545768.461313,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798545769.6563153,
+        "step": "evidence",
+        "detail": "Retrieved 5 candidate spans from 1 product(s)"
+      },
+      {
+        "at": 1798545780.1408384,
+        "step": "extract",
+        "detail": "Finished extract for 1 product(s)"
+      },
+      {
+        "at": 1798545780.210218,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798545780.246303,
+        "step": "arbitration",
+        "detail": "0 disputed fields received model advice. 0 selective calls."
+      },
+      {
+        "at": 1798545780.2531123,
+        "step": "review",
+        "detail": "Finished review for 1 product(s)"
+      },
+      {
+        "at": 1798545780.267769,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798545780.597478,
+        "step": "conflict",
+        "detail": "0 unresolved conflicts, 1 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798545780.661389,
+        "step": "decision",
+        "detail": "4 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798545780.6920726,
+        "step": "repair",
+        "detail": "Finished repair for 1 product(s)"
+      },
+      {
+        "at": 1798545780.717518,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798545780.859215,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798545780.9456415,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 14968"
+      },
+      {
+        "at": 1798545780.976049,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798545781.006065,
+        "step": "resume",
+        "detail": "Omega PID 24804 \u00b7 next stage"
+      },
+      {
+        "at": 1798545830.0216222,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798545830.0462692,
+        "step": "stage",
+        "detail": "Finished stage for 1 product(s)"
+      },
+      {
+        "at": 1798545830.065235,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798545833.9278202,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798545833.9356573,
+        "step": "verify",
+        "detail": "Finished verify for 1 product(s)"
+      },
+      {
+        "at": 1798545833.9864304,
+        "step": "complete",
+        "detail": "Omega run workflow_run_488f81c9-5911-499c-a79f-6638cdc144ea"
+      }
+    ],
+    "count": 1,
+    "name": "Public catalog check",
+    "model": "hybrid",
+    "hosted": 1,
+    "crash": 1,
+    "attempts": 1,
+    "finished": 1798545836.456169,
+    "failure": null,
+    "stop_requested": 0,
+    "mode": "live",
+    "dataset": "workspace",
+    "total": 1,
+    "verified_items": 1,
+    "duplicates": 0,
+    "withdrawals": 0
+  },
+  "products": [
+    {
+      "id": "2140222",
+      "title": "Kodak - 10C 2-Pack Ink Cartridges - Multicolor",
+      "category": "Office Products",
+      "source": {
+        "id": "2140222",
+        "category": "Office Products",
+        "input_title": "Kodak - 10C 2-Pack Ink Cartridges - Multicolor",
+        "input_description": "Compatible with select Kodak printers; cyan, magenta, yellow, processed black and protective coat ink; 420-page yield per cartridge",
+        "fields": [
+          "Brand",
+          "Color(s)",
+          "Pack Quantity",
+          "Page Yield",
+          "Manufacturer Stock Number"
+        ]
+      },
+      "fields": [
+        {
+          "field": "Brand",
+          "original": "Kodak",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_title",
+            "source_id": "2140222/input_title",
+            "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+            "start": 0,
+            "end": 5,
+            "quote": "Kodak",
+            "trusted": true
+          },
+          "value": "Kodak",
+          "status": "verified",
+          "changed": false,
+          "reason": "Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Brand",
+            "source_id": "2140222",
+            "revision": "dcff29c14c8e8fc3dd3ee8fe75685a8745c7fd425e9c66409622bdedf1aba51b",
+            "value": "Kodak",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "2140222/input_title",
+              "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+              "start": 0,
+              "end": 5,
+              "quote": "Kodak",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.966,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "Kodak",
+                "normalized": "kodak",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "2140222/input_title",
+                  "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+                  "start": 0,
+                  "end": 5,
+                  "quote": "Kodak",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "title brand position"
+                ],
+                "typed": 0.966,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.966,
+                "confidence": 0.99
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "Kodak",
+                "preflight": "Kodak",
+                "after": "Kodak",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.01,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Color(s)",
+          "original": "Multicolor",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_title",
+            "source_id": "2140222/input_title",
+            "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+            "start": 36,
+            "end": 46,
+            "quote": "Multicolor",
+            "trusted": true
+          },
+          "value": "Multicolor",
+          "status": "verified",
+          "changed": false,
+          "reason": "Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": "magenta",
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Color(s)",
+            "source_id": "2140222",
+            "revision": "dcff29c14c8e8fc3dd3ee8fe75685a8745c7fd425e9c66409622bdedf1aba51b",
+            "value": "Multicolor",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "2140222/input_title",
+              "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+              "start": 36,
+              "end": 46,
+              "quote": "Multicolor",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.977,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [
+              {
+                "value": "magenta",
+                "reason": "competing_span"
+              }
+            ],
+            "candidates": [
+              {
+                "value": "Multicolor",
+                "normalized": "multicolor",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "2140222/input_title",
+                  "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+                  "start": 36,
+                  "end": 46,
+                  "quote": "Multicolor",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "named color variant"
+                ],
+                "typed": 0.977,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.977,
+                "confidence": 0.99
+              },
+              {
+                "value": "magenta",
+                "normalized": "magenta",
+                "evidence": {
+                  "source": "input_description",
+                  "source_id": "2140222/input_description",
+                  "revision": "ba6a7f3800399622ce7a18e9d8188338c8ab57c6031074baee686fa3ccf93195",
+                  "start": 45,
+                  "end": 52,
+                  "quote": "magenta",
+                  "trusted": true
+                },
+                "provenance": [
+                  "ranker",
+                  "dictionary"
+                ],
+                "roles": [],
+                "typed": 0.0,
+                "sequence": 0.0,
+                "support": 0.4858,
+                "absent": 0.1486,
+                "rule": true,
+                "check": "supported",
+                "raw": 0.46797,
+                "confidence": 0.30625
+              }
+            ],
+            "history": [
+              {
+                "before": "magenta",
+                "proposed": "Multicolor",
+                "preflight": "Multicolor",
+                "after": "Multicolor",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.01,
+                "prior_risk": 0.69375,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "original": "2",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_title",
+            "source_id": "2140222/input_title",
+            "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+            "start": 12,
+            "end": 13,
+            "quote": "2",
+            "trusted": true
+          },
+          "value": "2-Pack",
+          "status": "verified",
+          "changed": true,
+          "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.99,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Pack Quantity",
+            "source_id": "2140222",
+            "revision": "dcff29c14c8e8fc3dd3ee8fe75685a8745c7fd425e9c66409622bdedf1aba51b",
+            "value": "2-Pack",
+            "evidence": {
+              "source": "input_title",
+              "source_id": "2140222/input_title",
+              "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+              "start": 12,
+              "end": 18,
+              "quote": "2-Pack",
+              "trusted": true
+            },
+            "confidence": 0.99,
+            "raw": 0.97,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "2-Pack",
+                "normalized": "2 pack",
+                "evidence": {
+                  "source": "input_title",
+                  "source_id": "2140222/input_title",
+                  "revision": "b84874c88b4ddb749830f29b92f1b747df20699d88e19ca8cf823354771217d9",
+                  "start": 12,
+                  "end": 18,
+                  "quote": "2-Pack",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "pack and count unit"
+                ],
+                "typed": 0.97,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.97,
+                "confidence": 0.99
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "2-Pack",
+                "preflight": "2-Pack",
+                "after": "2-Pack",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.01,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Page Yield",
+          "original": "420",
+          "original_source": "Qwen draft",
+          "original_check": "quoted",
+          "original_quote": {
+            "source": "input_description",
+            "source_id": "2140222/input_description",
+            "revision": "ba6a7f3800399622ce7a18e9d8188338c8ab57c6031074baee686fa3ccf93195",
+            "start": 103,
+            "end": 106,
+            "quote": "420",
+            "trusted": true
+          },
+          "value": "420",
+          "status": "verified",
+          "changed": false,
+          "reason": "Corroborated by source role or trained extraction.",
+          "action": "accept",
+          "confidence": 0.8675,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "verified",
+          "detail": {
+            "field": "Page Yield",
+            "source_id": "2140222",
+            "revision": "dcff29c14c8e8fc3dd3ee8fe75685a8745c7fd425e9c66409622bdedf1aba51b",
+            "value": "420",
+            "evidence": {
+              "source": "input_description",
+              "source_id": "2140222/input_description",
+              "revision": "ba6a7f3800399622ce7a18e9d8188338c8ab57c6031074baee686fa3ccf93195",
+              "start": 103,
+              "end": 106,
+              "quote": "420",
+              "trusted": true
+            },
+            "confidence": 0.8675,
+            "raw": 0.965,
+            "provenance": [
+              "typed"
+            ],
+            "status": "verified",
+            "conflicts": [],
+            "candidates": [
+              {
+                "value": "420",
+                "normalized": "420",
+                "evidence": {
+                  "source": "input_description",
+                  "source_id": "2140222/input_description",
+                  "revision": "ba6a7f3800399622ce7a18e9d8188338c8ab57c6031074baee686fa3ccf93195",
+                  "start": 103,
+                  "end": 106,
+                  "quote": "420",
+                  "trusted": true
+                },
+                "provenance": [
+                  "typed"
+                ],
+                "roles": [
+                  "page yield unit"
+                ],
+                "typed": 0.965,
+                "sequence": 0.0,
+                "support": 0.0,
+                "absent": 0.0,
+                "rule": false,
+                "check": "supported",
+                "raw": 0.965,
+                "confidence": 0.8675
+              }
+            ],
+            "history": [
+              {
+                "before": null,
+                "proposed": "420",
+                "preflight": "420",
+                "after": "420",
+                "outcome": "accept",
+                "locked": false,
+                "risk": 0.1325,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Corroborated by source role or trained extraction."
+              }
+            ],
+            "reason": "Corroborated by source role or trained extraction."
+          }
+        },
+        {
+          "field": "Manufacturer Stock Number",
+          "original": null,
+          "original_source": "Qwen draft",
+          "original_check": "missing",
+          "original_quote": null,
+          "value": null,
+          "status": "blank",
+          "changed": false,
+          "reason": "Not specified.",
+          "action": "abstain",
+          "confidence": null,
+          "reference": null,
+          "result": null,
+          "regression": false,
+          "ranker": null,
+          "ranker_result": null,
+          "corrected": false,
+          "review_status": "abstained",
+          "detail": {
+            "field": "Manufacturer Stock Number",
+            "source_id": "2140222",
+            "revision": "dcff29c14c8e8fc3dd3ee8fe75685a8745c7fd425e9c66409622bdedf1aba51b",
+            "value": null,
+            "evidence": null,
+            "confidence": null,
+            "raw": null,
+            "provenance": [],
+            "status": "abstained",
+            "conflicts": [],
+            "candidates": [],
+            "history": [
+              {
+                "before": null,
+                "proposed": null,
+                "preflight": null,
+                "after": null,
+                "outcome": "abstain",
+                "locked": false,
+                "risk": 1,
+                "prior_risk": null,
+                "review": null,
+                "reason": "Not specified."
+              }
+            ],
+            "reason": "Not specified."
+          }
+        }
+      ],
+      "assessments": {
+        "readback": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "schema": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "evidence": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": ""
+        },
+        "grounding": {
+          "status": "measured",
+          "score": 1.0,
+          "reason": "All attributes provided in the output are directly supported by the context. The brand is identified as Kodak, the pack quantity is listed as 2-Pack, the color is specified as Multicolor, and the page yield is explicitly stated as 420-page yield per cartridge. The output accurately reflects the information provided without introducing external knowledge or unsupported claims."
+        },
+        "escalation": false,
+        "step_ms": 3842.7791
+      },
+      "reference_checks": null,
+      "review": {
+        "choices": {},
+        "advice": {},
+        "attempts": [],
+        "calls": 0,
+        "tokens": 0,
+        "ms": 0,
+        "status": "not_routed",
+        "step_ms": 0.2821
+      },
+      "baseline": {
+        "values": {
+          "Brand": "Kodak",
+          "Color(s)": "Multicolor",
+          "Manufacturer Stock Number": null,
+          "Pack Quantity": "2",
+          "Page Yield": "420"
+        },
+        "status": "ok",
+        "started": 1798545769.6695025,
+        "ms": 10433.34,
+        "calls": 1,
+        "tokens": 214,
+        "request": "3cbd74771ece462cd39b2f46932b287d2b2a3a88bb22837fcc33d6d0b109f1df",
+        "engine": "Qwen draft"
+      },
+      "journal": [
+        {
+          "seq": 1,
+          "id": "2140222",
+          "kind": "plan",
+          "at": 1798545780.7404766,
+          "prev": "",
+          "link": "13cf207e0e9604d0a913bca690c573605b60d8638c2081cc6ea225a1fe8a4067",
+          "reason": null
+        },
+        {
+          "seq": 2,
+          "id": "2140222",
+          "kind": "decide",
+          "at": 1798545780.765513,
+          "prev": "13cf207e0e9604d0a913bca690c573605b60d8638c2081cc6ea225a1fe8a4067",
+          "link": "a89aa6bae549b62f6ae3df5454931231e85f337e54ed60f27b699e29c5bf5cfd",
+          "reason": null
+        },
+        {
+          "seq": 3,
+          "id": "2140222",
+          "kind": "commit",
+          "at": 1798545780.8059154,
+          "prev": "a89aa6bae549b62f6ae3df5454931231e85f337e54ed60f27b699e29c5bf5cfd",
+          "link": "90f54f017385ce29f53e0b48ff1af73b26ecc41918e5a9fae561f3386589c92d",
+          "reason": null
+        }
+      ],
+      "withdrawn": false
+    }
+  ]
+}
