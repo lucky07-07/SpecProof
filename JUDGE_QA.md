@@ -1,5 +1,9 @@
 # Questions for the live review
 
+**Are the two 97% results the same experiment?**
+
+No. One measures field F1 on 112 natural Best Buy listings. The other measures a reduction in absent fills from 38 to 1 versus raw Qwen on 48 altered listings. Guarded rules also reached one. Neither result estimates production impact. The [matched replays](BENCHMARK_RESULTS.md) preserve the stronger competitors.
+
 **Why would a business use this if rules win?**
 
 Use simple rules where the supplier format is predictable. The operational problem is deciding what may leave the queue after a conflict, an unsupported edit or an interrupted write. SpecProof attaches the exact evidence, keeps a correction history and can withdraw a revision. These controls could also benefit a deterministic extractor.

@@ -3,7 +3,7 @@ import argparse,json,time,sys,hashlib,threading
 from pathlib import Path
 from contextlib import nullcontext
 from specproof.workflow import Workflow,enc
-from specproof.inference import local,query,MODEL,sha
+from specproof.inference import sha
 from specproof.data import ROOT,DATA,read,save
 from .ledger import Ledger, finalize
 from .consensus import Consensus,verify

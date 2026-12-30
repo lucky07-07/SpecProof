@@ -22,7 +22,7 @@ With the desktop service running, open a second PowerShell and run from the same
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m unittest tests.test_specproof engine.test_reliability trust.tests.test_api trust.tests.test_catalog trust.tests.test_consolidation
+.\.venv\Scripts\python.exe -m unittest tests.test_specproof engine.test_reliability trust.tests.test_api trust.tests.test_catalog trust.tests.test_consolidation trust.tests.test_matched
 npm ci --prefix trust/tests --ignore-scripts
 New-Item -ItemType Directory -Force trust/screens | Out-Null
 $env:SP_URL='http://127.0.0.1:8812'

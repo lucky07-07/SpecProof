@@ -1,5 +1,7 @@
 # Operating limits
 
+The 97.39% natural F1 and 97.37% relative reduction in absent fills use different historical samples. The title rule was adopted after seeing the 450-title results. Its replay is a selection diagnostic. On WDC the selected review hints also increased absent fills from 33 to 54, so they carry no export authority. See the [complete results](BENCHMARK_RESULTS.md).
+
 - Use the release for supervised QA. No checkout, inventory or storefront writes exist. A complete feed means the requested source checks passed. It does not certify a real-world fact or regulatory compliance.
 - The five built-in category schemas constrain field names. New domains require reviewed mapping and independent validation. Short titles, multiword brands, accessories, variants, negation and subtle temporal phrasing can still fail. Supplier instructions are treated as untrusted text. Coverage of malicious phrasing is incomplete.
 - The 450-title study used catalog metadata with missing labels. It cannot establish a confirmed hallucination rate, universal superiority or production savings. The checked policy lost many correct fills. Confidence is imperfect. No human review experiment was run.

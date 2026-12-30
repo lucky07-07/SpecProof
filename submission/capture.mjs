@@ -11,7 +11,16 @@ p.setDefaultTimeout(50000);
 const shot=async name=>{await p.screenshot({animations:'disabled',path:path+name+'.png'});console.log(name)};
 const act=n=>p.locator('[data-demo="'+n+'"]').first().click();
 const center=(loc,offset=100)=>loc.evaluate((el,off)=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-off),offset);
+async function research(){
+ await p.goto(url+'/#lab');await p.waitForSelector('#method');await p.getByText(/450 held-out/).first().waitFor();
+ await p.locator('.replay').waitFor();await shot('matched');
+ await center(p.getByText('Frozen title study',{exact:true}),80);await shot('benchmark');
+ const view=await p.innerText('.replay');
+ for(const text of ['97.39%','97.37%','43.62%','85.31%']) assert.ok(view.includes(text),text);
+}
 try {
+ if(process.argv.includes('--research-only'))await research();
+ else {
  await p.goto(url+'/#guide');await p.waitForSelector('.guide mark');
  await shot('glass');
  await p.getByText('See the original decision').click();await shot('quote');
@@ -47,7 +56,7 @@ try {
  const out=p.getByText('Preview the publication feed');await out.click();await center(out,96);await shot('feed');
  await act('inspect');await p.waitForSelector('button.cell');
  await p.locator('button.cell',{hasText:'Page Yield'}).first().click();await p.waitForSelector('#sourceText');await shot('inspection');await p.keyboard.press('Escape');
- await p.goto(url+'/#lab');await p.waitForSelector('#method');await p.getByText(/450 held-out/).first().waitFor();
- await center(p.getByText(/450 held-out/).first(),145);await shot('benchmark');
+ await research();
  await p.goto(url+'/#guide');await act(3);await act('latest');await p.waitForSelector('[data-demo="again"]');await shot('end');
+ }
 }finally{await browser.close()}

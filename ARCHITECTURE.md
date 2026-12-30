@@ -1,5 +1,7 @@
 # How a supplier record becomes a review decision
 
+The serving path has one worker, one source checker and one export gate. The reviewer sees a separate suggestion. For description-free inputs the suggestion can use a short title segment or color. For richer inputs it uses checked evidence, with a supported ranker hint for gaps outside the five primary fields. Conflicts block hints. The current decision must match the requested field set and the record values before staging. Archived prompts and model comparisons are regression fixtures. The unused standalone generation client has been removed.
+
 ```mermaid
 flowchart TD
   A[Supplier listing and draft] --> B[Authenticated API and schema check]

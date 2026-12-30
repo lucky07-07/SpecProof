@@ -11,9 +11,9 @@
 3. **0:48–1:15** · Open Future AGI. Distinguish the glass recheck from the separate hosted cartridge control. Open its trace receipt. Read the two evaluator explanations. A passing grade assesses the claims supplied, without proving completeness.
 4. **1:15–2:20** · Choose Live catalog. Let a judge change the supplier text. Keep both challenge cases and the stop option enabled. Start verification. Watch the recorded events as Omega writes, dies before acknowledgement and resumes. A change may produce a different outcome.
 5. **2:20–2:45** · Inspect claims, review holds and download the complete records. The filmed entry changed the yield to 1,885 pages. Only its complete row passed. Check the restarted worker IDs and duplicate counter in the audit.
-6. **2:45–3:00** · Open Research lab. Show the held-out rule win, the uncertainty and the coverage cost of verification. End on what the reviewer can inspect.
+6. **2:45–3:00** · Open Research lab. Separate 97.39% F1 on natural listings from the 38-to-1 reduction in absent fills on stress cases. Show the frozen title-rule win, the replay and the cost in coverage. End on what the reviewer can inspect.
 
-Allow for variable startup and queue time. Preinstall and start the service before judging. The narrated video cuts waits from a 379.14-second queued run. The final browser rehearsal took 14.65 seconds for its job. There is no three-minute runtime guarantee. If a run is still processing, inspect the saved evidence and return to the live monitor. Never present a recording as a new result.
+Allow for variable startup and queue time. Preinstall and start the service before judging. The narrated video cuts waits from a 379.14-second queued run. An earlier browser rehearsal took 14.65 seconds for its job. The captioned film combines the original local challenge with the current Research lab. There is no three-minute runtime guarantee. If a run is still processing, inspect the saved evidence and return to the live monitor. Never present a recording as a new result.
 
 ## Recreate the recording
 

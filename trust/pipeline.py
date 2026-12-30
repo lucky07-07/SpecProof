@@ -1,7 +1,7 @@
 """One production policy. Research comparators cannot stage a revision."""
 import re
 from specproof.inference import sha
-from engine.evidence import clean_text, independent, typed, norm
+from engine.evidence import clean_text, independent, norm
 from engine.consensus import contradiction
 from .contract import SCHEMAS
 
@@ -27,7 +27,8 @@ def prepare(row,plan):
     plan['revision']=sha(row)
     for k,f in plan['fields'].items():
         f['learned']=f['before']
-        f['suggestion']=segment(row,k,True)
+        f['suggestion']=segment(row,k)
+        f['title_only']=not row['input_description'].strip()
         for c in f['candidates']:
             if c['check']=='supported':
                 c['check']=ownership(row,k,c) or 'supported'
@@ -65,7 +66,12 @@ def evaluate_input(row,plan,prior):
     return fields
 
 def allowed(row,decision,checks):
-    for r in decision['records']:
+    records=decision['records']
+    if len(records)!=len(checks) or {r['field'] for r in records}!=set(checks):
+        return False
+    if 'values' in decision and decision['values']!={r['field']:r['value'] for r in records}:
+        return False
+    for r in records:
         k=r['field']
         v=r['value']
         lock=checks[k]['protected']
@@ -73,7 +79,7 @@ def allowed(row,decision,checks):
             return False
         if v:
             found=next((c for c in r['candidates'] if c['value']==v and r['evidence']==c['evidence']),None)
-            if not found or ownership(row,k,found) or not independent(row,k,found):
+            if not found or found.get('check')!='supported' or ownership(row,k,found) or not independent(row,k,found):
                 return False
     return True
 
@@ -95,5 +101,18 @@ def draft_fields(plan):
     return {k:f['rule'] or f['suggestion'] for k,f in plan['fields'].items()}
 
 def review_proposals(plan,verified):
-    draft=draft_fields(plan)
-    return {k:v or verified[k] for k,v in draft.items()}
+    """Return the review column only. No proposal is ever used to authorize staging."""
+    result={}
+    for k,f in plan['fields'].items():
+        candidates=f.get('candidates',[])
+        if contradiction(k,candidates) or any(c['check']=='competing_explicit_values' for c in candidates):
+            result[k]=None
+        elif f.get('title_only',True) and f['suggestion']:
+            # Keep this independent of the source check. Disagreement is visible to the reviewer.
+            result[k]=f['suggestion']
+        else:
+            result[k]=verified[k]
+            if not result[k] and k not in ('Brand','Color(s)','Pack Quantity','Page Yield','Manufacturer Stock Number'):
+                result[k]=next((c['value'] for c in candidates
+                                if c['check']=='supported' and c['value']==f.get('learned')),None)
+    return result

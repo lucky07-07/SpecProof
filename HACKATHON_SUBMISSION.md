@@ -2,31 +2,40 @@
 
 Future AGI Hacks · Problem 01 — Real Business Problems · Track 01 — Best Agent for a Real Job
 
-Catch the wrong claim before it reaches the catalog.
+What flavor is a rocks glass?
 
-What flavor is a rocks glass? An extractor copied “Fashioned Anchor Fashioned” from the supplier title into the flavor field. The quotation was real. The relationship was wrong.
+An extractor copied “Fashioned Anchor Fashioned” into the flavor field. Every word appeared in the supplier title. The quotation was real. The relationship was wrong.
 
-SpecProof is an autonomous catalog quality assurance agent for e-commerce teams. It compares supplier descriptions with proposed specifications, investigates missing or disputed values and hands a reviewer a complete export and a queue of exceptions.
+SpecProof checks supplier listings before they enter an e-commerce catalog. It investigates missing or disputed specifications, corrects claims that have stronger evidence and gives the team a source-linked export plus a queue explaining what still needs review. A person controls publication.
 
-Omega coordinates extraction, source checks, controlled correction, private staging and independent readback. Rules protect explicit claims. Trained models propose additional spans. A model cannot authorize publication. The agent checks ownership, conflicting quantities and the exact source location. An interrupted worker resumes from a durable checkpoint and safely retries a committed write.
+Try to break it
+Open Guided demo → Live catalog. Change a page yield, add a conflicting pack count and stop Omega after the database write. The replacement worker resumes at the last checkpoint, recognizes the saved revision and checks it against the original text.
 
-Try it in Guided demo → Live catalog. Change the supplier description, leave interruption enabled and download the resulting feed. In the filmed run, one product qualified, two were held and the restart created zero duplicate rows. Nothing went to a storefront.
+In the filmed run, the draft claimed 832 pages. That was the printer model. SpecProof recovered 1,885 pages, corrected the color and kept the supported two-pack. One listing qualified, two needed review and the restart produced zero duplicates. Nothing went to a storefront.
 
-In a separate constructed test, Future AGI graded a draft 0/1. The agent replaced a printer model mistaken for page yield, corrected the color and preserved the supported pack count. The revised output scored 1/1. The trace receipt is confirmed. Local SDK checks and recorded hosted evidence are labeled separately.
+How it works
+Explicit facts take priority. Title rules and trained sequence and ranking models suggest values. Separate checks test ownership, units, contradictions and source offsets. An unsupported suggestion cannot authorize export. Generative extraction is off.
 
-On 450 held-out US catalog titles, simple rules achieved 43.62% F1 and SpecProof proposals achieved 43.06%. The paired 95% interval for the difference was −2.26 to +0.38 points. Source checks raised precision to 54.62% at 22.83% coverage and 20.82% F1. The demonstrated value is traceable review and recovery. We found no extraction advantage and measured no customer savings.
+In a separate constructed test, Future AGI’s hosted evaluator caught the wrong color and a printer model used as page yield. SpecProof recovered cyan and 1,240 pages, preserved the pack count and passed re-evaluation. The confirmed trace records grounding scores of 0/1 and 1/1. Omega recovered after interruption with one commit and zero duplicates.
 
-Demo video
+What we measured
+On 112 historical Best Buy listings, the hybrid reached 97.39% field F1. Guarded rules led at 97.55%. In a separate 48-listing stress test, fills against absent fields fell from 38 with raw Qwen to 1 after checks, a 97.37% relative reduction. Guarded rules also made 1.
+
+On 450 held-out US titles, rules led 43.62% to 43.06% F1. We kept the winning title rule for review suggestions. Matching it on replay was not a new blind win. Checks reached 54.62% precision at 22.83% coverage. On 354 earlier WDC listings, checks reduced absent fills from 56 to 33 versus the original extractor, but F1 fell from 87.91% to 85.31%. The practical benefit is a reviewable record that survives interruption.
+
+Watch the captioned demo (2:34, waits shortened)
 https://github.com/lucky07-07/SpecProof/releases/latest/download/SpecProof.mp4
 
-Presentation
-https://github.com/lucky07-07/SpecProof/releases/latest/download/SpecProof.pdf
+Omega restart and export audit
+https://github.com/lucky07-07/SpecProof/blob/main/submission/evidence/film.json
 
-Research and evidence
+Future AGI trace and grades
+https://github.com/lucky07-07/SpecProof/blob/main/submission/evidence/hosted-final.json
+
+Benchmarks and limitations
 https://github.com/lucky07-07/SpecProof/blob/main/BENCHMARK_RESULTS.md
 
-## Materials
+Pre-event disclosure
+Only the idea existed before 15 December 2026. All implementation was done during the event.
 
-[Public repository](https://github.com/lucky07-07/SpecProof) · [Archive and checksum](https://github.com/lucky07-07/SpecProof/releases/latest) · [Speaker notes](submission/SPEAKER_NOTES.md) · [Architecture](ARCHITECTURE.md) · [Judge questions](JUDGE_QA.md)
-
-The entrant must disclose any earlier work to the organizers. This file describes the project and makes no claim about submission, team eligibility or acceptance.
+[Presentation](https://github.com/lucky07-07/SpecProof/releases/latest/download/SpecProof.pdf) · [GitHub](https://github.com/lucky07-07/SpecProof)

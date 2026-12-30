@@ -1,140 +1,140 @@
 {
-  "started": 1798650783.1061313,
-  "worker": "5897723a594e460713858b1d",
+  "started": 1798653480.424458,
+  "worker": "87957abaa3de34f74d48ef2d",
   "receipt": "local_only",
-  "elapsed": 111.86386799812317,
-  "trace": "a5d60efd903a41ed9fe82d58572aa347",
+  "elapsed": 223.72425055503845,
+  "trace": "0f62bd0080924ce0abab5dba4ef70594",
   "duplicates": 0,
   "events": [
     {
-      "at": 1798650783.222525,
+      "at": 1798653480.4988642,
       "step": "queue",
       "detail": "Saved source revision and requested fields"
     },
     {
-      "at": 1798650783.354166,
+      "at": 1798653584.394323,
       "step": "prepare",
       "detail": "Loading the extraction engine and evaluation SDK"
     },
     {
-      "at": 1798650821.5643175,
+      "at": 1798653584.44869,
       "step": "ready",
       "detail": "Model and evaluation engine ready"
     },
     {
-      "at": 1798650821.6663978,
+      "at": 1798653584.6831868,
       "step": "start",
-      "detail": "Omega PID 26348 · next input"
+      "detail": "Omega PID 28428 · next input"
     },
     {
-      "at": 1798650860.8510418,
+      "at": 1798653644.579833,
       "step": "extract",
       "detail": "Started extract"
     },
     {
-      "at": 1798650861.4853265,
+      "at": 1798653644.9525442,
       "step": "evidence",
       "detail": "Retrieved 4 candidate spans from 1 product(s)"
     },
     {
-      "at": 1798650861.5125082,
+      "at": 1798653644.990608,
       "step": "extract",
       "detail": "Finished extract for 1 product(s)"
     },
     {
-      "at": 1798650861.5414803,
+      "at": 1798653645.0527396,
       "step": "review",
       "detail": "Started review"
     },
     {
-      "at": 1798650861.7432199,
+      "at": 1798653645.321571,
       "step": "investigate",
       "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
     },
     {
-      "at": 1798650861.7691498,
+      "at": 1798653645.337719,
       "step": "review",
       "detail": "Finished review for 1 product(s)"
     },
     {
-      "at": 1798650861.795709,
+      "at": 1798653645.354504,
       "step": "repair",
       "detail": "Started repair"
     },
     {
-      "at": 1798650861.8965242,
+      "at": 1798653645.4455333,
       "step": "correction_check",
       "detail": "Required claims check 0.0 to 0.0. Protected values retained."
     },
     {
-      "at": 1798650861.917799,
+      "at": 1798653645.4542773,
       "step": "conflict",
       "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
     },
     {
-      "at": 1798650861.9231856,
+      "at": 1798653645.4585924,
       "step": "decision",
       "detail": "4 accepted, 0 replacements rejected, 0 rolled back"
     },
     {
-      "at": 1798650861.9658995,
+      "at": 1798653645.4764614,
       "step": "repair",
       "detail": "Finished repair for 1 product(s)"
     },
     {
-      "at": 1798650862.0088198,
+      "at": 1798653645.493948,
       "step": "stage",
       "detail": "Started stage"
     },
     {
-      "at": 1798650862.1458862,
+      "at": 1798653645.661436,
       "step": "stage",
       "detail": "Finished stage for 1 product(s)"
     },
     {
-      "at": 1798650862.155595,
+      "at": 1798653645.6704726,
       "step": "interrupted",
-      "detail": "Stopped Omega worker 26348"
+      "detail": "Stopped Omega worker 28428"
     },
     {
-      "at": 1798650862.249944,
+      "at": 1798653645.73676,
       "step": "retry",
       "detail": "Worker exited. Reloading last durable checkpoint."
     },
     {
-      "at": 1798650862.2917743,
+      "at": 1798653645.7626033,
       "step": "resume",
-      "detail": "Omega PID 24324 · next stage"
+      "detail": "Omega PID 26072 · next stage"
     },
     {
-      "at": 1798650894.7583807,
+      "at": 1798653703.3956597,
       "step": "stage",
       "detail": "Started stage"
     },
     {
-      "at": 1798650894.7767708,
+      "at": 1798653703.7340386,
       "step": "stage",
       "detail": "Finished stage for 1 product(s)"
     },
     {
-      "at": 1798650894.794913,
+      "at": 1798653703.7991443,
       "step": "verify",
       "detail": "Started verify"
     },
     {
-      "at": 1798650894.8378701,
+      "at": 1798653703.8802023,
       "step": "readback",
       "detail": "Readback, source and schema checks passed for every item"
     },
     {
-      "at": 1798650894.8527403,
+      "at": 1798653703.8962808,
       "step": "verify",
       "detail": "Finished verify for 1 product(s)"
     },
     {
-      "at": 1798650894.8802042,
+      "at": 1798653703.9593549,
       "step": "complete",
-      "detail": "Omega run workflow_run_431f2582-8963-4e40-83e5-cb73de03e168"
+      "detail": "Omega run workflow_run_95c95ae1-0e10-4885-b125-d3d095edc07f"
     }
   ],
   "withdrawals": 1,

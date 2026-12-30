@@ -50,6 +50,7 @@ transfer/**
 !benchmark/
 benchmark/**
 !benchmark/results.json
+!benchmark/matched.json
 !package.json
 
 !submission/evidence/correction.json

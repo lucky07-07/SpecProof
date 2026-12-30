@@ -1,5 +1,7 @@
 # Evidence index
 
+[Matched evaluation](benchmark/matched.json) · [Field outcomes](benchmark/matched-fields.jsonl) · [Code and model hashes](benchmark/matched-lock.json) · [Fresh hosted check and Omega restart](submission/evidence/hosted-final.json) · [Pitch](submission/SpecProof.pdf)
+
 ## What actually ran
 
 | Question | Artifact | What to check |

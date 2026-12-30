@@ -1,6 +1,40 @@
-# How much does verification change the catalog?
+# SpecProof field quality and operational evidence
 
-**Use SpecProof for supervised quality assurance.** When the goal is maximum extraction F1 on these title fields, the best standalone method was a simple title segment and color rule. The frozen proposal policy did not beat it. We retained the preselected policy for review and reporting. Changing to the test winner and calling it validated would reuse the holdout.
+## Matched replay and component selection
+
+We ran the serving extractor, local correction and verification on the original inputs for four studies. Historical competitors use their recorded outputs on the same fields. We did not rerun Qwen, infer prices or use customer data. These are development replays after inspection. All results below are field scores before the complete-record gate. The four rows answer different questions.
+
+| Cohort | Products | Fields | Prior review F1 | Selected review F1 | Checked F1 | Comparator F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Best Buy natural | 112 | 560 | 97.39% | 97.39% | **97.39%** | Typed and guarded rules 97.55% |
+| Best Buy controlled stress | 48 | 240 | 88.51% | 90.58% | **93.27%** | Guarded rules 92.79%, raw Qwen 72.12% |
+| WDC-PAVE retrospective | 354 | 5,465 | 83.07% | 85.96% | **85.31%** | Original extractor 87.91%, learned ranker 87.60% |
+| Amazon ESCI titles | 450 | 600 | 43.06% | 43.62% | **20.82%** | Title segment and color 43.62% |
+
+[Field outcomes](benchmark/matched-fields.jsonl) · [All competitors, correct values, losses, false fills, precision, recall and coverage](benchmark/matched.json) · [Current file hashes](benchmark/matched-lock.json) · [Replay code](benchmark/compare.py)
+
+### What the two historical percentages mean
+
+**97.39% F1** was the original hybrid result on 112 natural Best Buy listings. The current local checks reproduced the counts on the same data. Brand, color, stock number, pack quantity and page yield account for 292 present and 268 absent fields. There were 280 correct fills, 3 fills against an absent reference, 0 wrong present values and 12 misses. Precision was 98.94% and recall 95.89%. Guarded rules alone got 279 right with just 1 absent fill. Removing the evidence lock reached 97.56% on this set, but removes a required protection against harmful edits.
+
+**97.37% relative reduction in absent-field hallucinations** means (38 − 1) / 38 versus the saved raw Qwen draft on 48 altered listings. Four perturbations contributed 12 products each. Of 240 fields, 118 were present and 122 absent. The absent-fill rate fell from 38/122 to 1/122. Typed rules made 13 absent fills. Guarded rules and the hybrid each made 1. The hybrid recovered 104 correct values versus 103 with guarded rules. This is a controlled stress result, not a 97.37% reduction in all errors. The recorded no-Qwen ablation changed zero scored fields on both Best Buy sets. Labels include project annotations. Outcomes use normalized exact matches against any accepted reference, counting a wrong present value as both a wrong prediction and a missed reference. [Natural scores](engine/reports/natural.scores.json) · [Stress scores](engine/reports/challenge.scores.json)
+
+### Decisions and trade-offs
+
+- **Review suggestions.** We retain the title segment and color baseline for short, description-free listings. A checked result guides review for richer listings. For a missing field outside the five core fields, an eligible learned span can appear as a suggestion. Explicit contradictions suppress suggestions. Only the separate verified decision can progress. This selection used the replay. The original 450-title proposal result is still 43.06%.
+- **Why no unrestricted fallback?** Letting the ranker fill gaps across all fields scored 93.81% on stress, but natural F1 fell to 96.92% with 8 absent fills and title F1 fell to 42.87%. See rejected_mix. The selected hints also cost precision on WDC. They produced 54 absent fills versus 33 for prior hints, gaining 89 correct values in aggregate. They never reach the writer as evidence.
+- **Correction.** Retain typed locks, the five category sequence models and span ranker, calibration, contextual rejection, source rechecks and durable staging. On WDC the earlier extractor scored 87.91% with 56 absent fills. The earlier hybrid scored 86.81% with 32. The current source checks scored 85.31% with 33. We keep the ownership and conflict safeguards despite this regression. No tested approach is best on every endpoint.
+- **Separate research.** The private 715-product training experiment used a different ten-category schema. Its matched 2,899-product comparison is linked below. The best F1 methods by cohort were selective advice (64.39%), raw span extraction (54.55%) and a prefix baseline (16.83%). They produced 450, 734 and 947 incorrect values respectively. Those models have no validated mapping to this application's five schemas. We excluded them from deployment and retained the study, including unfavorable results. No numerical head-to-head claim crosses these datasets.
+- **Workflow.** The [fresh hosted test](submission/evidence/hosted-final.json) used a constructed cartridge. Future AGI confirmed trace 238728b7f3034b2881a0f4797099e183 and measured 0/1 then 1/1. Omega resumed after interruption with one commit, zero duplicate writes and no publication. This is one repeated control, not a reliability rate.
+
+### Reproduction boundary
+
+The [sealed report](benchmark/results.json) belongs to [the original frozen commit](https://github.com/lucky07-07/SpecProof/tree/6afb1500db1a42073681ef26f551058dbec0a68a). Reproduce the original study there using the instructions below. For the current comparison, install the current checkout and restore the WDC inputs. Copy input.json, blind.json and scored.json from that study's private trust/state/confirmation directory to the corresponding directory of the current checkout. Run `python -m benchmark.compare` with the project environment. It checks the original input and prediction hashes and recorded counts, then regenerates coded outcomes. Reference values remain outside the inference contract. The repository includes the Best Buy annotations and omits raw ESCI and WDC corpora. The field audit is keyed by zero-based input row and field. For ESCI, unannotated fills are unknown. Zero in its absent-fills column means no explicit absent labels were scored.
+
+
+## Original frozen comparison
+
+**Use SpecProof for supervised quality assurance.** When the goal is maximum extraction F1 on these title fields, the best standalone method was a simple title segment and color rule. The frozen proposal policy did not beat it. The chart below preserves the preselected proposal policy. The selected title hints are evaluated separately above.
 
 ## Confirmation study
 

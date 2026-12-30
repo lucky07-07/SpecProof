@@ -166,7 +166,9 @@ def create(args):
             return reply(dict(job=result['job'],products=result['ready'],published=False))
         return reply(result)
     async def benchmark(req):
-        return reply(json.loads((ROOT/'benchmark/results.json').read_text()))
+        report=json.loads((ROOT/'benchmark/results.json').read_bytes())
+        report['matched']=json.loads((ROOT/'benchmark/matched.json').read_bytes())
+        return reply(report)
     async def guided(req):
         from .catalog import guide
         return reply(await asyncio.to_thread(guide))

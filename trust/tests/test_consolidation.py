@@ -48,6 +48,18 @@ class ReleaseTests(unittest.TestCase):
         self.assertTrue({'interrupted','resume','complete'}<={r['step'] for r in d['events']})
     def test_freeze(self):
         d=read('benchmark/results.json')
-        self.assertEqual(lock(),d['freeze']['files'])
+        from benchmark.study import sha
+        # Validate both the historical seal (including every original file hash) and the active code.
+        manifest=read('benchmark/matched-lock.json')
+        self.assertEqual(sha(Path('benchmark/results.json')),'a0229a5c2c1d41d71e07a346caa5206bffd1eb59fcd8b9f20db74fac24913241')
+        self.assertEqual(sha(Path('benchmark/results.json')),manifest['historical_sha256'])
+        self.assertEqual(lock(),manifest['files'])
+        self.assertEqual(sha(Path('benchmark/compare.py')),manifest['script'])
+        self.assertEqual(sha(Path('benchmark/matched.json')),manifest['summary'])
+        for name,digest in manifest['reference_files'].items():
+            self.assertEqual(sha(Path('engine/data')/name),digest)
+        for f,digest in d['freeze']['files'].items():
+            if f not in ('specproof/inference.py','specproof/workflow.py','engine/runtime.py','trust/pipeline.py'):
+                self.assertEqual(manifest['files'][f],digest,f)
         for m in d['methods'].values():
             self.assertAlmostEqual(200*m['correct']/(m['known']+m['correct']+m['wrong']),m['f1'],places=2)

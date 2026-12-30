@@ -2,82 +2,76 @@
   [
     "glass",
     "What flavor is a rocks glass?",
-    "The original extractor answered, Fashioned Anchor Fashioned."
+    "A catalog extractor answered, Fashioned Anchor Fashioned."
   ],
   [
     "quote",
-    "Those words really do appear in the supplier title.",
-    "The quotation was real. The relationship was wrong.",
-    "SpecProof withheld the flavor."
+    "It quoted the supplier exactly. But these words describe glassware.",
+    "SpecProof kept that claim out of the flavor field."
   ],
   [
     "repair",
-    "A catalog team needs more than a filter.",
-    "Here, the agent recovered a missing zero in a stock number.",
-    "It also rejected a longer drive interface name. The original code already had support."
+    "It can also restore a missing zero. And when a proposed correction would change a supported drive code, it leaves the code alone."
   ],
   [
     "grade",
-    "On the saved glassware record, Future A G I graded grounding zero before review, and one afterward."
+    "Here, Future A G I checked both versions of the glassware record."
   ],
   [
     "hosted",
-    "This separate hosted run tests an ink cartridge.",
-    "The evaluator caught a printer model in the page yield field, and the wrong color.",
-    "SpecProof checked the source again. The revised claims passed. Here is the confirmed trace."
+    "In a separate hosted test, the evaluator caught an incorrect color and a printer model mistaken for page yield.",
+    "SpecProof checked the source again and passed the second evaluation."
   ],
   [
     "form",
-    "Now, try your own listing. This is a new local run with constructed data."
+    "Here's our recorded local challenge. You can change any of these inputs."
   ],
   [
     "input",
-    "I changed the yield to eighteen hundred and eighty five pages.",
-    "The old draft still says eight thirty two. It also says black. The title says cyan."
+    "The supplier says cyan and eighteen hundred eighty five pages. The draft says black and eight thirty two."
   ],
   [
     "edit",
-    "I added a conflicting quantity, and a listing with missing evidence.",
-    "I also asked the supervisor to stop Omega after the first write."
+    "I added conflicting quantities and a missing specification.",
+    "I asked the supervisor to stop Omega right after the database write."
   ],
   [
     "running0",
-    "This run took just over six minutes including queue time. We've shortened the waits.",
-    "Omega calls the extraction tools. Rules check units, and a learned model proposes spans."
+    "The agent protects explicit facts. A trained model proposes missing values. The source check decides what survives.",
+    "We've cut the waits from this six minute run."
   ],
   [
     "result",
-    "One record is ready. Two are on hold.",
-    "The agent finished despite the interruption."
+    "One record passed. The other two need review."
   ],
   [
     "restart",
-    "Here are the process IDs and the checkpoint.",
-    "The first worker stopped after staging. The replacement repeated that step. The database recorded zero duplicates."
+    "The first worker stopped before confirmation. A new worker retried the saved step and checked all three records. Zero duplicates."
   ],
   [
     "inspection",
-    "Open a field to compare the draft with the quote.",
-    "The printer number belongs to a compatible product. The yield comes from the page count."
+    "Look at the page yield. Eight thirty two belongs to the compatible printer."
   ],
   [
     "queue",
-    "A conflicting count goes to a reviewer. Missing evidence stays missing."
+    "The supplier needs to confirm the pack count and the missing details."
   ],
   [
     "feed",
-    "I downloaded the ready catalog. Only the complete record was included.",
-    "Each value travels with its source and location. Nothing reached a storefront."
+    "Only the complete record reached my download. Nothing went to a storefront."
+  ],
+  [
+    "matched",
+    "We replayed our original tests. On one hundred twelve natural listings, field F one was ninety seven point three nine percent. Guarded rules narrowly led.",
+    "On forty eight altered listings, absent field errors fell from thirty eight with raw Qwen to one. That's a ninety seven point three seven percent reduction."
   ],
   [
     "benchmark",
-    "On four hundred and fifty held out titles, simple rules won on F one.",
-    "Our proposals trailed by just over half a point. The difference was inconclusive.",
-    "Source checks improved precision but missed many correct values."
+    "On four hundred fifty short titles, simple rules won. We kept their suggestions for review. Matching their score on replay is no independent win.",
+    "The stricter checks improved precision but left many fields blank."
   ],
   [
     "end",
-    "The reason to use SpecProof is control over what leaves the catalog queue.",
-    "Change the evidence. Stop the worker. Inspect what makes it through."
+    "Give SpecProof a listing. Interrupt the job. Inspect the evidence behind every decision."
   ]
 ]

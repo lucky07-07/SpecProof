@@ -6,7 +6,7 @@ What flavor is a rocks glass? An extractor copied “Fashioned Anchor Fashioned�
 
 SpecProof is an autonomous catalog quality assurance agent for e-commerce teams. Give it supplier text, the fields you need and an optional draft. It checks what the words refer to, investigates gaps and reopens the staged record after writing. You get a source-linked export and a queue of exceptions. A person controls any downstream publication.
 
-[Watch the captioned demo](https://github.com/lucky07-07/SpecProof/releases/latest/download/SpecProof.mp4) · [Presentation](submission/SpecProof.pdf) · [Run the challenge](DEMO_SCRIPT.md) · [Inspect the evidence](EVIDENCE_INDEX.md)
+[Watch the captioned demo](https://github.com/lucky07-07/SpecProof/releases/latest/download/SpecProof.mp4) · [Presentation](submission/SpecProof.pdf) · [Editable slides](submission/SpecProof.pptx) · [Run the challenge](DEMO_SCRIPT.md) · [Inspect the evidence](EVIDENCE_INDEX.md)
 
 ## Run locally
 
@@ -20,13 +20,21 @@ Open [Guided demo](http://127.0.0.1:8812/#guide) and choose **Live catalog**. Ch
 
 [Setup and tests](QUICKSTART.md) · [Authenticated Docker deployment](DEPLOY.md) · [Architecture](ARCHITECTURE.md) · [API](trust/docs/openapi.json)
 
+## What the agent can verify
+
+On the original 112 Best Buy listings the checked pipeline reproduced **97.39% field F1**. Guarded rules scored **97.55%**. On a separate 48-listing controlled stress set, the number of claims for absent fields fell from 38 with raw Qwen to 1 after verification, a **97.37% relative reduction**. Guarded rules also made 1 such error.
+
+The [matched replay](BENCHMARK_RESULTS.md) keeps suggestions separate from checked fields. On 450 already-scored titles we adopted the strongest simple title rule for review, matching its 43.62% F1 in replay. On 354 WDC products the earlier extractor had higher F1, 87.91% versus 85.31% checked, but made 56 absent fills versus 33. No universal accuracy win is claimed.
+
+[Inspect the new hosted trace and recovery](submission/evidence/hosted-final.json) · [See the dashboard](trust/screens/lab.png)
+
 ## Why use an agent?
 
 A simple title rule was the best extractor on our held-out study. Use that evidence when choosing an extractor. SpecProof addresses the next job. It separates suggestions from releasable claims, preserves a supplier revision across a worker failure and shows exactly why a product was held. These controls could also wrap another extractor.
 
 - On the [filmed run](submission/evidence/film.json), one of three constructed records qualified for export. A conflicting count and an incomplete listing were held. Omega resumed after the write with zero duplicate rows.
 - In a [separate hosted control](submission/evidence/correction.json), Future AGI graded the draft 0/1 and the corrected output 1/1. The returned trace ID was confirmed. Local checks and recorded evidence have separate labels.
-- On 450 held-out US titles, title and color rules scored **43.62% F1**, SpecProof proposals **43.06%** and source-checked fields **20.82%**. Source checks increased precision to 54.62% at 22.83% coverage. No extraction win was established. [Full results and uncertainty](BENCHMARK_RESULTS.md)
+- In the original frozen study on 450 held-out US titles, title and color rules scored **43.62% F1**, SpecProof proposals **43.06%** and source-checked fields **20.82%**. Source checks increased precision to 54.62% at 22.83% coverage. No extraction win was established. [Full results and uncertainty](BENCHMARK_RESULTS.md)
 
 The review-time calculator uses your assumptions. There are no measured customer savings, independent human review times or storefront writes.
 

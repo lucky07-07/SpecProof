@@ -2,8 +2,7 @@
 import json, time, sqlite3, secrets, subprocess, os, shutil, threading, re
 from contextlib import closing
 from .data import RUN,ROOT
-from .inference import predict,sha
-from .policy import Resolver,verify
+from .inference import sha
 ORDER=['input','extract','review','repair','stage','verify','final']
 def enc(x):return json.dumps(x,ensure_ascii=False,separators=(',',':'))
 class Catalog:
@@ -57,7 +56,6 @@ class Catalog:
 class Workflow:
     def __init__(self,store,monitor,host=None):
         self.store,self.monitor,self.host=store,monitor,host
-        self.resolver=Resolver()
         self.lock=threading.Lock()
         self.worker=None
         self.current=None

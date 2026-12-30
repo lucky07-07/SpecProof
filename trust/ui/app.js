@@ -186,8 +186,8 @@ function moveEvidence(e){
 }
 function comparison(review,k,value){
  const r=review.checks[k],how=r.rule&&r.rule===value?'Protected by source rules':value?'Recovered from the listing':r.verdict==='conflict'?'Conflicting evidence':'Withheld for review';
- return '<h3>Adaptive verification</h3>'+pair('Rule candidate',shown(r.rule))+pair('Learned candidate',shown(r.learned))+pair('Proposed for review',shown(review.proposals?.[k]))+
- (r.suggestion&&!r.rule?pair('Title hint · unverified',shown(r.suggestion)):'')+
+ return '<h3>Evidence verification</h3>'+pair('Rule candidate',shown(r.rule))+pair('Learned candidate',shown(r.learned))+pair('Review suggestion · no export authority',shown(review.proposals?.[k]))+
+ (r.suggestion&&r.suggestion!==review.proposals?.[k]&&!r.rule?pair('Title hint · unverified',shown(r.suggestion)):'')+
  pair('Draft assessment',esc(nice(r.verdict)))+pair('Outcome',esc(how))+pair('Generative calls',num(review.calls))+
  '<p>Title hints cannot authorize an edit. A source check does not establish independent accuracy.</p>'
 }
@@ -386,10 +386,30 @@ function evaluations(){
 function grid(head,rows){
  return `<div class="scroll" tabindex="0"><table><thead><tr>${head.map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 }
+function matchedSummary(){
+ const {natural:n,challenge:s,titles:t,retrospective:w}=trial.matched;
+ const a=n.methods,b=s.methods,d=t.methods;
+ const pct2=v=>Number.isFinite(v)?v.toFixed(2)+'%':'—';
+ const avoided=b.qwen.absent_fills-b.checked.absent_fills;
+ const reduction=b.qwen.absent_fills?100*avoided/b.qwen.absent_fills:null;
+ const tile=(caption,value,detail)=>`<div><span>${caption}</span><strong>${value}</strong><p>${detail}</p></div>`;
+ const row=(name,set)=>[name,num(set.products),pct2(set.methods.guarded.f1),pct2(set.methods.consensus.f1),pct2(set.methods.suggestions.f1),pct2(set.methods.checked.f1),num(set.methods.checked.absent_fills)];
+ return `<section class="replay" aria-label="Matched replays">
+ <h2>What changed under the same checks?</h2>
+ <div class="evidenceRow">
+ ${tile('Natural listings · field F1',pct2(a.checked.f1),num(n.products)+' Best Buy listings, five fields each. Guarded rules scored '+pct2(a.guarded.f1)+'.')}
+ ${tile('Stress test · fewer absent fills',pct2(reduction),num(b.qwen.absent_fills)+' from raw Qwen fell to '+num(b.checked.absent_fills)+' after checks on '+num(s.products)+' altered listings.')}
+ ${tile('Title-only suggestions · F1',pct2(d.suggestions.f1),num(t.products)+' previously scored titles. Checked fields reached '+pct2(d.checked.f1)+' F1 at '+pct2(d.checked.coverage)+' coverage.')}
+ </div>
+ <p>Historical replay on separate datasets. An absent fill is a claim for a field marked absent. Missing labels in the title study remain unknown.</p>
+ ${grid(['Same-input replay','Products','Guarded F1','Recorded hybrid F1','Suggestions F1','Checked F1','Absent fills after checks'],[row('Natural',n),row('Stress',s),row('WDC-PAVE',w)])}
+ <p>On WDC-PAVE the original extractor reached ${pct2(w.methods.specproof.f1)} F1 with ${num(w.methods.specproof.absent_fills)} absent fills. Suggestions never authorize an export. Separate datasets cannot be pooled.</p>
+ </section>`
+}
 function benchmarkSummary(){
  const r=trial,m=r.methods,fmt=v=>v==null?'—':v.toFixed(2)+'%';
  const names={proposal:'SpecProof · proposed',specproof:'SpecProof · source checks',draft:'Guarded draft',ensemble:'Typed / title / dictionary',prefix:'First word + color',segment:'Title segment + color',dictionary:'Dictionary',typed:'Typed evidence',ranker:'Learned ranker',sequence:'Sequence tags'};
- return panel('Independent catalog check',`<div class="pad smallpad">
+ return panel('Frozen title study',`<div class="pad smallpad">
  <p>${num(r.products)} held-out US titles · ${num(r.fields)} requested attributes · structured catalog references. Missing labels stay unknown. Proposals include unverified title hints. Source checks trade coverage for higher precision. No extraction advantage was established.</p>
  ${grid(['Method','Precision','Recall','F1','Wrong','Unlabeled fills'],Object.keys(names).map(k=>[names[k],fmt(m[k].precision),fmt(m[k].recall),fmt(m[k].f1),num(m[k].wrong),num(m[k].unknown_fills)]))}
  <p>Source-checked output · paired 95% interval versus the best rules, in F1 points · ${esc(r.interval.join(' to '))}. The extraction check excludes hosted grading and workflow overhead.</p>
@@ -401,7 +421,7 @@ function lab(){
  const perf=keys=>grid(['Method','Absent fills','Wrong present','Precision','Recall','F1','Perfect products'],keys.map(k=>{
  const m=methods[k];return [k==='consensus'?'<b>Historical hybrid</b>':methodNames[k],num(m.unsupported),num(m.different),pct(m.precision),pct(m.recall),'<b>'+(m.f1*100).toFixed(2)+'%'+'</b>',num(m.perfect)+' / '+num(b.n)]}));
  const chart=(title,values,cls)=>`<div class="barChart"><b>${title}</b>${[compare,'consensus'].map((key,i)=>`<div class="barLine"><span>${methodNames[key]}</span><meter class="${i?cls:''}" value="${values[i]}" max="${Math.max(...values,1)}"></meter><strong>${num(values[i])}</strong></div>`).join('')}</div>`;
- return header('Research lab','Current release · the same listings for every method.')+benchmarkSummary()+'<h2>Historical evidence</h2>'+
+ return header('Research lab','Field scores measure extraction. Only complete records can qualify for export.')+matchedSummary()+benchmarkSummary()+'<h2>Historical evidence</h2>'+
  `<div class="filters">${picker()}<label class="inline">Compare with <select id="method">${opt(Object.fromEntries(base.filter(k=>k!=='consensus').map(k=>[k,methodNames[k]])),compare)}</select></label></div>
  ${msg((job==='natural'?'Historical Best Buy sample · 5 scored fields per product.':job==='challenge'?'Separate controlled stress test · 12 products per perturbation, 5 scored fields.':'Previously evaluated WDC-PAVE products · historical diagnostic, no blind-test claim.')+' '+num(b.n)+' products · '+num(b.fields)+' field decisions.')}
  <div class="two">

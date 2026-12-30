@@ -1,0 +1,204 @@
+{
+  "version": "3.1.1",
+  "unit_tests": 54,
+  "matched_products": 964,
+  "fields": 6865,
+  "browser": {
+    "when": "2026-12-30T17:57:39.469Z",
+    "chrome": "159.0.8154.113",
+    "journeys": [
+      "overview",
+      "dark",
+      "evidence",
+      "monitor",
+      "evaluations",
+      "flavor",
+      "lab",
+      "playground",
+      "protected",
+      "mobile"
+    ],
+    "errors": []
+  },
+  "accessibility": "Audited 20 views, violations 0",
+  "video_seconds": 154.42,
+  "live": {
+    "job": "87957abaa3de34f74d48ef2d",
+    "elapsed": 223.72425055503845,
+    "withdrawals": 1,
+    "duplicates": 0
+  },
+  "guided": {
+    "input": "Constructed local recovery with updated 1,740 page yield",
+    "job": "094f1e539a223a3f9a8db5e1",
+    "events": [
+      {
+        "step": "queue",
+        "at": 1798653718.6734717,
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "step": "prepare",
+        "at": 1798653718.705223,
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "step": "ready",
+        "at": 1798653718.754381,
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "step": "start",
+        "at": 1798653718.8872662,
+        "detail": "Omega PID 2724 · next input"
+      },
+      {
+        "step": "extract",
+        "at": 1798653781.9837317,
+        "detail": "Started extract"
+      },
+      {
+        "step": "evidence",
+        "at": 1798653782.5514596,
+        "detail": "Retrieved 8 candidate spans from 3 product(s)"
+      },
+      {
+        "step": "extract",
+        "at": 1798653782.6875942,
+        "detail": "Finished extract for 3 product(s)"
+      },
+      {
+        "step": "review",
+        "at": 1798653782.723099,
+        "detail": "Started review"
+      },
+      {
+        "step": "investigate",
+        "at": 1798653782.8155098,
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "investigate",
+        "at": 1798653782.8874278,
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "investigate",
+        "at": 1798653783.0100596,
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "review",
+        "at": 1798653783.0513284,
+        "detail": "Finished review for 3 product(s)"
+      },
+      {
+        "step": "repair",
+        "at": 1798653783.086301,
+        "detail": "Started repair"
+      },
+      {
+        "step": "correction_check",
+        "at": 1798653783.3694737,
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "step": "correction_check",
+        "at": 1798653783.4017277,
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "step": "correction_check",
+        "at": 1798653783.5628886,
+        "detail": "Required claims check 0.0 to 1.0. Protected values retained."
+      },
+      {
+        "step": "conflict",
+        "at": 1798653783.612892,
+        "detail": "1 unresolved conflicts, 1 fields with alternative or blocked candidates"
+      },
+      {
+        "step": "decision",
+        "at": 1798653783.6633325,
+        "detail": "6 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "step": "repair",
+        "at": 1798653783.6910646,
+        "detail": "Finished repair for 3 product(s)"
+      },
+      {
+        "step": "stage",
+        "at": 1798653783.7679348,
+        "detail": "Started stage"
+      },
+      {
+        "step": "stage",
+        "at": 1798653784.0236702,
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "step": "interrupted",
+        "at": 1798653784.098437,
+        "detail": "Stopped Omega worker 2724"
+      },
+      {
+        "step": "retry",
+        "at": 1798653784.2663865,
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "step": "resume",
+        "at": 1798653784.35806,
+        "detail": "Omega PID 29216 · next stage"
+      },
+      {
+        "step": "stage",
+        "at": 1798653823.411334,
+        "detail": "Started stage"
+      },
+      {
+        "step": "stage",
+        "at": 1798653824.3481686,
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "step": "verify",
+        "at": 1798653824.379116,
+        "detail": "Started verify"
+      },
+      {
+        "step": "readback",
+        "at": 1798653824.5055177,
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "step": "verify",
+        "at": 1798653824.5178537,
+        "detail": "Finished verify for 3 product(s)"
+      },
+      {
+        "step": "complete",
+        "at": 1798653824.544493,
+        "detail": "Omega run workflow_run_120d0fae-9508-4613-9b02-5f12af8b7056"
+      }
+    ],
+    "screen": [
+      "LIVE JOB · COMPLETED · 094F1E53",
+      "1 ready for export · 2 held",
+      "",
+      "Only complete, source-checked items enter the download. Nothing has been published.",
+      "",
+      "Download ready catalog",
+      "Full audit",
+      "Inspect fields",
+      "New task",
+      "OMEGA EXECUTION · 105.98 S",
+      "",
+      "3 checked · 1 interruption · 0 duplicates · Local checks only",
+      "",
+      "Omega PID 2724 · next input → Omega PID 29216 · next stage"
+    ]
+  },
+  "hosted": "hosted-final.json"
+}
