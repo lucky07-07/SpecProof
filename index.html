@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; object-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Test a catalog claim against supplier text. SpecProof runs trained extraction and evidence checks on your device.">
+<title>SpecProof · Catalog review</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="app.css"><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to review</a>
+<header><div class="wrap bar">
+<a class="logo" href="./"><img src="mark.svg" width="30" height="30" alt="">SpecProof</a>
+<nav><a href="#evidence">Run evidence</a><a href="https://github.com/lucky07-07/SpecProof" target="_blank" rel="noopener">GitHub ↗</a>
+<a class="watch" href="https://drive.google.com/file/d/19Ci3H2Hn8Hac9h9QTiPmg9PwNhLtyCh0/view?usp=drive_link" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2v12L14 8Z"/></svg>Watch demo <span>2:34</span></a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="eyebrow"><i></i> Live in your browser</div>
+<h1>Check a catalog listing</h1>
+<p class="intro">Change a supplier claim and see which details the source actually supports.</p>
+<div class="examples" aria-label="Constructed examples"><strong>Constructed examples</strong><div id="presets"></div></div>
+<div class="board">
+<section class="source"><div class="head"><h2>Supplier input</h2><button class="quiet" id="reset" type="button">Reset example</button></div>
+<form id="form" autocomplete="off">
+<label>Product title<input id="title" maxlength="400" required></label>
+<label>Description<textarea id="description" rows="3" maxlength="1600"></textarea></label>
+<div class="draft"><h3>Draft catalog values</h3><button type="button" class="quiet" id="toggle" aria-expanded="false" aria-controls="options">Edit fields</button></div>
+<div id="options" hidden><label>Category<select id="category"></select></label><fieldset><legend>Fields to check</legend><div id="fields"></div></fieldset></div>
+<div id="claims"></div>
+<button type="submit" id="go" disabled>Check listing <span aria-hidden="true">→</span></button>
+<p class="hint">Only sample or public data, please. Input stays in this tab.</p>
+</form>
+</section>
+<section class="output" aria-labelledby="review"><div class="head"><h2 id="review">Evidence review</h2><span id="elapsed"></span></div>
+<div id="status" role="status" aria-live="polite">Starting the browser demo…</div>
+<div id="results"></div>
+<button id="export" type="button" hidden>Download audit JSON ↓</button>
+</section>
+</div>
+<noscript>Enable JavaScript to run the local model or use the video link above.</noscript>
+<details class="about"><summary>What runs here?</summary>
+<p>This preview runs SpecProof’s trained sequence taggers, candidate ranker, rules, and independent source checks in a local WebAssembly worker. Examples are constructed. A pass means the source supports the selected fields under the checks. It cannot establish that the supplier is right.</p>
+<p>No login, hosted grading, generative calls, persistent history or storefront writes. To test durable recovery yourself, use the <a href="https://github.com/lucky07-07/SpecProof/blob/main/QUICKSTART.md" target="_blank" rel="noopener">full Omega setup</a>.</p>
+</details>
+<section id="evidence">
+<div class="eyebrow">Recorded runs · separate from your listing</div>
+<h2>Inside the full agent</h2>
+<p>Inspect the original receipts for two different constructed tests.</p>
+<div class="records">
+<article><h3>Omega restart</h3><div id="omega">Opening the recorded run…</div><a href="https://github.com/lucky07-07/SpecProof/blob/main/submission/evidence/film.json" target="_blank" rel="noopener">View job audit ↗</a></article>
+<article><h3>Future AGI grounding</h3><div id="hosted">Opening the hosted receipt…</div><a href="https://github.com/lucky07-07/SpecProof/blob/main/submission/evidence/hosted-final.json" target="_blank" rel="noopener">View hosted evaluation ↗</a></article>
+</div>
+</section>
+<footer><span>SpecProof 3.1.2 · Browser demo</span><nav><a href="https://github.com/lucky07-07/SpecProof/blob/main/BENCHMARK_RESULTS.md" target="_blank" rel="noopener">Benchmarks</a><a href="https://github.com/lucky07-07/SpecProof/releases/download/v3.1.2/SpecProof.pdf" target="_blank" rel="noopener">Slides</a><a href="https://github.com/lucky07-07/SpecProof/releases/download/v3.1.2/SpecProof.mp4">MP4 backup</a><a href="notices.txt">Licenses</a></nav></footer>
+</main></body></html>

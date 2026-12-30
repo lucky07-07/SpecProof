@@ -1,0 +1,15 @@
+SpecProof 3.1.2 | Browser demonstration
+https://github.com/lucky07-07/SpecProof/releases/tag/v3.1.2
+Original code under the MIT License (see LICENSE).
+The browser distribution bundles an extract of the release policy and an inference adapter. Its models are converted from the tagged public weights, without retraining. Fields, calibration, brand dictionaries and model provenance are described at https://github.com/lucky07-07/SpecProof/blob/v3.1.2/ATTRIBUTION.md
+The job and evaluation excerpts come from the same release. Sample listings are constructed. No new hosted grades or Omega jobs are created in this preview.
+
+Third-party runtime
+Pyodide 0.29.3 distributed unmodified from https://registry.npmjs.org/pyodide/-/pyodide-0.29.3.tgz
+Source https://github.com/pyodide/pyodide/tree/0.29.3
+Mozilla Public License 2.0 (pyodide-LICENSE.txt)
+CPython 3.13.2 and the standard library (python-LICENSE.txt)
+Source https://github.com/python/cpython/tree/v3.13.2
+Emscripten 4.0.9 (emscripten-LICENSE.txt)
+Source https://github.com/emscripten-core/emscripten/tree/4.0.9
+Third-party components remain under their respective licenses.
