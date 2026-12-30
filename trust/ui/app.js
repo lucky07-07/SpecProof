@@ -8,9 +8,9 @@ const datekey=t=>new Date(t*1000).toISOString().slice(0,10);
 const short=x=>x?x.slice(0,8):'—', nice=x=>String(x).replaceAll('_',' ').replace(/^./,l=>l.toUpperCase());
 const pages={guide:'Guided demo',impact:'Impact calculator',overview:'Overview',playground:'Playground',claims:'Claim inspector',monitor:'Agent monitor',evaluations:'Future AGI',lab:'Research lab',recovery:'Recovery',api:'Developer API'};
 const labels={verified:'Verified',unsupported:'Unsupported',incorrect:'Incorrect',uncertain:'Uncertain',blank:'No value',conflict:'Conflict',withdrawn:'Withdrawn',done:'Completed',queued:'Queued',running:'Running',error:'Failed',local_only:'Local only',confirmed:'Confirmed',match:'Exact match',different:'Incorrect',missed:'Missed',abstain:'Withheld',accept:'Accepted',reject:'Protected',escalate:'Escalated',rollback:'Rolled back'};
-const models={local:'Local consensus',hybrid:'Qwen + consensus'};
+const models={local:'Evidence first',hybrid:'Recorded comparison'};
 const groups={natural:'Natural listings',challenge:'Stress tests',retrospective:'WDC archive'};
-const methodNames={rules:'Dictionary rules',typed_rules:'Typed rules',guarded:'Guarded rules *',sequence:'Sequence model',reranked:'Span ranker',qwen:'Raw Qwen',literal:'Literal filter',review:'Qwen self-review',specproof:'SpecProof 1',consensus:'SpecProof 2',no_llm:'Without Qwen',no_lock:'Without evidence lock',no_calibration:'Raw selection scores',no_typed:'No typed proposals',no_semantics:'Weaker role checks'};
+const methodNames={rules:'Dictionary rules',typed_rules:'Typed rules',guarded:'Guarded rules *',sequence:'Sequence model',reranked:'Span ranker',qwen:'Raw Qwen',literal:'Literal filter',review:'Qwen self-review',specproof:'Original extractor',consensus:'Historical hybrid',no_llm:'Without Qwen',no_lock:'Without evidence lock',no_calibration:'Raw selection scores',no_typed:'No typed proposals',no_semantics:'Weaker role checks'};
 const badge=(v,text)=>`<span class="badge b-${esc(v)}"><i></i>${esc(text||labels[v]||nice(v))}</span>`;
 const btn=(action,label,icon='',cls='',attrs='')=>`<button type="button" data-act="${action}" class="${cls}" ${attrs}>${icon?I(icon):''}${esc(label)}</button>`;
 const ico=(action,key,name)=>btn(action,'',key,'square',`aria-label="${name}" title="${name}"`);
@@ -21,7 +21,7 @@ const msg=(t,kind='')=>`<div class="message ${kind}">${I(kind==='bad'?'alert':'i
 const file=(url,label)=>`<a class="btn" href="${url}" download>${I('download')}${esc(label)}</a>`;
 const code=x=>`<pre tabindex="0"><code>${esc(typeof x==='string'?x:JSON.stringify(x,null,2))}</code></pre>`;
 let cfg,run,mode='recorded',job='natural',page='overview',runs=[],products=[],fields=[],ticket=0,poll,toastTimer,selected=null,offset=0;
-let filter={status:'',model:'',date:'',dataset:''},search='',labSet='natural',compare='qwen',bench=null,external=null;
+let filter={status:'',model:'',date:'',dataset:''},search='',labSet='natural',compare='qwen',bench=null,external=null,trial=null;
 const drawer=$('#drawer'),saved={};
 const recorded=()=>mode==='recorded';
 const route=(suffix='')=>'/api/runs/'+encodeURIComponent(job)+suffix;
@@ -184,6 +184,13 @@ function moveEvidence(e){
  const m=dest.querySelector('mark');
  if(m){m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});m.focus({preventScroll:true})}
 }
+function comparison(review,k,value){
+ const r=review.checks[k],how=r.rule&&r.rule===value?'Protected by source rules':value?'Recovered from the listing':r.verdict==='conflict'?'Conflicting evidence':'Withheld for review';
+ return '<h3>Adaptive verification</h3>'+pair('Rule candidate',shown(r.rule))+pair('Learned candidate',shown(r.learned))+pair('Proposed for review',shown(review.proposals?.[k]))+
+ (r.suggestion&&!r.rule?pair('Title hint · unverified',shown(r.suggestion)):'')+
+ pair('Draft assessment',esc(nice(r.verdict)))+pair('Outcome',esc(how))+pair('Generative calls',num(review.calls))+
+ '<p>Title hints cannot authorize an edit. A source check does not establish independent accuracy.</p>'
+}
 async function inspect(key,sku,field){
  const entry=key?fields.find(c=>c.key===key):{id:sku,field};
  if(!entry)return;
@@ -197,16 +204,17 @@ async function inspect(key,sku,field){
  const origins=d.provenance.map(nice).join(' · ')||'No selected candidate';
  const evidenceButton=(e,id)=>e?btn('locate','Show '+(e.source==='input_title'?'title':'description')+' ['+e.start+', '+e.end+')','search','link',`data-ref="${id}"`):'';
  modal(c.field,`<div class="line">${badge(c.status,c.status==='verified'?(recorded()?'Matched':'Source checked'):null)}<span class="subtle">SKU ${esc(p.id)}</span></div><h3>${esc(p.title)}</h3>
- ${recorded()&&c.previous_version&&c.previous_version!==c.original?pair('SpecProof 1 · '+esc(nice(c.previous_result)),shown(c.previous_version)):''}
+ ${recorded()&&c.previous_version&&c.previous_version!==c.original?pair('Original extractor · '+esc(nice(c.previous_result)),shown(c.previous_version)):''}
  <div class="compare"><div><small>${esc(c.original_source)}</small><b>${shown(c.original)}</b>${evidenceButton(c.original_quote,'draft')}</div>${I('next')}<div><small>SpecProof · ${esc(c.review_status)}</small><b>${shown(c.value)}</b>${evidenceButton(d.evidence,'final')}</div></div>
  ${msg(esc(c.reason),c.status==='verified'?'good':'')}
  ${c.reference?pair('Frozen reference',esc(c.reference==='n/a'?'Absent':c.reference)):''}
  ${pair('Draft assessment',esc(labels[c.original_check]||nice(c.original_check)))}${pair('Confidence',pct(c.confidence))}
  ${pair('Extractor support',esc(origins))}
+ ${p.review.checks?.[c.field]?comparison(p.review,c.field,c.value):''}
  <h3>Source evidence</h3><div id="sourceText" class="source">${highlight(p.source,ev)}</div>
  <h3>Field association</h3>
  ${quotes.length?quotes.map((q,i)=>`<div class="alternative"><div><b>${esc(q.value)}</b>${evidenceButton(q.evidence,i)}</div><span>${esc(nice(q.check))} · ${pct(q.confidence)} · ${esc(q.provenance.join(', '))}</span><span>${esc(q.roles.join(', '))}</span></div>`).join(''):'<p>No extraction candidate passed to the selector.</p>'}
- <h3>Correction history</h3>${pair('Initial ranker value',shown(h.before))}${pair('Best proposal',shown(h.proposed))}${pair('Preflight selection',shown(h.preflight))}
+ <h3>Correction history</h3>${pair('Initial protected candidate',shown(h.before))}${pair('Best proposal',shown(h.proposed))}${pair('Preflight selection',shown(h.preflight))}
  ${pair('Evidence lock',h.locked?'Protected':'Not locked') }${pair('Model vote',h.review?esc(h.review.choice||'Abstain'):'No vote') }
  ${pair('Resolution',badge(c.action))}${pair('Final stored value',shown(h.after))}
  ${c.regression?msg('This change lost a previously correct span-ranker match.','bad'):''}
@@ -226,7 +234,7 @@ let form={category:'Office Products',id:'sample-01',name:'Catalog review',title:
 let batch=null,preview=null,requestKey=null;
 function capture(){
  if(!$('#verifyForm'))return;
- for(const k of ['category','id','name','title','description','claims','model'])form[k]=$('#f_'+k).value;
+ for(const k of ['category','id','name','title','description','claims'])form[k]=$('#f_'+k).value;
  for(const k of ['kill','hosted'])form[k]=$('#f_'+k).checked;
  form.fields=$$('[name=field]:checked').map(x=>x.value)
 }
@@ -240,8 +248,8 @@ function example(i){
 }
 function playground(){
  const built=scenarios.map((x,i)=>btn('example',x[0],'',form.example===i?'tinted':'',`data-index="${i}"`)).join('');
- return header('Verification playground','Supply source evidence and check the claims that belong to this product.')+
- `<section class="samples"><div class="line"><b>Built-in examples</b><span class="subtle">Editable inputs · real execution</span></div><div class="row">${built}${btn('regression','Protected correction ↗','','link')}</div></section>
+ return header('Supplier playground','Supply source evidence and check the claims that belong to this product.')+
+ `<section class="samples"><div class="line"><b>Constructed examples</b><span class="subtle">Editable inputs · real execution</span></div><div class="row">${built}${btn('regression','Protected correction ↗','','link')}</div></section>
  <form id="verifyForm"><div class="playgrid">
  <div class="panel pad">
  <div class="line"><h2>Source material</h2><label class="btn upload">${I('download')} Import file<input type="file" id="upload" accept=".txt,.json"></label></div>
@@ -258,7 +266,7 @@ function playground(){
  ${batch?code(batch.map(r=>r.id+' · '+r.input_title)):''}</div>
  <div class="panel pad"><h2>Run settings</h2>
  <label>Run name<input id="f_name" maxlength="64" value="${esc(form.name)}"></label>
- <label>Execution model<select id="f_model"><option value="local">Local consensus</option><option value="hybrid" ${form.model==='hybrid'?'selected':''} ${cfg.ollama?'':'disabled'}>Qwen + consensus</option></select></label>
+ <strong>Evidence first</strong>
  <p id="modelInfo">${modelHelp()}</p>
  <label class="toggle"><input type="checkbox" id="f_kill" ${form.kill?'checked':''}>Interrupt after staging</label>
  <p>Stop the Omega worker after commit and automatically resume from its checkpoint.</p>
@@ -268,7 +276,7 @@ function playground(){
  <div id="formError" role="alert"></div></div></div></form>
  <div id="preview">${preview?previewContent():''}</div>`
 }
-function modelHelp(){return form.model==='local'?'Learned extraction and evidence checks. No LLM calls.':'Local Qwen drafts the original claims and reviews selected disputes. Requires the pinned Ollama model.'}
+function modelHelp(){return 'Protect explicit specifications. Investigate gaps with learned spans. Require source and regression checks before export.'}
 function payload(){
  capture();let rows=batch;
  if(!rows){
@@ -277,7 +285,7 @@ function payload(){
   let claims={};if(form.claims.trim()){try{claims=JSON.parse(form.claims)}catch{throw Error('Existing claims must be a valid JSON object.')}}
   rows=[{id:form.id,input_title:form.title,input_description:form.description,category:form.category,fields:form.fields,claims}]
  }
- return {name:form.name,rows,model:form.model,interrupt_after_stage:form.kill,hosted:form.hosted}
+ return {name:form.name,rows,model:'local',interrupt_after_stage:form.kill,hosted:form.hosted}
 }
 function previewContent(){return panel('Local baseline · unverified',`<div class="pad smallpad">${preview.products.map(x=>`<b>${esc(x.id)}</b>${code(x.values)}`).join('')}</div>`)}
 async function sendForm(previewOnly){
@@ -330,7 +338,7 @@ function monitor(){
  return header('Agent monitor',recorded()?'Recorded Omega workflow. Event times are from the original execution.':'The monitor reads durable workflow events as they are written.',actions)+context()+
  panel(esc(run.name),flowPanel(),btn('recovery','Recovery','recovery','link'))+
  panel('Execution events · UTC',timeline(run.events),`<span class="subtle">${recorded()?'Recorded history':run.state==='done'?'Saved history':'Checking for updates'}</span>`)+
- (run.state==='done'?`<div class="row end">${file(route('/outputs'),recorded()?'Reference matches JSON':'Source-checked JSON')}${recorded()?'':file(route('/catalog'),'Catalog QA')}${file(route('/audit'),'Full audit')}</div>`:'')
+ (run.state==='done'?`<div class="row end">${file(route('/outputs'),recorded()?'Reference matches JSON':'Source-checked JSON')}${recorded()?'':file(route('/catalog'),'Review queue')+'<button data-act="readyFeed">Export ready catalog</button><span id="feedStatus" role="status"></span>'}${file(route('/audit'),'Full audit')}</div>`:'')
 }
 
 function recovery(){
@@ -356,7 +364,7 @@ function evaluations(){
  const failed=recorded()&&job==='retrospective'?bench.old:null;
  return header('Future AGI evaluations','Inspect trace receipts, evidence checks and sampled hosted judgments.',file(route('/audit'),'Audit JSON'))+context()+
  `<div class="two">${panel('Trace history',`<div class="pad smallpad">${traceBlock('Omega workflow',run.trace,run.receipt)}${fi?traceBlock('Reference evaluation',fi.trace,fi.receipt):''}
- <p>Project · <code>specproof-consensus-v2</code></p><p>Confirmed means Future AGI returned the matching trace ID. A receipt does not grade the product.</p>
+ <p>Evidence · ${recorded()?'Recorded study':run.hosted?'Live hosted run':'Live local SDK'}</p><p>Confirmed means Future AGI returned the matching trace ID. A receipt does not grade the product.</p>
  ${cfg.hosted&&run.receipt==='confirmed'?btn('receipt','Check hosted receipt','refresh'):''}
  <div id="traceResult" role="status"></div></div>`)}
  ${panel('Local SDK checks',`<div class="pad smallpad">${Object.entries(checks).map(([k,n])=>pair(n,products.filter(p=>p.assessments[k]?.score===1).length+' / '+products.length)).join('')}
@@ -364,8 +372,13 @@ function evaluations(){
  <p>FI JSON schema and equality checks. Correction quality excludes unchanged products.</p></div>`)}</div>
  ${panel('Hosted groundedness · Turing Flash',`<div class="pad smallpad">${samples.length?samples.map(p=>{
  const g=p.assessments.grounding;
- return `<article class="grade"><div class="line"><b>${esc(p.title)}</b>${badge(g.score===1?'verified':g.score===0?'error':'blank',g.status==='measured'?'Score '+g.score+' / 1':nice(g.status))}</div><p>${esc(g.reason||g.error||'No hosted grade was returned for this item.')}</p>${btn('product','Inspect product','right','link',`data-sku="${esc(p.id)}"`)}</article>`}).join(''):'No measured sample.'}
- ${failed?`<article class="grade"><h3>SpecProof 1 · glassware classified as flavored</h3>${traceBlock('SpecProof 1 recheck',failed.trace,failed.receipt)}${badge('error','Score '+failed.evaluation.score+' / 1')}<p>${esc(failed.evaluation.reason)}</p>${btn('glass','Compare corrected claim','right','link')}</article>`:''}
+ const q=p.quality,grade=t=>t?.status==='measured'?t.score+' / 1':nice(t?.status||'unavailable');
+ const before=q?.before_grounding;
+ const quality=q?.preflight?'<h3>Correction check</h3>'+pair('Required claims · local SDK',grade(q.preflight)+' → '+grade(q.postflight))+pair('Protected values kept · local SDK',grade(q.regression))+
+ pair('Hosted grounding · before and after',grade(before)+' → '+grade(g))+
+ '<p>'+esc(before?.reason||'No initial hosted grade.')+'</p>':'';
+ return `<article class="grade"><div class="line"><b>${esc(p.title)}</b>${badge(g.score===1?'verified':g.score===0?'error':'blank',g.status==='measured'?'Score '+g.score+' / 1':nice(g.status))}</div>${quality}<p>${esc(g.reason||g.error||'No hosted grade was returned for this item.')}</p>${btn('product','Inspect product','right','link',`data-sku="${esc(p.id)}"`)}</article>`}).join(''):'No measured sample.'}
+ ${failed?`<article class="grade"><h3>Original extractor · glassware classified as flavored</h3>${traceBlock('Original extractor recheck',failed.trace,failed.receipt)}${badge('error','Score '+failed.evaluation.score+' / 1')}<p>${esc(failed.evaluation.reason)}</p>${btn('glass','Compare corrected claim','right','link')}</article>`:''}
  <p>Hosted evaluation is sampled. Only the listed results were requested for this run.</p></div>`)}
  ${recorded()?panel('Regression review',`<div class="pad smallpad">${pair('Lost correct ranker fields',String(fields.filter(c=>c.regression).length))}${pair('Final fills on absent labels',String(fields.filter(c=>c.status==='unsupported').length))}
  ${btn('losses','Inspect lost fields','next','link')}${job!=='retrospective'?btn('failure','Open historical grounding failure','next','link'):''}</div>`):''}`
@@ -373,15 +386,24 @@ function evaluations(){
 function grid(head,rows){
  return `<div class="scroll" tabindex="0"><table><thead><tr>${head.map(t=>'<th>'+esc(t)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
 }
+function benchmarkSummary(){
+ const r=trial,m=r.methods,fmt=v=>v==null?'—':v.toFixed(2)+'%';
+ const names={proposal:'SpecProof · proposed',specproof:'SpecProof · source checks',draft:'Guarded draft',ensemble:'Typed / title / dictionary',prefix:'First word + color',segment:'Title segment + color',dictionary:'Dictionary',typed:'Typed evidence',ranker:'Learned ranker',sequence:'Sequence tags'};
+ return panel('Independent catalog check',`<div class="pad smallpad">
+ <p>${num(r.products)} held-out US titles · ${num(r.fields)} requested attributes · structured catalog references. Missing labels stay unknown. Proposals include unverified title hints. Source checks trade coverage for higher precision. No extraction advantage was established.</p>
+ ${grid(['Method','Precision','Recall','F1','Wrong','Unlabeled fills'],Object.keys(names).map(k=>[names[k],fmt(m[k].precision),fmt(m[k].recall),fmt(m[k].f1),num(m[k].wrong),num(m[k].unknown_fills)]))}
+ <p>Source-checked output · paired 95% interval versus the best rules, in F1 points · ${esc(r.interval.join(' to '))}. The extraction check excludes hosted grading and workflow overhead.</p>
+ ${file('/api/benchmark','Results JSON')}${file('/api/files/BENCHMARK_RESULTS.md','Study report')}</div>`)
+}
 function lab(){
  const b=bench,methods={...b.methods,guarded:b.guarded},ours=methods.consensus,x=methods[compare],ch=x.paired;
  const names=Object.keys(methodNames),base=names.filter(k=>!k.startsWith('no_')),abl=names.filter(k=>k.startsWith('no_'));
  const perf=keys=>grid(['Method','Absent fills','Wrong present','Precision','Recall','F1','Perfect products'],keys.map(k=>{
- const m=methods[k];return [k==='consensus'?'<b>SpecProof 2</b>':methodNames[k],num(m.unsupported),num(m.different),pct(m.precision),pct(m.recall),'<b>'+(m.f1*100).toFixed(2)+'%'+'</b>',num(m.perfect)+' / '+num(b.n)]}));
+ const m=methods[k];return [k==='consensus'?'<b>Historical hybrid</b>':methodNames[k],num(m.unsupported),num(m.different),pct(m.precision),pct(m.recall),'<b>'+(m.f1*100).toFixed(2)+'%'+'</b>',num(m.perfect)+' / '+num(b.n)]}));
  const chart=(title,values,cls)=>`<div class="barChart"><b>${title}</b>${[compare,'consensus'].map((key,i)=>`<div class="barLine"><span>${methodNames[key]}</span><meter class="${i?cls:''}" value="${values[i]}" max="${Math.max(...values,1)}"></meter><strong>${num(values[i])}</strong></div>`).join('')}</div>`;
- return header('Research lab','Recorded experiments · paired comparisons on the same listings.',file('/api/files/'+job+'.fields.csv','Field decisions'))+
+ return header('Research lab','Current release · the same listings for every method.')+benchmarkSummary()+'<h2>Historical evidence</h2>'+
  `<div class="filters">${picker()}<label class="inline">Compare with <select id="method">${opt(Object.fromEntries(base.filter(k=>k!=='consensus').map(k=>[k,methodNames[k]])),compare)}</select></label></div>
- ${msg((job==='natural'?'Primary held-out Best Buy sample · 5 scored fields per product.':job==='challenge'?'Separate controlled stress test · 12 products per perturbation, 5 scored fields.':'Previously evaluated WDC-PAVE products · historical diagnostic, no blind-test claim.')+' '+num(b.n)+' products · '+num(b.fields)+' field decisions.')}
+ ${msg((job==='natural'?'Historical Best Buy sample · 5 scored fields per product.':job==='challenge'?'Separate controlled stress test · 12 products per perturbation, 5 scored fields.':'Previously evaluated WDC-PAVE products · historical diagnostic, no blind-test claim.')+' '+num(b.n)+' products · '+num(b.fields)+' field decisions.')}
  <div class="two">
  ${panel('Matched comparison',`<div class="pad smallpad">${chart('Unsupported claims · lower is better',[x.unsupported,ours.unsupported],'barGood')}${chart('Correct values',[x.correct,ours.correct],'barGood')}</div>`)}
  ${panel('What changed?',`<div class="pad smallpad">${pair('Previously correct values kept',num(ch.retained))}${pair('Lost correct values',num(ch.lost))}${pair('Gained correct values',num(ch.gained))}${pair('New absent fills',num(ch.new_unsupported))}${pair('Paired F1 change · 95% CI',ch.ci95.f1.map(pct).join(' to '))}</div>`,btn('claims','Inspect fields','next','link'))}</div>
@@ -389,13 +411,13 @@ function lab(){
  ${panel('Ablations',perf(['consensus',...abl])+`<div class="caption">Conditional replays reuse eligible model responses. Qwen advice changed ${b.edited_by_llm} scored fields.</div>`)}
  <div class="two">${panel('Accuracy vs coverage',grid(['Threshold','Kept','Coverage','Accuracy'],b.coverage_curve.map(r=>[r.threshold,num(r.n),pct(r.coverage),pct(r.accuracy)])))}
  ${panel('Usage and latency',grid(['Method','Calls','Tokens','Time'],base.map(k=>{const r=k==='guarded'?b.guarded:b.resources[k];return [methodNames[k],r.calls,num(r.tokens),sec(r.summed_ms/1000)]}))+`<div class="caption">Summed computation times can overlap. Local model API fees were $0. Hardware, power and hosted charges are unknown.</div>`)}</div>
- ${panel('External test · OA-Mine · Separate from the selected sample',`<div class="pad smallpad"><p>${external.products} titles, ${Object.keys(external.category_maps).length} categories. The native schema accepted ${external.native_accepted}. Manual mapping retained ${external.methods.specproof.annotated} of ${external.original_positive_fields} positive labels. The adapted dictionary used ${external.training_count} training titles. SpecProof used its existing models.</p></div>`+
+ ${panel('Historical transfer study · OA-Mine',`<div class="pad smallpad"><p>${external.products} titles, ${Object.keys(external.category_maps).length} categories. The native schema accepted ${external.native_accepted}. Manual mapping retained ${external.methods.specproof.annotated} of ${external.original_positive_fields} positive labels. The adapted dictionary used ${external.training_count} training titles. SpecProof used its existing models.</p></div>`+
    grid(['Method','Correct','Wrong','Missed','Unlabeled fills','F1'],Object.entries(external.methods).map(([name,r])=>[nice(name),r.match,r.wrong,r.miss,r.extra,(r.f1*100).toFixed(2)+'%']))+
    `<div class="caption">Unlabeled fills count against precision here. They may be valid. Qwen changed ${external.advice_changed} field(s) across ${external.selective_calls} calls and gained ${external.methods.no_advice.gained_by_specproof} correct values. Omega verified ${external.verified} after interruption with ${external.duplicate_rows} duplicate rows. This is workflow integrity, not extraction accuracy.</div>`,file('/api/transfer','Download scores'))}
    ${panel('Protocol and data sources',`<div class="pad smallpad"><p>Frozen selection thresholds · 5,000 paired product bootstrap samples. Accuracy here is exactness among retained values. A wrong present value counts against both precision and recall.</p>
  <p><a href="https://github.com/BestBuyAPIs/open-data-set" target="_blank" rel="noreferrer">Best Buy CC0 catalog ↗</a> · <a href="https://webdatacommons.org/structureddata/wdc-pave/" target="_blank" rel="noreferrer">WDC-PAVE ↗</a></p>
  <p>New references used supplier metadata and source annotations without human adjudication. The two new cohorts each omit one singular page-yield label. Sensitivity results are separate. The narrow catalog template favors structural rules. See the separate transfer study for other product categories.</p>
- <div class="row">${['RESEARCH.md','BENCHMARK_RESULTS.md','sensitivity.json',job+'.scores.json',job+'.predictions.jsonl',job+'.fi.jsonl'].map(n=>file('/api/files/'+n,n)).join('')}</div></div>`)}`
+ <div class="row">${['EVIDENCE_INDEX.md','BENCHMARK_RESULTS.md','sensitivity.json',job+'.scores.json',job+'.predictions.jsonl',job+'.fi.jsonl'].map(n=>file('/api/files/'+n,n)).join('')}</div></div>`)}`
 }
 function developer(){
  const host=cfg.api_origin,example={name:'API check',rows:[{id:'part-01',input_title:'Ridge - Toner 2-Pack - Cyan',input_description:'Rated for 450 pages.',fields:defaultFields,claims:{'Color(s)':'Black'}}]};
@@ -464,7 +486,7 @@ async function load(){
     const opened=$$('.timeline details[open]').map(x=>Array.from(x.parentNode.children).indexOf(x));
     run=data;
     if(run.state==='done'){
-      if(page==='lab')[bench,external]=await Promise.all([api('/api/research/'+job),api('/api/transfer')]);
+      if(page==='lab')[bench,external,trial]=await Promise.all([api('/api/research/'+job),api('/api/transfer'),api('/api/benchmark')]);
       else {
        const results=await api(route('/claims'));if(n!==ticket)return;
        products=results.products;fields=expand(products);
@@ -500,6 +522,17 @@ async function action(el){
   case 'next':case 'prev':offset+=a==='next'?14:-14;$('#claimTable').innerHTML=table(applyFilter(),true);$('#search').focus();break;
   case 'inspect':await inspect(el.dataset.key);break;
   case 'product':await inspect(null,el.dataset.sku);break;
+  case 'readyFeed':{
+    const target=route('/feed'),status=$('#feedStatus');
+    try{
+      const out=await api(target);
+      if(!out.products?.length)throw Error('No complete rows are eligible.');
+      const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
+      const link=document.createElement('a');link.href=u;link.download='SpecProof-catalog.json';link.click();
+      setTimeout(()=>URL.revokeObjectURL(u),1500);status.textContent=out.products.length+' product(s) exported';
+    }catch(e){status.textContent=e.message}
+    break
+  }
   case 'locate':{const c=selected.c,t=el.dataset.ref;moveEvidence(t==='draft'?c.original_quote:t==='final'?c.detail.evidence:c.detail.candidates[+t].evidence);break}
   case 'definitions':modal('Metric definitions',`<p>Each requested, scored field counts once, including an appropriate blank. Matched values agree with the frozen reference. Live values pass source checks only. The denominator includes absent fields.</p>
   <p>A recorded unsupported draft fills an absent reference. An unlabeled draft is counted as unsupported if it lacks a trusted quote. An exact quotation can still describe the wrong property.</p>
@@ -539,7 +572,7 @@ document.addEventListener('change',e=>{
  if(t.id==='chooseRun'){job=t.value;filter={};search='';offset=0;load()}
  if(t.id==='method'){compare=t.value;render()}
  if(t.id==='f_category'){capture();form.fields=cfg.schemas[form.category];preview=null;render()}
- if(t.id==='f_model'){capture();$('#modelInfo').textContent=modelHelp()}
+
  if(t.name==='field'){capture();$('#fieldCount').textContent='· '+form.fields.length+' selected'}
  if(t.id==='upload')upload(t.files[0]).catch(err=>{notify(err.message,true);t.value=''})
 });
@@ -553,4 +586,3 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('submit',e=>{if(e.target.id==='verifyForm'){e.preventDefault();sendForm(false)}});
 window.addEventListener('hashchange',()=>{if(cfg)load()});
 boot();
-

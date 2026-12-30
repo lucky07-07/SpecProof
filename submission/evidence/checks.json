@@ -1,0 +1,178 @@
+{
+  "tested_utc": "2026-12-30T17:16:04.306368+00:00",
+  "python": "----\nRan 50 tests in 34.269s\n\nOK",
+  "suite": "python -m unittest tests.test_specproof engine.test_reliability trust.tests.test_api trust.tests.test_catalog trust.tests.test_consolidation",
+  "chrome": {
+    "when": "2026-12-30T17:12:40.880Z",
+    "chrome": "159.0.8154.113",
+    "journeys": [
+      "overview",
+      "dark",
+      "evidence",
+      "monitor",
+      "evaluations",
+      "flavor",
+      "lab",
+      "playground",
+      "protected",
+      "mobile"
+    ],
+    "errors": []
+  },
+  "accessibility": {
+    "views": 20,
+    "violations": 0
+  },
+  "guide": {
+    "job": "e8d9162cfafebe0202260640",
+    "seconds": 14.65,
+    "events": [
+      {
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "step": "start",
+        "detail": "Omega PID 4144 · next input"
+      },
+      {
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "step": "evidence",
+        "detail": "Retrieved 8 candidate spans from 3 product(s)"
+      },
+      {
+        "step": "extract",
+        "detail": "Finished extract for 3 product(s)"
+      },
+      {
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "step": "review",
+        "detail": "Finished review for 3 product(s)"
+      },
+      {
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 1.0. Protected values retained."
+      },
+      {
+        "step": "conflict",
+        "detail": "1 unresolved conflicts, 1 fields with alternative or blocked candidates"
+      },
+      {
+        "step": "decision",
+        "detail": "6 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "step": "repair",
+        "detail": "Finished repair for 3 product(s)"
+      },
+      {
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "step": "stage",
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 4144"
+      },
+      {
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "step": "resume",
+        "detail": "Omega PID 3696 · next stage"
+      },
+      {
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "step": "stage",
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "step": "verify",
+        "detail": "Finished verify for 3 product(s)"
+      },
+      {
+        "step": "complete",
+        "detail": "Omega run workflow_run_08a9ef40-15b3-45a5-87c8-4b35cc389d31"
+      }
+    ],
+    "outcome": "1 ready for export · 2 held",
+    "duplicates": 0
+  },
+  "local_browser_job": "5897723a594e460713858b1d",
+  "sqlite": "integrity_check ok, foreign_key_check empty",
+  "container": {
+    "job": "0df3b7920df28d0c371417c2",
+    "script": "trust/tests/container.py",
+    "network": "none",
+    "status": "passed",
+    "expected_feed_http": 409
+  },
+  "clean_setup": {
+    "restore": "upstream hashes verified",
+    "dependency_check": "passed",
+    "startup": "Start-SpecProof.ps1 /readyz ok"
+  },
+  "python_advisory_scan": {
+    "packages": 82,
+    "known_vulnerabilities": 0,
+    "scope": "Pinned requirements plus the upstream evaluation distribution. Local packaging change reviewed separately."
+  },
+  "npm_audit": {
+    "runtime_and_dev": 0,
+    "accessibility_tools": 0
+  },
+  "rescored_sha256": "a0229a5c2c1d41d71e07a346caa5206bffd1eb59fcd8b9f20db74fac24913241"
+}

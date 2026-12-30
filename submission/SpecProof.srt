@@ -1,179 +1,144 @@
 1
-00:00:00,140 --> 00:00:01,994
+00:00:00,000 --> 00:00:02,644
 What flavor is a rocks glass?
 
 2
-00:00:01,994 --> 00:00:05,023
-Our first catalog system answered that question.
+00:00:02,644 --> 00:00:07,333
+The original extractor answered, Fashioned Anchor Fashioned.
 
 3
-00:00:05,023 --> 00:00:08,423
-It copied three words straight from the product title.
+00:00:07,333 --> 00:00:10,962
+Those words really do appear in the supplier title.
 
 4
-00:00:10,140 --> 00:00:11,967
-Fashioned Anchor Fashioned.
+00:00:10,962 --> 00:00:15,601
+The quotation was real. The relationship was wrong.
 
 5
-00:00:11,967 --> 00:00:13,338
-Every word was real.
+00:00:15,601 --> 00:00:18,365
+SpecProof withheld the flavor.
 
 6
-00:00:13,338 --> 00:00:18,037
-The relationship between those words and the flavor field was invented.
+00:00:18,365 --> 00:00:21,394
+A catalog team needs more than a filter.
 
 7
-00:00:18,037 --> 00:00:19,603
-Raw Qwen left it blank.
+00:00:21,394 --> 00:00:25,803
+Here, the agent recovered a missing zero in a stock number.
 
 8
-00:00:20,140 --> 00:00:24,779
-If a retailer imports the field, shoppers could get a meaningless flavor filter.
+00:00:25,803 --> 00:00:32,756
+It also rejected a longer drive interface name. The original code
+already had support.
 
 9
-00:00:24,779 --> 00:00:28,273
-A search for the exact phrase would confirm all three words.
+00:00:32,756 --> 00:00:40,339
+On the saved glassware record, Future A G I graded grounding zero before
+review, and one afterward.
 
 10
-00:00:31,140 --> 00:00:33,750
-Here is another problem on the same glass.
+00:00:40,339 --> 00:00:43,798
+This separate hosted run tests an ink cartridge.
 
 11
-00:00:33,750 --> 00:00:37,088
-A new Qwen draft dropped a zero from the stock number.
+00:00:43,798 --> 00:00:49,202
+The evaluator caught a printer model in the page yield field, and the
+wrong color.
 
 12
-00:00:37,088 --> 00:00:40,063
-SpecProof recovered the exact code in the title.
+00:00:49,202 --> 00:00:56,825
+SpecProof checked the source again. The revised claims passed. Here is
+the confirmed trace.
 
 13
-00:00:43,140 --> 00:00:45,176
-Now we will check a new listing.
+00:00:56,825 --> 00:01:03,134
+Now, try your own listing. This is a new local run with constructed
+data.
 
 14
-00:00:45,176 --> 00:00:50,853
-I supplied a wrong color, a wrong pack count, and a printer number disguised as page yield.
+00:01:03,134 --> 00:01:07,353
+I changed the yield to eighteen hundred and eighty five pages.
 
 15
-00:00:53,140 --> 00:00:54,788
-This is a real local run.
+00:01:07,353 --> 00:01:14,952
+The old draft still says eight thirty two. It also says black. The title
+says cyan.
 
 16
-00:00:54,788 --> 00:01:00,682
-The agent finds candidate phrases, checks what each one describes, and decides what to keep.
+00:01:14,952 --> 00:01:19,730
+I added a conflicting quantity, and a listing with missing evidence.
 
 17
-00:01:00,682 --> 00:01:03,914
-In this mode it uses learned extraction and rules.
+00:01:19,730 --> 00:01:24,674
+I also asked the supervisor to stop Omega after the first write.
 
 18
-00:01:03,914 --> 00:01:08,224
-We asked it to stop the Omega worker just after the database write.
+00:01:24,674 --> 00:01:30,772
+This run took just over six minutes including queue time. We've
+shortened the waits.
 
 19
-00:01:08,224 --> 00:01:09,681
-Watch for the restart.
+00:01:30,772 --> 00:01:38,416
+Omega calls the extraction tools. Rules check units, and a learned model
+proposes spans.
 
 20
-00:01:14,140 --> 00:01:19,117
-The saved record says magenta, four pack, and seventeen hundred twenty pages.
+00:01:38,416 --> 00:01:42,385
+One record is ready. Two are on hold.
 
 21
-00:01:19,117 --> 00:01:21,031
-The stock number stays blank.
+00:01:42,385 --> 00:01:45,693
+The agent finished despite the interruption.
 
 22
-00:01:21,031 --> 00:01:24,732
-The compatible printer model belongs to a different item.
+00:01:45,693 --> 00:01:49,107
+Here are the process IDs and the checkpoint.
 
 23
-00:01:25,140 --> 00:01:28,729
-Open any decision to see the draft and the highlighted evidence.
+00:01:49,107 --> 00:01:58,235
+The first worker stopped after staging. The replacement repeated that
+step. The database recorded zero duplicates.
 
 24
-00:01:28,729 --> 00:01:32,373
-Without independent labels we cannot call this an accuracy score.
+00:01:58,235 --> 00:02:01,529
+Open a field to compare the draft with the quote.
 
 25
-00:01:34,140 --> 00:01:37,052
-Sometimes the safest correction is no change.
+00:02:01,529 --> 00:02:07,927
+The printer number belongs to a compatible product. The yield comes from
+the page count.
 
 26
-00:01:37,052 --> 00:01:39,395
-On this drive, the agent kept S A S.
+00:02:07,927 --> 00:02:13,731
+A conflicting count goes to a reviewer. Missing evidence stays missing.
 
 27
-00:01:39,395 --> 00:01:45,220
-The longer replacement lacked stronger evidence and would have failed the exact match test.
+00:02:13,731 --> 00:02:19,310
+I downloaded the ready catalog. Only the complete record was included.
 
 28
-00:01:45,220 --> 00:01:47,562
-The lock can also preserve mistakes.
+00:02:19,310 --> 00:02:25,479
+Each value travels with its source and location. Nothing reached a
+storefront.
 
 29
-00:01:48,140 --> 00:01:53,475
-Back in the live job, two different process identifiers show the interruption and restart.
+00:02:25,479 --> 00:02:30,957
+On four hundred and fifty held out titles, simple rules won on F one.
 
 30
-00:01:53,475 --> 00:01:56,758
-The agent repeated the stage step and saved one record.
+00:02:30,957 --> 00:02:37,146
+Our proposals trailed by just over half a point. The difference was
+inconclusive.
 
 31
-00:01:58,140 --> 00:02:01,756
-Here is a separate hosted trace from the glassware run.
+00:02:37,146 --> 00:02:41,749
+Source checks improved precision but missed many correct values.
 
 32
-00:02:01,756 --> 00:02:03,887
-You can see both stage attempts.
+00:02:41,749 --> 00:02:46,698
+The reason to use SpecProof is control over what leaves the catalog
+queue.
 
 33
-00:02:03,887 --> 00:02:08,536
-We also sent both versions to Future A G I for a fresh grounding check.
-
-34
-00:02:08,536 --> 00:02:10,215
-The original scored zero.
-
-35
-00:02:10,215 --> 00:02:12,217
-The revised output scored one.
-
-36
-00:02:13,140 --> 00:02:18,031
-On a hundred and twelve natural listings, raw Qwen filled eighteen fields marked absent.
-
-37
-00:02:18,031 --> 00:02:23,417
-SpecProof filled three and increased correct values from two hundred fifty to two hundred eighty.
-
-38
-00:02:25,140 --> 00:02:27,389
-Typed rules narrowly won on F one.
-
-39
-00:02:27,389 --> 00:02:30,794
-Selective model advice changed no scored field here.
-
-40
-00:02:30,794 --> 00:02:37,412
-On a separate historical test, the new policy reduced unsupported claims but lost correct information.
-
-41
-00:02:37,412 --> 00:02:38,762
-Those losses matter.
-
-42
-00:02:39,140 --> 00:02:41,919
-Give SpecProof a listing it has never seen.
-
-43
-00:02:41,919 --> 00:02:44,129
-Interrupt it and inspect its work.
-
-44
-00:02:44,129 --> 00:02:46,213
-Today it stages catalog records.
-
-45
-00:02:46,213 --> 00:02:49,813
-Next we want to measure review time with a new merchant.
+00:02:46,698 --> 00:02:53,062
+Change the evidence. Stop the worker. Inspect what makes it through.

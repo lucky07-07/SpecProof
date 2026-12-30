@@ -1,23 +1,14 @@
 """Isolated worker for a single live run. No production writes in the research tree."""
 import sys, json, threading, time, os, logging
 from pathlib import Path
-from contextlib import nullcontext
-from specproof.inference import local, predict, sha
+from specproof.inference import sha
 from specproof.workflow import enc
 from .contract import SCHEMAS
 from .store import Store
-from v2.runtime import Runner
-from v2.evidence import clean_text
-import v2.observe as tracing
+from engine.runtime import Runner
+import engine.observe as tracing
 
-class SelectedFields:
-    def __init__(self,engine):self.engine=engine
-    def extract(self,row):
-        # CRF tags can name any field in the category. Project AFTER extraction.
-        plan=self.engine.extract({**row,'fields':SCHEMAS[row['category']]})
-        plan['fields']={k:plan['fields'][k] for k in row['fields']}
-        plan['revision']=sha(row)
-        return plan
+from .pipeline import SelectedFields, evaluate_input, allowed, draft_fields, review_proposals
 
 class CatalogRunner(Runner):
     def __init__(self,db,monitor,host,engine):
@@ -40,24 +31,51 @@ class CatalogRunner(Runner):
                 if item['baseline'] is not None:continue
                 row=json.loads(item['source'])
                 plan=json.loads(item['draft'])
-                if self.host:
-                    masked={**row,**{k:clean_text(row[k]) for k in ('input_title','input_description')}}
-                    with self.monitor.span('baseline',source=sha(row)) as span:
-                        b=predict(self.host,masked)
-                        b['engine']='Qwen draft'
-                        for k in ('calls','tokens','ms','status'):span.set_attribute('specproof.'+k,b[k])
-                    if b['status']!='ok':
-                        db.event(job,'degraded','Qwen draft failed. Continuing with independent extraction.')
-                else:
-                    b=dict(values={k:f['before'] for k,f in plan['fields'].items()},calls=0,tokens=0,ms=0,status='ok',engine='Span ranker')
+                b=dict(values=draft_fields(plan),calls=0,tokens=0,ms=0,status='ok',engine='Rules draft')
                 db.write('UPDATE prior SET baseline=? WHERE job=? AND id=?',enc(b),job,item['id'])
         elif name=='review':
-            reviews=[json.loads(x['review']) for x in db.rows('SELECT review FROM items WHERE job=?',job)]
-            votes=sum(len(x['advice']) for x in reviews)
-            db.event(job,'arbitration',f'{votes} disputed fields received model advice. {sum(x["calls"] for x in reviews)} selective calls.')
-            if any(x['status'] not in ('ok','not_routed','offline') for x in reviews):
-                db.event(job,'degraded','Some review requests failed or reached a budget. Deterministic fallback used.')
+            for i,item in enumerate(db.rows("SELECT a.*,b.baseline,b.submitted FROM items a JOIN prior b USING(job,id) WHERE job=? ORDER BY a.rowid",job)):
+                review=json.loads(item['review'])
+                if 'preflight' in review:continue
+                row=json.loads(item['source'])
+                draft=json.loads(item['baseline'])['values']|json.loads(item['submitted'])
+                plan=json.loads(item['draft'])
+                audit=evaluate_input(row,plan,draft)
+                for field,data in audit.items():
+                    data['suggestion']=plan['fields'][field]['suggestion']
+                with self.monitor.span('draft_quality',source=sha(row)):
+                    complete=all(v['verdict']=='supported' for v in audit.values())
+                    grade=self.monitor.equal(complete,True)
+                    if grade.get('status')!='measured':raise ValueError('Draft evaluation unavailable')
+                    needs=grade['score']!=1
+                    pre=self.monitor.grounding(row,draft) if i==0 else {'status':'outside_sample'}
+                    needs=needs or pre.get('score')==0
+                    if needs:
+                        # Run a fresh extraction against the immutable source after the failed check.
+                        trial=self.system.extract(row)
+                        if trial['revision']!=plan['revision']:raise ValueError('Source changed')
+                        plan=trial
+                        db.event(job,'investigate','Draft check failed. Rechecked the source for missing and unsupported fields.')
+                    else:
+                        db.event(job,'retain','The draft passed its source checks. Retaining supported fields.')
+                    review.update(preflight=grade,before_grounding=pre,checks=audit,investigated=needs)
+                db.write('UPDATE items SET review=?,draft=? WHERE job=? AND id=?',enc(review),enc(plan),job,item['id'])
         elif name=='repair':
+            for item in db.rows('SELECT * FROM items WHERE job=?',job):
+                review=json.loads(item['review'])
+                if 'regression' in review:continue
+                row=json.loads(item['source'])
+                decision=json.loads(item['decision'])
+                with self.monitor.span('correction_quality',source=sha(row)):
+                    regression=self.monitor.equal(allowed(row,decision,review['checks']),True)
+                    if regression.get('score')!=1:raise ValueError('Unsafe edit blocked before staging')
+                    after=evaluate_input(row,json.loads(item['draft']),decision['values'])
+                    post=self.monitor.equal(all(v['verdict']=='supported' for v in after.values()),True)
+                    if post.get('status')!='measured':raise ValueError('Missing re-evaluation')
+                    review.update(regression=regression,postflight=post,
+                                  proposals=review_proposals(json.loads(item['draft']),decision['values']))
+                    db.write('UPDATE items SET review=? WHERE job=? AND id=?',enc(review),job,item['id'])
+                    db.event(job,'correction_check','Required claims check '+str(review['preflight']['score'])+' to '+str(post['score'])+'. Protected values retained.')
             records=[c for x in db.rows('SELECT decision FROM items WHERE job=?',job) for c in json.loads(x['decision'])['records']]
             db.event(job,'conflict',f'{sum(c["status"]=="escalated" for c in records)} unresolved conflicts, {sum(bool(c["conflicts"]) for c in records)} fields with alternative or blocked candidates')
             db.event(job,'decision',f'{sum(bool(c["value"]) for c in records)} accepted, {sum(c["history"][0]["outcome"]=="reject" for c in records)} replacements rejected, {sum(c["history"][0]["outcome"]=="rollback" for c in records)} rolled back')
@@ -80,18 +98,15 @@ def execute(home,job,monitor,engine):
     try:
         if monitor.hosted!=bool(cfg['hosted']):raise ValueError('Evaluation boundary')
         db.event(job,'ready','Model and evaluation engine ready')
-        with local(1) if cfg['model']=='hybrid' else nullcontext(None) as host:
-            runner=CatalogRunner(db,monitor,host,engine)
-            watcher=threading.Thread(target=control,args=(runner,db,job,done),daemon=True)
-            watcher.start()
-            already=db.rows("SELECT 1 FROM events WHERE job=? AND step='interrupted'",job)
-            runner.run(job,'stage' if cfg['crash'] and not already else None)
-            db.write("UPDATE requests SET finished=?,stop_requested=0 WHERE job=?",time.time(),job)
+        runner=CatalogRunner(db,monitor,None,engine)
+        watcher=threading.Thread(target=control,args=(runner,db,job,done),daemon=True)
+        watcher.start()
+        already=db.rows("SELECT 1 FROM events WHERE job=? AND step='interrupted'",job)
+        runner.run(job,'stage' if cfg['crash'] and not already else None)
+        db.write("UPDATE requests SET finished=?,stop_requested=0 WHERE job=?",time.time(),job)
     except Exception as exc:
         problem='Runtime dependency or verification failure'
         if isinstance(exc,FileNotFoundError):problem='Required runtime or model file unavailable'
-        if cfg['model']=='hybrid' and ('qwen' in str(exc).lower() or 'ollama' in str(exc).lower()):
-            problem='Ollama or Qwen unavailable. Install the pinned model or choose Local.'
         db.fail(job,problem+' ('+type(exc).__name__+')')
         print(json.dumps(dict(worker_error=type(exc).__name__,job=job)),flush=True)
         return 1
@@ -101,7 +116,7 @@ def execute(home,job,monitor,engine):
 
 
 if __name__=='__main__':
-    from v2.consensus import Consensus
+    from engine.consensus import Consensus
     home=Path(os.environ['TRUST_HOME'])
     tracing.ROOT=home
     monitor=tracing.Monitor(sys.argv[1]=='hosted')

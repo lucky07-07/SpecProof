@@ -1,60 +1,53 @@
-// Real browser capture. All footage is tied to a saved operator run.
-import { chromium } from 'playwright-core';
-import { writeFile, mkdir,readFile } from 'node:fs/promises';
+// Capture real UI states, preserving the audit of the run in private state.
+import {createRequire} from 'node:module';
+const {chromium}=createRequire(new URL('../trust/tests/package.json',import.meta.url))('playwright-core');
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const home=process.env.SP_URL || 'http://127.0.0.1:8815';
-const dir='trust/state/build/video';
-await mkdir(dir,{recursive:true});
-const b=await chromium.launch({channel:'chrome',headless:true});
-const p=await b.newPage({viewport:{width:1440,height:960}});
-const shot=name=>p.screenshot({path:'trust/screens/'+name+'.png',animations:'disabled'});
-const click=async a=>await p.locator('[data-act="'+a+'"]:visible').first().click();
-const snap=async(name,selector)=>{await p.locator(selector).first().screenshot({path:'trust/screens/'+name+'.png',animations:'disabled'})};
-try{
- await p.goto(home+'/#playground');
- await p.locator('[data-index="3"]').click();
- await p.fill('#f_id','review-'+Date.now());
- await p.fill('#f_name','Incoming supplier listing');
- await p.fill('#f_title','Alpine - Toner Cartridge 4-Pack - Magenta');
- await p.fill('#f_description','Yields up to 1,720 pages. Compatible with model RT-832.');
- if(!await p.isVisible('#f_claims'))await p.locator('details').filter({has:p.locator('#f_claims')}).locator('summary').click();
- await p.fill('#f_claims',JSON.stringify({'Color(s)':'Black','Page Yield':'832','Pack Quantity':'6-Pack'},null,2));
- await p.check('#f_kill');
- await p.evaluate(()=>scrollTo(0,190));await p.waitForTimeout(420);await shot('entry');
- const frames=[],t0=Date.now();
- await p.click('#verifyForm button.primary');
- for(let i=0;i<1800;i++){
-   const finished=await p.locator('.timeline .complete').count();
-   if(await p.locator('.timeline .error').count()) throw Error('Failed run');
-   if(await p.locator('.timeline .interrupted').count())await p.locator('.timeline .interrupted').first().evaluate(e=>e.scrollIntoView({block:'center'}));
-   const t=(Date.now()-t0)/1000;
-   const file='f'+i+'.jpg';
-   await p.screenshot({path:dir+'/'+file,type:'jpeg',quality:94});
-   frames.push({file,t});
-   if(finished)break;
-   await p.waitForTimeout(175)
+const path='trust/state/film/',url=process.env.SP_URL||'http://127.0.0.1:8817';
+await mkdir(path,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const p=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:960},reducedMotion:'reduce'});
+p.setDefaultTimeout(50000);
+const shot=async name=>{await p.screenshot({animations:'disabled',path:path+name+'.png'});console.log(name)};
+const act=n=>p.locator('[data-demo="'+n+'"]').first().click();
+const center=(loc,offset=100)=>loc.evaluate((el,off)=>window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-off),offset);
+try {
+ await p.goto(url+'/#guide');await p.waitForSelector('.guide mark');
+ await shot('glass');
+ await p.getByText('See the original decision').click();await shot('quote');
+ await act(1);await p.getByText('Compare the proposed change').click();await shot('repair');
+ await act(2);await shot('grade');
+ const receipt=p.getByText('Inspect the correction and recovery');await receipt.click();await center(receipt,295);await shot('hosted');
+ await act(3);await shot('form');
+ await p.fill('[name=title]','Summit - Ink Cartridge 2-Pack - Cyan');
+ await p.fill('[name=description]','Yields up to 1,885 pages. Compatible with printer RT-832.');
+ await p.fill('[name=claims]','{"Color(s)":"Black","Pack Quantity":"2-Pack","Page Yield":"832"}');
+ await p.getByText('Inspect the two extra inputs').click();await center(p.locator('#demoForm'),95);await shot('edit');
+ await p.getByText('Inspect the two extra inputs').click();await center(p.locator('#demoForm'),180);
+ await shot('input');
+ await p.click('#demoForm button.primary');await p.waitForSelector('#jobSummary');
+ for(let i=0;i<600;i++){
+   if(await p.locator('[data-demo="again"]').count())break;
+   if(i===0||i===4||i===9||i===16||i===28)await shot('running'+i);
+   if(await p.locator('#jobControls [role=alert]').count())throw Error(await p.innerText('#jobControls'));
+   await p.waitForTimeout(900);
  }
- assert.ok(await p.locator('.timeline .complete').count());
- await writeFile(dir+'/timing.json',JSON.stringify(frames));
- await shot('resumed');
- const download=p.waitForEvent('download');
- await p.getByText('Full audit',{exact:true}).click();
- const audit=JSON.parse(await readFile(await (await download).path(),'utf8'));
- assert.equal(audit.run.duplicates,0);
- assert.equal(audit.products[0].journal.length,3);
- assert.equal(audit.run.receipt,'local_only');
- assert.ok(audit.run.events.some(e=>e.step==='resume'));
- await writeFile('submission/evidence/demo-run.json',JSON.stringify(audit,null,2));
- console.log(audit.run.id,frames.at(-1),audit.products[0].fields.map(x=>[x.field,x.original,x.value]));
- await p.click('nav [href="#recovery"]');await p.locator('.timeline .interrupted').waitFor();await shot('demo-recovery');
- await p.click('nav [href="#claims"]');await p.locator('#search').waitFor();await shot('demo-output');
- await p.locator('button.cell').filter({hasText:'Color(s)'}).first().click();
- await p.waitForSelector('#sourceText mark');await shot('demo-evidence');
- await p.keyboard.press('Escape');await click('recorded');await p.locator('#chooseRun').waitFor();
- await p.click('nav [href="#lab"]');await p.waitForSelector('#method');await p.selectOption('#method','typed_rules');await p.waitForTimeout(350);await shot('natural-lab');
- await p.click('nav [href="#evaluations"]');await p.waitForSelector('.grade');await click('failure');await p.waitForSelector('.b-error');
- await p.locator('article.grade').last().scrollIntoViewIfNeeded();await shot('hosted-failure');
- await click('glass');await p.waitForSelector('#sourceText');await snap('flavor-detail','#drawer');
- await p.keyboard.press('Escape');await p.click('nav [href="#playground"]');await click('regression');await p.waitForSelector('#sourceText');
- await p.locator('#drawer').evaluate(e=>{e.scrollTop=e.scrollHeight});await p.getByText('Protected',{exact:true}).last().scrollIntoViewIfNeeded();await shot('protected-detail');
-}finally{await b.close()}
+ await p.waitForSelector('[data-demo="again"]');await shot('result');
+ const receiptText=await p.innerText('#gcontent');console.log(receiptText.slice(0,600));
+ assert.match(receiptText,/1 ready for export · 2 held/);
+ const pending=p.waitForEvent('download');await p.getByText('Download ready catalog',{exact:true}).click();
+ const feed=JSON.parse(await readFile(await (await pending).path(),'utf8'));
+ assert.equal(feed.products[0].attributes['Page Yield'],'1,885');
+ const audit=await (await p.request.get(url+'/api/runs/'+feed.job+'/audit')).json();
+ await writeFile(path+'audit.json',JSON.stringify(audit,null,2));
+ assert.equal(audit.run.duplicates,0);assert.equal(feed.published,false);
+ assert.ok(['resume','interrupted','complete'].every(s=>audit.run.events.some(e=>e.step===s)));
+ const first=p.locator('#gcontent details').first();await first.locator('summary').click();await center(first,178);await shot('restart');await first.locator('summary').click();
+ await center(p.locator('#gcontent section').nth(1),85);await shot('queue');
+ const out=p.getByText('Preview the publication feed');await out.click();await center(out,96);await shot('feed');
+ await act('inspect');await p.waitForSelector('button.cell');
+ await p.locator('button.cell',{hasText:'Page Yield'}).first().click();await p.waitForSelector('#sourceText');await shot('inspection');await p.keyboard.press('Escape');
+ await p.goto(url+'/#lab');await p.waitForSelector('#method');await p.getByText(/450 held-out/).first().waitFor();
+ await center(p.getByText(/450 held-out/).first(),145);await shot('benchmark');
+ await p.goto(url+'/#guide');await act(3);await act('latest');await p.waitForSelector('[data-demo="again"]');await shot('end');
+}finally{await browser.close()}

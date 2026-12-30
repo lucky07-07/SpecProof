@@ -12,5 +12,4 @@ data/*.jsonl
 *.sqlite*
 trust/state/
 trust/dist/
-v2/reports/explorer.html
-v2/reports/portable-verification.json
+trust/screens/

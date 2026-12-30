@@ -1,0 +1,376 @@
+{
+  "source": "Constructed inputs from the narrated run",
+  "run": {
+    "id": "bd19722f607d9b271a132b86",
+    "created": 1798649279.6875577,
+    "kind": "live",
+    "state": "done",
+    "trace": "3c53dc0b8cc042758dc7aa2cf1692034",
+    "receipt": "local_only",
+    "completed": [
+      "input",
+      "extract",
+      "review",
+      "repair",
+      "stage",
+      "verify"
+    ],
+    "events": [
+      {
+        "at": 1798649279.7599916,
+        "step": "queue",
+        "detail": "Saved source revision and requested fields"
+      },
+      {
+        "at": 1798649508.8288064,
+        "step": "prepare",
+        "detail": "Loading the extraction engine and evaluation SDK"
+      },
+      {
+        "at": 1798649508.8556921,
+        "step": "ready",
+        "detail": "Model and evaluation engine ready"
+      },
+      {
+        "at": 1798649509.97808,
+        "step": "start",
+        "detail": "Omega PID 2128 · next input"
+      },
+      {
+        "at": 1798649626.6128504,
+        "step": "extract",
+        "detail": "Started extract"
+      },
+      {
+        "at": 1798649629.3590643,
+        "step": "evidence",
+        "detail": "Retrieved 8 candidate spans from 3 product(s)"
+      },
+      {
+        "at": 1798649629.4140077,
+        "step": "extract",
+        "detail": "Finished extract for 3 product(s)"
+      },
+      {
+        "at": 1798649629.4343,
+        "step": "review",
+        "detail": "Started review"
+      },
+      {
+        "at": 1798649629.4859586,
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "at": 1798649629.518447,
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "at": 1798649629.5496752,
+        "step": "investigate",
+        "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+      },
+      {
+        "at": 1798649629.616087,
+        "step": "review",
+        "detail": "Finished review for 3 product(s)"
+      },
+      {
+        "at": 1798649629.6339638,
+        "step": "repair",
+        "detail": "Started repair"
+      },
+      {
+        "at": 1798649629.6960573,
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "at": 1798649629.7418957,
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 0.0. Protected values retained."
+      },
+      {
+        "at": 1798649629.7605646,
+        "step": "correction_check",
+        "detail": "Required claims check 0.0 to 1.0. Protected values retained."
+      },
+      {
+        "at": 1798649629.7708266,
+        "step": "conflict",
+        "detail": "1 unresolved conflicts, 1 fields with alternative or blocked candidates"
+      },
+      {
+        "at": 1798649629.7794707,
+        "step": "decision",
+        "detail": "6 accepted, 0 replacements rejected, 0 rolled back"
+      },
+      {
+        "at": 1798649629.7871046,
+        "step": "repair",
+        "detail": "Finished repair for 3 product(s)"
+      },
+      {
+        "at": 1798649629.8256972,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798649629.8714504,
+        "step": "stage",
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "at": 1798649629.8916771,
+        "step": "interrupted",
+        "detail": "Stopped Omega worker 2128"
+      },
+      {
+        "at": 1798649629.9348667,
+        "step": "retry",
+        "detail": "Worker exited. Reloading last durable checkpoint."
+      },
+      {
+        "at": 1798649629.9639192,
+        "step": "resume",
+        "detail": "Omega PID 11204 · next stage"
+      },
+      {
+        "at": 1798649658.5289924,
+        "step": "stage",
+        "detail": "Started stage"
+      },
+      {
+        "at": 1798649658.5554237,
+        "step": "stage",
+        "detail": "Finished stage for 3 product(s)"
+      },
+      {
+        "at": 1798649658.6132517,
+        "step": "verify",
+        "detail": "Started verify"
+      },
+      {
+        "at": 1798649658.6905417,
+        "step": "readback",
+        "detail": "Readback, source and schema checks passed for every item"
+      },
+      {
+        "at": 1798649658.70119,
+        "step": "verify",
+        "detail": "Finished verify for 3 product(s)"
+      },
+      {
+        "at": 1798649658.7306478,
+        "step": "complete",
+        "detail": "Omega run workflow_run_3f6e7156-a2c9-4546-a5d6-0a7496332d6c"
+      }
+    ],
+    "count": 3,
+    "name": "Guided catalog review",
+    "model": "local",
+    "hosted": 0,
+    "crash": 1,
+    "attempts": 1,
+    "finished": 1798649658.8309135,
+    "failure": null,
+    "stop_requested": 0,
+    "mode": "live",
+    "dataset": "workspace",
+    "total": 3,
+    "verified_items": 3,
+    "duplicates": 0,
+    "withdrawals": 0
+  },
+  "items": [
+    {
+      "id": "supplier-item",
+      "checks": [
+        {
+          "field": "Color(s)",
+          "issue": "unsupported",
+          "draft": "Black",
+          "selected": "Cyan",
+          "reason": "No trusted source quote for the original claim. Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_title",
+            "source_id": "supplier-item/input_title",
+            "revision": "e2eaef549c622fc57b983ec696ec2bdce7a84e0946f02cee463a75e111b28785",
+            "start": 32,
+            "end": 36,
+            "quote": "Cyan",
+            "trusted": true
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "issue": "supported",
+          "draft": "2-Pack",
+          "selected": "2-Pack",
+          "reason": "Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_title",
+            "source_id": "supplier-item/input_title",
+            "revision": "e2eaef549c622fc57b983ec696ec2bdce7a84e0946f02cee463a75e111b28785",
+            "start": 23,
+            "end": 29,
+            "quote": "2-Pack",
+            "trusted": true
+          }
+        },
+        {
+          "field": "Page Yield",
+          "issue": "association",
+          "draft": "832",
+          "selected": "1,885",
+          "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_description",
+            "source_id": "supplier-item/input_description",
+            "revision": "025c557054f52f57f2ed5b70b67eaf2bb3db37938cb335d9f5c050891dd7e00c",
+            "start": 13,
+            "end": 18,
+            "quote": "1,885",
+            "trusted": true
+          }
+        }
+      ],
+      "reasons": []
+    },
+    {
+      "id": "count-check",
+      "checks": [
+        {
+          "field": "Color(s)",
+          "issue": "supported",
+          "draft": "Cyan",
+          "selected": "Cyan",
+          "reason": "Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_title",
+            "source_id": "count-check/input_title",
+            "revision": "6204cfb60570a9b7cab682b7e82a6e473cbee7c88f69e668162f7eb886262727",
+            "start": 29,
+            "end": 33,
+            "quote": "Cyan",
+            "trusted": true
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "issue": "contradiction",
+          "draft": "2-Pack",
+          "selected": null,
+          "reason": "The quoted draft did not survive independent selection. Conflicting explicit values. Human review required.",
+          "quote": null
+        },
+        {
+          "field": "Page Yield",
+          "issue": "supported",
+          "draft": "2,100",
+          "selected": "2,100",
+          "reason": "Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_description",
+            "source_id": "count-check/input_description",
+            "revision": "364b39e9f97d95c444587b6d31dfb1a929c0fbbec582638df7a8f2432e3cd623",
+            "start": 33,
+            "end": 38,
+            "quote": "2,100",
+            "trusted": true
+          }
+        }
+      ],
+      "reasons": [
+        "Required claims or protected fields did not pass re-evaluation.",
+        "Pack Quantity — conflicting evidence"
+      ]
+    },
+    {
+      "id": "completeness-check",
+      "checks": [
+        {
+          "field": "Color(s)",
+          "issue": "supported",
+          "draft": "Yellow",
+          "selected": "Yellow",
+          "reason": "Corroborated by source role or trained extraction.",
+          "quote": {
+            "source": "input_title",
+            "source_id": "completeness-check/input_title",
+            "revision": "ab2cd37d4f1db387aa778cfc495175c262e9bd28a9fcb5d06188e706233ea515",
+            "start": 22,
+            "end": 28,
+            "quote": "Yellow",
+            "trusted": true
+          }
+        },
+        {
+          "field": "Pack Quantity",
+          "issue": "missing",
+          "draft": null,
+          "selected": null,
+          "reason": "Not specified.",
+          "quote": null
+        },
+        {
+          "field": "Page Yield",
+          "issue": "missing",
+          "draft": null,
+          "selected": null,
+          "reason": "Not specified.",
+          "quote": null
+        }
+      ],
+      "reasons": [
+        "Required claims or protected fields did not pass re-evaluation.",
+        "Pack Quantity — required value lacks verified evidence",
+        "Page Yield — required value lacks verified evidence"
+      ]
+    }
+  ],
+  "ready": [
+    {
+      "id": "supplier-item",
+      "category": "Office Products",
+      "source_revision": "5077f0ff78ec32c88b967b8751aef9cca56f28c769ca406c84cf129762f6f211",
+      "attributes": {
+        "Color(s)": "Cyan",
+        "Pack Quantity": "2-Pack",
+        "Page Yield": "1,885"
+      },
+      "evidence": {
+        "Color(s)": {
+          "source": "input_title",
+          "source_id": "supplier-item/input_title",
+          "revision": "e2eaef549c622fc57b983ec696ec2bdce7a84e0946f02cee463a75e111b28785",
+          "start": 32,
+          "end": 36,
+          "quote": "Cyan",
+          "trusted": true
+        },
+        "Pack Quantity": {
+          "source": "input_title",
+          "source_id": "supplier-item/input_title",
+          "revision": "e2eaef549c622fc57b983ec696ec2bdce7a84e0946f02cee463a75e111b28785",
+          "start": 23,
+          "end": 29,
+          "quote": "2-Pack",
+          "trusted": true
+        },
+        "Page Yield": {
+          "source": "input_description",
+          "source_id": "supplier-item/input_description",
+          "revision": "025c557054f52f57f2ed5b70b67eaf2bb3db37938cb335d9f5c050891dd7e00c",
+          "start": 13,
+          "end": 18,
+          "quote": "1,885",
+          "trusted": true
+        }
+      },
+      "commit": "dff2e9943033e35c48ccc21f27a1faf16e7f5228decdc3b2d5cb28a5996fa11c"
+    }
+  ],
+  "published": false
+}

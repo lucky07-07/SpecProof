@@ -68,47 +68,7 @@ class Workflow:
         self.store.event(job,'interrupted','Stopped Omega worker '+str(proc.pid))
         return True
     def step(self,job,name,kind):
-        db=self.store
-        items=db.rows('SELECT * FROM items WHERE job=? ORDER BY rowid',job)
-        categories=set()
-        for item in items:
-            row=json.loads(item['source'])
-            rid=item['id']
-            field={'extract':'draft','review':'review','repair':'decision','verify':'assessment'}.get(name)
-            first=row['category'] not in categories
-            categories.add(row['category'])
-            if field and item[field] is not None:continue
-            if name in ('extract','review'):
-                if kind=='benchmark':
-                    cache=json.loads((RUN/'blinded'/(rid+'.json')).read_text())
-                    if cache['source']!=sha(row):raise ValueError('Blinded source mismatch')
-                    answer=cache[field]
-                else:
-                    proposal=None if name=='extract' else json.loads(item['draft'])['values']
-                    answer=predict(self.host,row,proposal)
-                    if answer['status'] not in ('ok','empty'):raise RuntimeError('Qwen inference failed')
-            elif name=='repair':
-                model={k:json.loads(item[k]) for k in ('draft','review')}
-                with self.monitor.span('resolve',product=str(row['id']),mode=kind,
-                        draft_ms=model['draft']['ms'],review_ms=model['review']['ms']) as span:
-                    answer=self.resolver.resolve(row,model)
-                    span.set_attribute('specproof.quotes',verify(row,answer))
-                    for action in ('withheld','corrected','recovered','retained'):
-                        span.set_attribute('specproof.'+action,sum(c['action']==action for c in answer['records']))
-            elif name in ('stage','verify'):
-                decision=json.loads(item['decision'])
-                verify(row,decision)
-                fields=decision['predictions']['specproof']
-                if name=='stage':
-                    db.stage(job,row,fields)
-                    continue
-                actual=db.readback(job,row,fields)
-                check=self.monitor.equal(actual,fields)
-                if check.get('score')!=1:raise RuntimeError('Readback evaluation failed')
-                answer={'readback':check,'grounding':self.monitor.grounding(row,actual) if first else {'status':'outside_sample'}}
-            else:raise ValueError('Unexpected step')
-            db.write(f'UPDATE items SET {field}=? WHERE job=? AND id=?',enc(answer),job,rid)
-        return {'items':len(items),'step':name}
+        raise NotImplementedError
 
     def attempt(self,job,kind,kill_after):
         checkpoint=json.loads(self.store.rows('SELECT checkpoint FROM jobs WHERE id=?',job)[0]['checkpoint'] or 'null')

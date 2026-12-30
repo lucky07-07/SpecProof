@@ -8,7 +8,8 @@ from typing_extensions import Annotated
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SCHEMAS = json.loads((ROOT/'data/fields.json').read_text())
-REPORTS = ROOT/'v2/reports'
+VERSION=json.loads((ROOT/'package.json').read_text())['version']
+REPORTS = ROOT/'engine/reports'
 SPLITS = {'natural':'Natural listings','challenge':'Stress tests','retrospective':'WDC archive'}
 Id = Annotated[str, StringConstraints(pattern=r'^[A-Za-z0-9_.-]{1,60}$')]
 Plain = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=250, pattern=r'^[^\x00-\x1f\x7f]+$')]
@@ -44,7 +45,7 @@ class Product(Strict):
 class Request(Strict):
     name: Plain = 'Playground'
     rows: list[Product] = Field(min_length=1,max_length=25)
-    model: Literal['local','hybrid'] = 'local'
+    model: Literal['local'] = 'local'
     hosted: bool = False
     interrupt_after_stage: bool = False
     @model_validator(mode='after')
@@ -113,6 +114,7 @@ def openapi():
     add('/api/config','Available fields and capabilities')
     add('/api/runs/{run}/feed','Download active, complete products with source evidence only')
     add('/api/transfer','Frozen OA-Mine external evaluation')
+    add('/api/benchmark','Frozen independent evaluation and paired confidence intervals')
     add('/api/guide','Recorded demonstration evidence and hosted receipts')
     add('/api/runs/{run}/catalog','Live only. Ready catalog rows, required-field checks and hold reasons')
     add('/api/baseline','Preview local learned extraction','Request')
@@ -125,5 +127,5 @@ def openapi():
         add('/api/runs/{run}'+suffix,desc)
     add('/api/runs/{run}/products/{sku}/withdraw','Withdraw one committed product, preserving history','Withdrawal')
     add('/api/research/{split}','Recorded score tables and comparisons')
-    return {'openapi':'3.1.0','info':{'title':'SpecProof Trust API','version':'1.0.0'},
+    return {'openapi':'3.1.0','info':{'title':'SpecProof API','version':VERSION},
             'paths':routes,'components':{'securitySchemes':{'apiKey':{'type':'http','scheme':'bearer'}},'schemas':schemas}}

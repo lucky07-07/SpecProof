@@ -1,9 +1,0 @@
-{
-  "input": {
-    "natural": "e7c0d351f652ea4b54f6aa1db19b797c83b1452d876e770e1d92cd4485772aa7",
-    "challenge": "487f3ac92a6bd331c3d55d4b6d860c957fbf62a4b3861db6bb65b86b283bdc9f"
-  },
-  "model": "qwen3:4b-instruct-2507-q4_K_M",
-  "inference": "8d91b7ff7a661498abe38b170e4ea97b4b35403a8bf3640af489d237e8b1b655",
-  "protocol": "9c836e4a89950ca9a394f73f425d0d841731a451c5a2f1e5b738f942a57e940a"
-}

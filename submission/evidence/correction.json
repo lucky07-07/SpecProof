@@ -1,0 +1,317 @@
+{
+  "source": "Constructed ink cartridge",
+  "job": "b7f03796a95f0fb424087e67",
+  "trace": "a862df41ec1b4fafb92883e4279d6961",
+  "receipt": "confirmed",
+  "events": [
+    {
+      "at": 1798648722.23939,
+      "step": "queue",
+      "detail": "Saved source revision and requested fields"
+    },
+    {
+      "at": 1798648722.303086,
+      "step": "prepare",
+      "detail": "Loading the extraction engine and evaluation SDK"
+    },
+    {
+      "at": 1798648788.2547314,
+      "step": "ready",
+      "detail": "Model and evaluation engine ready"
+    },
+    {
+      "at": 1798648788.2955225,
+      "step": "start",
+      "detail": "Omega PID 27592 · next input"
+    },
+    {
+      "at": 1798648817.0751705,
+      "step": "extract",
+      "detail": "Started extract"
+    },
+    {
+      "at": 1798648817.382568,
+      "step": "evidence",
+      "detail": "Retrieved 3 candidate spans from 1 product(s)"
+    },
+    {
+      "at": 1798648817.417648,
+      "step": "extract",
+      "detail": "Finished extract for 1 product(s)"
+    },
+    {
+      "at": 1798648817.4332097,
+      "step": "review",
+      "detail": "Started review"
+    },
+    {
+      "at": 1798648824.2065418,
+      "step": "investigate",
+      "detail": "Draft check failed. Rechecked the source for missing and unsupported fields."
+    },
+    {
+      "at": 1798648824.2444642,
+      "step": "review",
+      "detail": "Finished review for 1 product(s)"
+    },
+    {
+      "at": 1798648824.272039,
+      "step": "repair",
+      "detail": "Started repair"
+    },
+    {
+      "at": 1798648824.3291438,
+      "step": "correction_check",
+      "detail": "Required claims check 0.0 to 1.0. Protected values retained."
+    },
+    {
+      "at": 1798648824.3664904,
+      "step": "conflict",
+      "detail": "0 unresolved conflicts, 0 fields with alternative or blocked candidates"
+    },
+    {
+      "at": 1798648824.3798041,
+      "step": "decision",
+      "detail": "3 accepted, 0 replacements rejected, 0 rolled back"
+    },
+    {
+      "at": 1798648824.38896,
+      "step": "repair",
+      "detail": "Finished repair for 1 product(s)"
+    },
+    {
+      "at": 1798648824.4039092,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798648824.4310257,
+      "step": "stage",
+      "detail": "Finished stage for 1 product(s)"
+    },
+    {
+      "at": 1798648824.4391606,
+      "step": "interrupted",
+      "detail": "Stopped Omega worker 27592"
+    },
+    {
+      "at": 1798648824.4801621,
+      "step": "retry",
+      "detail": "Worker exited. Reloading last durable checkpoint."
+    },
+    {
+      "at": 1798648824.5035362,
+      "step": "resume",
+      "detail": "Omega PID 26496 · next stage"
+    },
+    {
+      "at": 1798648829.2133584,
+      "step": "stage",
+      "detail": "Started stage"
+    },
+    {
+      "at": 1798648829.2283297,
+      "step": "stage",
+      "detail": "Finished stage for 1 product(s)"
+    },
+    {
+      "at": 1798648829.2496357,
+      "step": "verify",
+      "detail": "Started verify"
+    },
+    {
+      "at": 1798648832.6065483,
+      "step": "readback",
+      "detail": "Readback, source and schema checks passed for every item"
+    },
+    {
+      "at": 1798648832.613118,
+      "step": "verify",
+      "detail": "Finished verify for 1 product(s)"
+    },
+    {
+      "at": 1798648832.6296182,
+      "step": "complete",
+      "detail": "Omega run workflow_run_a4d47e7d-0c59-418d-bc40-7c30fead0355"
+    }
+  ],
+  "review": {
+    "preflight": {
+      "status": "measured",
+      "score": 0.0,
+      "reason": ""
+    },
+    "postflight": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": ""
+    },
+    "regression": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": ""
+    },
+    "before_grounding": {
+      "status": "measured",
+      "score": 0.0,
+      "reason": "The output incorrectly identifies the color as Black, whereas the context explicitly states the product is Cyan. Additionally, the page yield is listed as 920, which is a misinterpretation of the printer model number NS-920 rather than the actual yield of 1,240 pages. To improve accuracy, ensure all extracted attributes are directly verified against the provided text."
+    },
+    "checks": {
+      "Color(s)": {
+        "rule": "Cyan",
+        "learned": "Cyan",
+        "draft": "Black",
+        "verdict": "unsupported",
+        "protected": "Cyan",
+        "suggestion": "Cyan"
+      },
+      "Pack Quantity": {
+        "rule": "2-Pack",
+        "learned": null,
+        "draft": "2-Pack",
+        "verdict": "supported",
+        "protected": "2-Pack",
+        "suggestion": null
+      },
+      "Page Yield": {
+        "rule": "1,240",
+        "learned": null,
+        "draft": "920",
+        "verdict": "unsupported",
+        "protected": "1,240",
+        "suggestion": null
+      }
+    }
+  },
+  "after": {
+    "readback": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": ""
+    },
+    "schema": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": ""
+    },
+    "evidence": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": ""
+    },
+    "grounding": {
+      "status": "measured",
+      "score": 1.0,
+      "reason": "The output accurately reflects the product details provided in the context. The color is identified as Cyan, the pack quantity as a 2-Pack, and the page yield as 1,240, all of which are explicitly stated in the source text. No external information or unsupported claims were introduced."
+    },
+    "escalation": false,
+    "step_ms": 3336.4653
+  },
+  "commits": 1,
+  "duplicates": 0,
+  "catalog": {
+    "job": "b7f03796a95f0fb424087e67",
+    "mode": "live",
+    "published": false,
+    "policy": "Every requested field is required. Local staging only.",
+    "ready": [
+      {
+        "id": "supplier-review",
+        "category": "Office Products",
+        "source_revision": "c290addac6247823e540cefe4f82ac757dae1ba0cd0a15701562d15518df4f7a",
+        "attributes": {
+          "Color(s)": "Cyan",
+          "Pack Quantity": "2-Pack",
+          "Page Yield": "1,240"
+        },
+        "evidence": {
+          "Color(s)": {
+            "source": "input_title",
+            "source_id": "supplier-review/input_title",
+            "revision": "26df22e33b475b956d82a71cf8f5f8720d4ac89e2dfd7c5d9e0d300f073ea538",
+            "start": 33,
+            "end": 37,
+            "quote": "Cyan",
+            "trusted": true
+          },
+          "Pack Quantity": {
+            "source": "input_title",
+            "source_id": "supplier-review/input_title",
+            "revision": "26df22e33b475b956d82a71cf8f5f8720d4ac89e2dfd7c5d9e0d300f073ea538",
+            "start": 24,
+            "end": 30,
+            "quote": "2-Pack",
+            "trusted": true
+          },
+          "Page Yield": {
+            "source": "input_description",
+            "source_id": "supplier-review/input_description",
+            "revision": "77ba3c803cea78f7bd94ee024383a681789f1ebd80a50a7fdbca91e0050d9d02",
+            "start": 13,
+            "end": 18,
+            "quote": "1,240",
+            "trusted": true
+          }
+        },
+        "commit": "140dbf1155a65179148522d6165ada58cd8e464fd240184674d868b9fd47780b"
+      }
+    ],
+    "held": [],
+    "review": [
+      {
+        "id": "supplier-review",
+        "checks": [
+          {
+            "field": "Color(s)",
+            "issue": "unsupported",
+            "draft": "Black",
+            "selected": "Cyan",
+            "reason": "No trusted source quote for the original claim. Corroborated by source role or trained extraction.",
+            "quote": {
+              "source": "input_title",
+              "source_id": "supplier-review/input_title",
+              "revision": "26df22e33b475b956d82a71cf8f5f8720d4ac89e2dfd7c5d9e0d300f073ea538",
+              "start": 33,
+              "end": 37,
+              "quote": "Cyan",
+              "trusted": true
+            }
+          },
+          {
+            "field": "Pack Quantity",
+            "issue": "supported",
+            "draft": "2-Pack",
+            "selected": "2-Pack",
+            "reason": "Corroborated by source role or trained extraction.",
+            "quote": {
+              "source": "input_title",
+              "source_id": "supplier-review/input_title",
+              "revision": "26df22e33b475b956d82a71cf8f5f8720d4ac89e2dfd7c5d9e0d300f073ea538",
+              "start": 24,
+              "end": 30,
+              "quote": "2-Pack",
+              "trusted": true
+            }
+          },
+          {
+            "field": "Page Yield",
+            "issue": "association",
+            "draft": "920",
+            "selected": "1,240",
+            "reason": "The quoted draft did not survive independent selection. Corroborated by source role or trained extraction.",
+            "quote": {
+              "source": "input_description",
+              "source_id": "supplier-review/input_description",
+              "revision": "77ba3c803cea78f7bd94ee024383a681789f1ebd80a50a7fdbca91e0050d9d02",
+              "start": 13,
+              "end": 18,
+              "quote": "1,240",
+              "trusted": true
+            }
+          }
+        ],
+        "reasons": []
+      }
+    ]
+  }
+}

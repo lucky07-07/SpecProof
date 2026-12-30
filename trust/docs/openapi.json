@@ -1,8 +1,8 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "SpecProof Trust API",
-    "version": "1.0.0"
+    "title": "SpecProof API",
+    "version": "3.1.0"
   },
   "paths": {
     "/healthz": {
@@ -138,6 +138,38 @@
     "/api/transfer": {
       "get": {
         "summary": "Frozen OA-Mine external evaluation",
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "JSON error with error and status fields",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/benchmark": {
+      "get": {
+        "summary": "Frozen independent evaluation and paired confidence intervals",
         "security": [
           {
             "apiKey": []
@@ -910,11 +942,8 @@
             "type": "array"
           },
           "model": {
+            "const": "local",
             "default": "local",
-            "enum": [
-              "local",
-              "hybrid"
-            ],
             "title": "Model",
             "type": "string"
           },

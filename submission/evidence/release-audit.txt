@@ -1,4 +1,0 @@
-natural {'quotes': 340, 'quoted_match': 280, 'quoted_unsupported': 3}
-challenge {'quotes': 128, 'quoted_match': 104, 'quoted_unsupported': 1}
-retrospective {'quotes': 2013, 'quoted_different': 105, 'quoted_match': 1876, 'quoted_unsupported': 32}
-All 45 method/cohort rows and 42 paired comparisons agree.

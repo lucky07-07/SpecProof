@@ -8,7 +8,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--from-dir',type=Path,help='Local folder containing the three original JSONL files')
     a=parser.parse_args()
-    manifest=json.loads(Path('v2/v1-manifest.json').read_text())
+    manifest=json.loads(Path('engine/data-hashes.json').read_text())
     def checked(dest,data):
         if hashlib.sha256(data).hexdigest()!=manifest[dest.as_posix()]:
             raise ValueError('Unexpected upstream bytes in '+str(dest))
@@ -24,26 +24,5 @@ def main():
         checked(dest,raw)
     inputs=[strip(row) for row in read(Path('data/test.jsonl'))]
     checked(Path('data/offers.jsonl'),''.join(json.dumps(x,ensure_ascii=False)+'\r\n' for x in inputs).encode())
-    work=Path('v2/work')
-    work.mkdir(exist_ok=True)
-    path=work/'consensus.sqlite'
-    if not path.exists():
-        with tempfile.TemporaryDirectory(dir=work) as d:
-            staged=Path(d)/'restoring.sqlite'
-            shutil.copyfile('submission/replay.seed',staged)
-            db=sqlite3.connect(staged)
-            try:
-                with db:
-                    for x in inputs:
-                        cur=db.execute("UPDATE items SET source=? WHERE source IS NULL AND id=? AND job IN (SELECT id FROM jobs WHERE kind='retrospective')",
-                            (json.dumps(x,ensure_ascii=False,separators=(',',':')),str(x['id'])))
-                        if cur.rowcount!=1:raise ValueError('Unexpected ledger entry')
-                    if db.execute('PRAGMA integrity_check').fetchone()[0]!='ok':raise ValueError('Damaged seed')
-            finally:db.close()
-            if path.exists():raise FileExistsError(str(path))
-            staged.rename(path)
-    if not Path('v2/reports/explorer.html').exists():
-        from v2.explorer import build
-        build()
-    print('WDC input hashes verified. Run python -m v2.check --portable to validate replay.')
+    print('Verified and restored research inputs.')
 if __name__=='__main__':main()

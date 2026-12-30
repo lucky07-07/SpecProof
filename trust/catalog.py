@@ -6,7 +6,7 @@ from .records import products, status, archive
 from .contract import ROOT, HERE, SPLITS
 from .store import Conflict
 from specproof.inference import sha
-from v2.evidence import clean_text
+from engine.evidence import clean_text
 
 def classify(c):
     if c['status']=='withdrawn':return 'withdrawn'
@@ -28,6 +28,9 @@ def candidate(p,hosted=False):
         problems.append('Missing local verification.')
     if [j['kind'] for j in p['journal']]!=['plan','decide','commit']:
         problems.append('No active three-step commit.')
+    review=p.get('review',{})
+    if 'preflight' in review and any(review.get(k,{}).get('score')!=1 for k in ('regression','postflight')):
+        problems.append('Required claims or protected fields did not pass re-evaluation.')
     source=p['source']
     required=source['fields']
     if not required or sorted(c['field'] for c in p['fields'])!=sorted(required):
@@ -77,7 +80,8 @@ def guide():
     flavor=detail(glass,'Flavor')
     if trace['trace']!=smoke['run']['trace'] or str(smoke['products'][0]['id'])!=glass['id']:
         raise Conflict('Archived trace does not belong to this run.')
-    return dict(mode='recorded',title=glass['title'],id=glass['id'],flavor=flavor,
+    control=read(ROOT/'submission/evidence/correction.json')
+    return dict(control=control,mode='recorded',title=glass['title'],id=glass['id'],flavor=flavor,
                 stock=stock,drive=drive['title'],protected=detail(drive,'Interface'),
                 grades=hosted['groundedness'],recheck=hosted['trace'],receipt=hosted['receipt'],
                 trace=trace,source=smoke['products'][0]['source'])

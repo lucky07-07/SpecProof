@@ -10,19 +10,22 @@ Push-Location -LiteralPath $PSScriptRoot
 try {
     $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
     if (-not (Test-Path -LiteralPath $Python)) {
-        python -m venv .venv
+        $Installed = Join-Path $env:LOCALAPPDATA 'Programs\Python\Python313\python.exe'
+        if (Test-Path -LiteralPath $Installed) { & $Installed -m venv .venv }
+        elseif (Get-Command py.exe -ErrorAction SilentlyContinue) { py.exe -3.13 -m venv .venv }
+        else { python -m venv .venv }
         if ($LASTEXITCODE) { throw 'Create a Python 3.13 virtual environment first.' }
     }
-    & $Python -c "import importlib.util as u; import sys; sys.exit(int(any(u.find_spec(k) is None for k in ('aiohttp','fi','sklearn_crfsuite','fi_instrumentation','pydantic'))))"
+    & $Python -c "import importlib.util as u; import sys,importlib.metadata as m; sys.exit(int(u.find_spec('litellm') is not None or u.find_spec('fi') is None or m.version('ai-evaluation')!='1.1.0+restricted' or any(u.find_spec(k) is None for k in ('aiohttp','fi','sklearn_crfsuite','fi_instrumentation','pydantic'))))"
     if ($LASTEXITCODE) {
-        & $Python -m pip install --no-deps -r requirements-lock.txt
+        & $Python -m submission.install
         if ($LASTEXITCODE) { throw 'Failed to install locked dependencies.' }
     }
     if (-not (Test-Path -LiteralPath 'node_modules\@future-agi\omega-core\package.json')) {
         npm.cmd ci --ignore-scripts --no-audit --no-fund
         if ($LASTEXITCODE) { throw 'Failed to install the locked Omega runtime.' }
     }
-    if ((Test-Path 'submission/replay.seed') -and (-not (Test-Path 'data/offers.jsonl') -or -not (Test-Path 'v2/work/consensus.sqlite') -or -not (Test-Path 'v2/reports/explorer.html'))) {
+    if (-not (Test-Path 'data/offers.jsonl')) {
         & $Python -m submission.restore
         if ($LASTEXITCODE) { throw 'WDC restoration failed. See QUICKSTART.md for the offline option.' }
     }

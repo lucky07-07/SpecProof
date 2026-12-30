@@ -24,12 +24,12 @@ export async function mountGuide(root,ui){
  function story(){
    const f=saved.flavor,ev=f.detail.candidates.find(q=>q.value===f.previous_version)?.evidence;
    return `${record()}<h1>What flavor is a rocks glass?</h1>
-    <p class="gintro">An extractor copied the supplier’s exact words into a product filter. A shopper could end up filtering glassware by flavor.</p>
+    <p class="gintro">The quotation was real. The relationship was wrong.</p>
     <section class="gsheet"><small>Supplier title · ${esc(saved.id)}</small>
       <blockquote>${quote(saved.title,ev)}</blockquote>
-      <div class="gsplit"><div><small>SpecProof 1 · Flavor</small><h2 class="gbad">${esc(f.previous_version)}</h2><p>The title contains the phrase. A literal search passes it.</p></div>
-      <div><small>SpecProof 2 · Flavor</small><h2 class="ggood">${esc(f.value||'Withheld')}</h2><p>The words describe the glass style. The agent found no flavor evidence.</p></div></div>
-      ${detail('See the original decision',line('Raw Qwen draft',f.original||'Blank')+line('First pipeline',f.previous_result)+line('Current decision',f.reason))}
+      <div class="gsplit"><div><small>Original extractor · Flavor</small><h2 class="gbad">${esc(f.previous_version)}</h2><p>The title contains the phrase. A literal search passes it.</p></div>
+      <div><small>Source check · Flavor</small><h2 class="ggood">${esc(f.value||'Withheld')}</h2><p>The words describe the glass style. The agent found no flavor evidence.</p></div></div>
+      ${detail('See the original decision',line('Raw Qwen draft',f.original||'Blank')+line('Original extraction',f.previous_result)+line('Current decision',f.reason))}
     </section>`
  }
  function decisions(){
@@ -48,14 +48,18 @@ export async function mountGuide(root,ui){
   return `${record()}<h1>Did the revised output pass?</h1>
   <p class="gintro">Future AGI graded the two saved glassware outputs. This checks the claims made. It does not measure missing specifications.</p>
   <section class="gsheet"><small>Turing Flash · Grounding recheck</small>
-  <div class="gsplit">${Object.entries(saved.grades).map(([k,g])=>`<div><small>SpecProof ${esc(k)}</small><h2 class="${g.score===1?'ggood':'gbad'}">${g.status==='measured'?esc(g.score)+' / 1':esc(g.status)}</h2><p>${esc(g.reason||g.error)}</p></div>`).join('')}</div>
+  <div class="gsplit">${Object.entries(saved.grades).map(([k,g])=>`<div><small>${k==='v1'?'Original extraction':'After evidence checks'}</small><h2 class="${g.score===1?'ggood':'gbad'}">${g.status==='measured'?esc(g.score)+' / 1':esc(g.status)}</h2><p>${esc(g.reason||g.error)}</p></div>`).join('')}</div>
   ${line('Recheck · '+saved.receipt,saved.recheck)}</section>
+  ${saved.control?`<section class="gsheet"><small>Recorded control · Ink cartridge · Hosted evaluation</small>
+  <h2>${saved.control.review.before_grounding.score} / 1 → ${saved.control.after.grounding.score} / 1</h2>
+  <p>${esc(saved.control.review.before_grounding.reason)}</p><p>${esc(saved.control.after.grounding.reason)}</p>
+  ${detail('Inspect the correction and recovery',line('Provider receipt',saved.control.receipt)+line('Trace ID',saved.control.trace)+saved.control.events.map(s=>line(s.step,s.detail)).join(''))}</section>`:''}
   <section class="gsheet"><small>Separate Omega trace · ${esc(tr.service)}</small>
   <p>${tr.spans.length} saved spans, including ${tr.spans.filter(x=>x.name==='specproof.stage').length} staging attempts. The next step runs locally on your own input.</p>
   ${detail('Inspect the hosted spans',line('Trace ID',tr.trace)+tr.spans.map(s=>line(s.name,s.start_time)).join(''))}</section>`
  }
  function setup(){
-  return `<span class="glabel">Live · Local consensus</span><h1>Challenge the catalog agent</h1>
+  return `<span class="glabel">Live · Evidence first</span><h1>Challenge the catalog agent</h1>
     <p class="gintro">Change the supplier text or the draft. A record needs a supported color, pack quantity and page yield to enter the feed.</p>
     <form class="gsheet" id="demoForm"><label>Supplier title<input name="title" required maxlength="400" value="${esc(form.title)}"></label>
     <label>Supplier description<textarea name="description" maxlength="1600" rows="2">${esc(form.description)}</textarea></label>
@@ -105,7 +109,7 @@ export async function mountGuide(root,ui){
   const target=root.querySelector('#gcontent');
   const current=()=>active()&&version===n;
   const url='/api/runs/'+id;
-  target.innerHTML=`<span class="glabel">Live · Local consensus</span><h1>Checking supplier evidence</h1><div role="status" id="jobSummary">Reading job…</div><div id="jobControls"></div><div id="jobEvents"></div>`;
+  target.innerHTML=`<span class="glabel">Live · Evidence first</span><h1>Checking supplier evidence</h1><div role="status" id="jobSummary">Reading job…</div><div id="jobControls"></div><div id="jobEvents"></div>`;
   window.scrollTo(0,0);
   const update=async()=>{
    if(!current())return;
@@ -193,4 +197,3 @@ export function impact(root){
  }
  f.oninput=update;f.onreset=()=>setTimeout(update);f.onsubmit=e=>e.preventDefault();update()
 }
-

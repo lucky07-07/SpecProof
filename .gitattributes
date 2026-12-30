@@ -1,2 +1,2 @@
 # Preserve the hash-locked Windows research inputs exactly on all platforms.
-* -text
+* -text whitespace=cr-at-eol

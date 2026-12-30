@@ -1,9 +1,0 @@
-﻿product,field,category,labels,rules,sequence,reranked,qwen,literal,review,specproof,rules_result,sequence_result,reranked_result,qwen_result,literal_result,review_result,specproof_result
-17150080,Product Type,Computers And Accessories,Server Adapter Card | Ethernet Server Adapter,Server Adapter,Port Server Adapter Card,Ethernet Server Adapter,Server Adapter,Server Adapter,Server Adapter,Server Adapter,different,different,match,different,different,different,different
-8641667,Depth,Home And Garden,"16-1/2""",,"16-1/2""","16-1/2""","16-1/2""D","16-1/2""D","16-1/2""D",,missed,match,match,different,different,different,missed
-6192004,Capacity,Computers And Accessories,2700W,2700W,,2700W,2700W,2700W,,,match,missed,match,match,match,missed,missed
-3192513,Length,Office Products,"236""",,"236""","236""","1/5""","1/5""",,,missed,match,match,different,different,missed,missed
-11219961,Page Yield,Office Products,333 | 298,,333,333,298 pages,298 pages,,,missed,match,match,different,different,missed,missed
-15624966,Interface,Computers And Accessories,SAS | Serial Attached SCSI,Serial Attached SCSI (SAS),SAS,SAS,Serial Attached SCSI (SAS),Serial Attached SCSI (SAS),Serial Attached SCSI (SAS),Serial Attached SCSI (SAS),different,match,match,different,different,different,different
-12262378,Processor Type,Computers And Accessories,P3,P3,,P3,P3-600MHz,P3-600MHz,,,match,missed,match,different,different,missed,missed
-4934275,Length,Office Products,"1000""",,"1000""","1000""","1""","1""",,,missed,match,match,different,different,missed,missed

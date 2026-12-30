@@ -1,44 +1,22 @@
-# Judge evidence index
+# Evidence index
 
-Open [the two-minute, 52-second demonstration](submission/SpecProof.mp4) and [saved Future AGI responses](submission/PROOF.html) first. The latter is a local rendering of API records. Open the HTML from the extracted folder. For code and tests start with [Quickstart](QUICKSTART.md).
+## What actually ran
 
-## Evidence for each claim
+| Question | Artifact | What to check |
+| --- | --- | --- |
+| Did a genuine hosted check change? | [Cartridge control](submission/evidence/correction.json) | The incorrect color and printer code fail. The pack count stays. The revised 1,240-page record passes. |
+| Did the restricted SDK installation work? | [Independent execution of the same control](submission/evidence/hosted-recheck.json) | Trace 12047715f711406f884647cefdbb225c was confirmed by provider lookup. Two hosted scores, one commit, zero duplicate writes. This repeats the same constructed input. |
+| Was the glassware correction measured? | [Hosted recheck](submission/evidence/hosted.json) · [Captured trace](submission/evidence/trace.json) | Recorded glassware grades and a separate Omega trace. Do not combine their IDs. |
+| What does the video show? | [Job audit and ready record](submission/evidence/film.json) · [Movie](submission/SpecProof.mp4) · [SRT](submission/SpecProof.srt) | The local job used a constructed listing. Three checked, one ready, two held. The video shortens waits. |
+| Can the operator withdraw a revision? | [Browser receipt](trust/docs/live-browser-test.json) | A real local run, restart, zero duplicates, withdrawal and held output. |
+| Which checks ran? | [Engineering checks](submission/evidence/checks.json) · [Browser](trust/docs/browser-test.json) · [Accessibility](trust/docs/accessibility.json) | See [test commands](QUICKSTART.md). The scan covers selected views. Some checks still need human review. |
 
-| Claim to investigate | Direct artifact | Interpretation |
-|---|---|---|
-| A glass acquired a flavor | [Screenshot](trust/screens/flavor-detail.png), [v1 recheck](v2/reports/original-recheck.json), [historical rows](v2/reports/retrospective.fields.csv) | Find 10576019 and Flavor. Raw Qwen blank, v1 unsupported, v2 withheld |
-| A digit was restored | [Operator audit](trust/docs/production-smoke.json), [highlight](trust/screens/live-correction.png) | Compare S350015 with S3500015. Separate Qwen draft and selective review. Read the other fields too |
-| A replacement was rejected | [Correction history](trust/screens/protected-detail.png), [historical rows](v2/reports/retrospective.fields.csv) | Filter 15624966 and Interface. Compare consensus to no_lock |
-| The lock can also fail | [Natural rows](v2/reports/natural.fields.csv) | Filter 8246134 and Manufacturer Stock Number |
-| An unseen input can be interrupted | [Manual API challenge](submission/challenge.py), [during extraction](submission/evidence/manual.json), [before checkpoint](submission/evidence/early.json) | Two synthetic 12-item batches with independent random inputs. Inspect actual control, retry and resume or start events |
-| A stage retry left one product | [Recorded browser job](submission/evidence/demo-run.json), [timeline](trust/screens/resumed.png), [recovery](trust/screens/demo-recovery.png) | Compare PIDs 27036 and 24068, repeated stage and a single commit |
-| Real Future AGI calls | [Retrieved span tree](submission/evidence/trace.json), [paired recheck](submission/evidence/hosted.json), [screenshot](trust/screens/receipt.png) | Workflow c0a9a8842a9340e796520f44ba5d4861. Separate regrade 0d0e1cfc204c4ea2af721e2f195c92ae. Project access is needed for a new readback |
-| Reliable calculations | [Independent script](submission/audit.py), [recomputed statistics](submission/evidence/rescore.json), [reconstruction](submission/evidence/reconstruction.txt) | All 45 method/cohort cells and 42 contrasts. Read [audit](AUDIT.md) for what was reused |
-| Data provenance and boundaries | [Sources](ATTRIBUTION.md), [splitter](v2/dataset.py), [protocol](v2/PROTOCOL.md), [reference lock](v2/reports/reference-lock.json), [policy lock](v2/reports/policy-lock.json) | No raw WDC corpus included. Use [restore](submission/restore.py) |
-| Correction-quality caveats | [Sensitivity](v2/reports/sensitivity.json), [ablation tables](BENCHMARK_RESULTS.md), [limitations](KNOWN_LIMITATIONS.md) | Inspect exact loss counts and two known annotation defects |
-| Interfaces and deployment | [Architecture diagrams](ARCHITECTURE.md), [runner](specproof/omega.mjs), [API](trust/docs/openapi.json), [operator guide](trust/docs/OPERATOR.md) | Omega controls workflow steps. Local tools and the database own effects |
+Provider authentication is required to view private traces. The recorded receipts expose no login credentials. Only the hosted controls used the Turing judge. A successful local equality check is a different measurement.
 
-## Benchmark records
+## Research
 
-| Set | Field and reference evidence | Machine metrics and FI checks | Sealed predictions and interruption log |
-|---|---|---|---|
-| 112 natural | [CSV](v2/reports/natural.fields.csv) · [labels](v2/data/natural.reference.jsonl) | [stats](v2/reports/natural.scores.json) · [FI](v2/reports/natural.fi.json) · [by product](v2/reports/natural.fi.jsonl) | [output](v2/reports/natural.predictions.jsonl) · [events](v2/reports/natural.predictions.run.json) |
-| 48 controlled stress | [CSV](v2/reports/challenge.fields.csv) · [labels](v2/data/challenge.reference.jsonl) | [stats](v2/reports/challenge.scores.json) · [FI](v2/reports/challenge.fi.json) · [by product](v2/reports/challenge.fi.jsonl) | [output](v2/reports/challenge.predictions.jsonl) · [events](v2/reports/challenge.predictions.run.json) |
-| 354 historical | [CSV](v2/reports/retrospective.fields.csv) · [original outcomes](results/decisions.jsonl) | [stats](v2/reports/retrospective.scores.json) · [FI](v2/reports/retrospective.fi.json) · [by product](v2/reports/retrospective.fi.jsonl) | [output](v2/reports/retrospective.predictions.jsonl) · [events](v2/reports/retrospective.predictions.run.json) |
+[One report](BENCHMARK_RESULTS.md) describes [the selection sample](benchmark/selection.json), [frozen configuration, confidence intervals and curve](benchmark/results.json), [paired decisions](benchmark/outcomes.jsonl) and [reproduction code](benchmark/study.py). Public decision codes omit catalog text. Obtain raw references from their original source under its terms.
 
-The [guarded rules](v2/reports/guarded.json) are a separate exploratory comparator. The [original results](results/summary.json) and the [research baseline code](v2/score.py) are retained. See [experiments](EXPERIMENTS.md) for fresh inference. Do not use the label-filtered matches export to calculate accuracy.
+[Historical scores](engine/reports/natural.scores.json), [stress tests](engine/reports/challenge.scores.json), [transfer scores](transfer/scores.json), [broader archived comparisons](benchmark/historical-metrics.csv) and [the original audit fixture](submission/evidence/demo-run.json) are separate evidence. Their scoring policies and fields differ. They do not measure this release on a new test.
 
-## Test receipts
-
-- Python [v1](submission/evidence/legacy.txt), [v2](submission/evidence/reliability.txt), [operator](submission/evidence/trust.txt), [v1 validation](submission/evidence/legacy-results.txt), [full checks](submission/evidence/replay.txt), [portable checks](submission/evidence/portable.json).
-- [Clean install run](submission/evidence/clean-install.json), [browser navigation](trust/docs/browser-test.json), [automated accessibility](trust/docs/accessibility.json), [live job and withdrawal](trust/docs/live-browser-test.json), [cold timing](submission/evidence/cold.json), [container](submission/evidence/docker.txt).
-- [Original Qwen journey](submission/evidence/legacy-browser.json), [legacy report](submission/evidence/report.txt), [recorded explorer](submission/evidence/test_explorer.txt), [operator Qwen verification](submission/evidence/production-browser.txt).
-- [Desktop](trust/screens/overview.png), [mobile](trust/screens/mobile.png), [dark](trust/screens/dark.png), [playground](trust/screens/playground.png), [comparison](trust/screens/natural-lab.png), [evaluation](trust/screens/evaluations.png) and [saved graded failure](trust/screens/hosted-failure.png).
-- [Video format and duration](submission/evidence/media.json), [public URL checks](submission/evidence/urls.json), [slide notes](submission/SPEAKER_NOTES.md), [video storyboard](DEMO_SCRIPT.md), [compliance matrix](SUBMISSION_CHECKLIST.md). Claims of commercial impact, competition performance or complete truth are unsupported.
-
-## Catalog release
-
-- [Recorded cold and warm jobs with publication gate results](submission/evidence/guided.json) and [warm feed screenshot](trust/screens/feed.png)
-- [Hosted trace fetched again](submission/evidence/release-trace.json) and [paired grounding grades](submission/evidence/hosted.json)
-- [External evaluation](transfer/README.md), [configuration lock](transfer/lock.json), [field states](transfer/fields.json) and [scores](transfer/scores.json)
-- [Release testing](RELEASE.md) and [the guided judging script](DEMO_SCRIPT.md)
+[Source attribution](ATTRIBUTION.md) · [Installation](QUICKSTART.md) · [Limitations](KNOWN_LIMITATIONS.md) · [Release inventory](SHA256.json)

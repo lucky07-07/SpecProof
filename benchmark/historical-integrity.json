@@ -1,0 +1,17 @@
+{
+  "agent_id": "9e52748694bc59499223e456",
+  "checked_primary_rows": 66,
+  "commits": 1,
+  "freeze": "09a1bca9df1ab51129afde176152bc80941009ceb44a70b13f0aaca7ea2a5d34",
+  "jobs": 1,
+  "model_failures_unmetered": 1,
+  "model_receipts": 1329,
+  "prediction_file": "68a4f24034b5cae0656661f278f7de38c5f79c2cdf71f3ca50c1e86c1c9f2f22",
+  "projected_slots": 8094,
+  "request_errors": {
+    "HTTPError": 1
+  },
+  "staged": 2000,
+  "unique_staged": 2000,
+  "worker_restart": true
+}

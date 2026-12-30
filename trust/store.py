@@ -1,7 +1,7 @@
 """One transaction for idempotency, immutable input and queue insertion."""
 import json, time, secrets, sqlite3
 from contextlib import closing
-from v2.ledger import Ledger
+from engine.ledger import Ledger
 from specproof.workflow import enc
 from specproof.inference import sha
 

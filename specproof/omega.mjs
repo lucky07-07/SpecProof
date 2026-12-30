@@ -18,7 +18,7 @@ try{
   const {job,checkpoint}=await read();
   if(!/^[a-f0-9]{24}$/.test(job)||checkpoint&&checkpoint.state.input.job!==job)throw Error("Invalid job");
   const ops={
-    extract:'Extract supplier attributes using local Qwen, or load sealed public experiment drafts.',
+    extract:'Extract typed and learned source candidates.',
     review:'Challenge each proposed property against the source context.',
     repair:'Investigate alternatives using independent sequence extraction and attribution checks.',
     stage:'Write evidence-backed values to the private staging catalog once per source revision.',
@@ -30,7 +30,7 @@ try{
       return request({kind:'tool',name});
     }
   }));
-  const {workflow}=defineWorkflow({name:'SpecProof catalog audit v1',steps:[
+  const {workflow}=defineWorkflow({name:'SpecProof catalog audit',steps:[
     inputStep(),...tools.map((t,i)=>toolStep(Object.keys(ops)[i],t,{arguments:{job:'{{input.job}}'}})),
     outputStep('final',{inputFrom:'nodes.verify.content'})
   ]});

@@ -1,0 +1,1394 @@
+{
+  "best": "segment",
+  "brier": 0.3377539789446154,
+  "calls": 0,
+  "categories": {
+    "Grocery And Gourmet Food": {
+      "best": "segment",
+      "comparisons": {
+        "dictionary": {
+          "gained": 12,
+          "lost": 0
+        },
+        "draft": {
+          "gained": 4,
+          "lost": 39
+        },
+        "ensemble": {
+          "gained": 3,
+          "lost": 40
+        },
+        "no_calibration": {
+          "gained": 0,
+          "lost": 0
+        },
+        "no_lock": {
+          "gained": 1,
+          "lost": 0
+        },
+        "prefix": {
+          "gained": 6,
+          "lost": 42
+        },
+        "previous": {
+          "gained": 0,
+          "lost": 0
+        },
+        "proposal": {
+          "gained": 4,
+          "lost": 39
+        },
+        "protected": {
+          "gained": 8,
+          "lost": 0
+        },
+        "ranker": {
+          "gained": 3,
+          "lost": 0
+        },
+        "segment": {
+          "gained": 3,
+          "lost": 43
+        },
+        "sequence": {
+          "gained": 3,
+          "lost": 0
+        },
+        "specproof": {
+          "gained": 0,
+          "lost": 0
+        },
+        "typed": {
+          "gained": 8,
+          "lost": 0
+        }
+      },
+      "fields": 150,
+      "interval": [
+        -31.67,
+        -13.73
+      ],
+      "methods": {
+        "dictionary": {
+          "correct": 0,
+          "coverage": 0.67,
+          "f1": 0.0,
+          "known": 143,
+          "precision": 0.0,
+          "recall": 0.0,
+          "unknown_fills": 0,
+          "wrong": 1
+        },
+        "draft": {
+          "correct": 47,
+          "coverage": 100.0,
+          "f1": 32.87,
+          "known": 143,
+          "precision": 32.87,
+          "recall": 32.87,
+          "unknown_fills": 7,
+          "wrong": 96
+        },
+        "ensemble": {
+          "correct": 49,
+          "coverage": 100.0,
+          "f1": 34.27,
+          "known": 143,
+          "precision": 34.27,
+          "recall": 34.27,
+          "unknown_fills": 7,
+          "wrong": 94
+        },
+        "no_calibration": {
+          "correct": 12,
+          "coverage": 21.33,
+          "f1": 13.71,
+          "known": 143,
+          "precision": 37.5,
+          "recall": 8.39,
+          "unknown_fills": 0,
+          "wrong": 20
+        },
+        "no_lock": {
+          "correct": 11,
+          "coverage": 20.67,
+          "f1": 12.64,
+          "known": 143,
+          "precision": 35.48,
+          "recall": 7.69,
+          "unknown_fills": 0,
+          "wrong": 20
+        },
+        "prefix": {
+          "correct": 48,
+          "coverage": 100.0,
+          "f1": 33.57,
+          "known": 143,
+          "precision": 33.57,
+          "recall": 33.57,
+          "unknown_fills": 7,
+          "wrong": 95
+        },
+        "previous": {
+          "correct": 12,
+          "coverage": 21.33,
+          "f1": 13.71,
+          "known": 143,
+          "precision": 37.5,
+          "recall": 8.39,
+          "unknown_fills": 0,
+          "wrong": 20
+        },
+        "proposal": {
+          "correct": 47,
+          "coverage": 100.0,
+          "f1": 32.87,
+          "known": 143,
+          "precision": 32.87,
+          "recall": 32.87,
+          "unknown_fills": 7,
+          "wrong": 96
+        },
+        "protected": {
+          "correct": 4,
+          "coverage": 10.0,
+          "f1": 5.06,
+          "known": 143,
+          "precision": 26.67,
+          "recall": 2.8,
+          "unknown_fills": 0,
+          "wrong": 11
+        },
+        "ranker": {
+          "correct": 9,
+          "coverage": 12.67,
+          "f1": 11.11,
+          "known": 143,
+          "precision": 47.37,
+          "recall": 6.29,
+          "unknown_fills": 0,
+          "wrong": 10
+        },
+        "segment": {
+          "correct": 52,
+          "coverage": 100.0,
+          "f1": 36.36,
+          "known": 143,
+          "precision": 36.36,
+          "recall": 36.36,
+          "unknown_fills": 7,
+          "wrong": 91
+        },
+        "sequence": {
+          "correct": 9,
+          "coverage": 16.67,
+          "f1": 10.71,
+          "known": 143,
+          "precision": 36.0,
+          "recall": 6.29,
+          "unknown_fills": 0,
+          "wrong": 16
+        },
+        "specproof": {
+          "correct": 12,
+          "coverage": 21.33,
+          "f1": 13.71,
+          "known": 143,
+          "precision": 37.5,
+          "recall": 8.39,
+          "unknown_fills": 0,
+          "wrong": 20
+        },
+        "typed": {
+          "correct": 4,
+          "coverage": 10.0,
+          "f1": 5.06,
+          "known": 143,
+          "precision": 26.67,
+          "recall": 2.8,
+          "unknown_fills": 0,
+          "wrong": 11
+        }
+      },
+      "products": 150,
+      "proposal_interval": [
+        -7.91,
+        0.0
+      ],
+      "proposed_delta": {
+        "gained": 3,
+        "lost": 8
+      }
+    },
+    "Jewelry": {
+      "best": "prefix",
+      "comparisons": {
+        "dictionary": {
+          "gained": 3,
+          "lost": 0
+        },
+        "draft": {
+          "gained": 0,
+          "lost": 58
+        },
+        "ensemble": {
+          "gained": 1,
+          "lost": 59
+        },
+        "no_calibration": {
+          "gained": 0,
+          "lost": 0
+        },
+        "no_lock": {
+          "gained": 0,
+          "lost": 0
+        },
+        "prefix": {
+          "gained": 0,
+          "lost": 58
+        },
+        "previous": {
+          "gained": 0,
+          "lost": 0
+        },
+        "proposal": {
+          "gained": 0,
+          "lost": 58
+        },
+        "protected": {
+          "gained": 3,
+          "lost": 0
+        },
+        "ranker": {
+          "gained": 0,
+          "lost": 0
+        },
+        "segment": {
+          "gained": 1,
+          "lost": 59
+        },
+        "sequence": {
+          "gained": 0,
+          "lost": 0
+        },
+        "specproof": {
+          "gained": 0,
+          "lost": 0
+        },
+        "typed": {
+          "gained": 3,
+          "lost": 0
+        }
+      },
+      "fields": 150,
+      "interval": [
+        -46.34,
+        -29.56
+      ],
+      "methods": {
+        "dictionary": {
+          "correct": 0,
+          "coverage": 0.0,
+          "f1": 0.0,
+          "known": 149,
+          "precision": null,
+          "recall": 0.0,
+          "unknown_fills": 0,
+          "wrong": 0
+        },
+        "draft": {
+          "correct": 61,
+          "coverage": 100.0,
+          "f1": 40.94,
+          "known": 149,
+          "precision": 40.94,
+          "recall": 40.94,
+          "unknown_fills": 1,
+          "wrong": 88
+        },
+        "ensemble": {
+          "correct": 61,
+          "coverage": 100.0,
+          "f1": 40.94,
+          "known": 149,
+          "precision": 40.94,
+          "recall": 40.94,
+          "unknown_fills": 1,
+          "wrong": 88
+        },
+        "no_calibration": {
+          "correct": 3,
+          "coverage": 4.0,
+          "f1": 3.87,
+          "known": 149,
+          "precision": 50.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "no_lock": {
+          "correct": 3,
+          "coverage": 4.0,
+          "f1": 3.87,
+          "known": 149,
+          "precision": 50.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "prefix": {
+          "correct": 61,
+          "coverage": 100.0,
+          "f1": 40.94,
+          "known": 149,
+          "precision": 40.94,
+          "recall": 40.94,
+          "unknown_fills": 1,
+          "wrong": 88
+        },
+        "previous": {
+          "correct": 3,
+          "coverage": 4.0,
+          "f1": 3.87,
+          "known": 149,
+          "precision": 50.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "proposal": {
+          "correct": 61,
+          "coverage": 100.0,
+          "f1": 40.94,
+          "known": 149,
+          "precision": 40.94,
+          "recall": 40.94,
+          "unknown_fills": 1,
+          "wrong": 88
+        },
+        "protected": {
+          "correct": 0,
+          "coverage": 1.33,
+          "f1": 0.0,
+          "known": 149,
+          "precision": 0.0,
+          "recall": 0.0,
+          "unknown_fills": 0,
+          "wrong": 2
+        },
+        "ranker": {
+          "correct": 3,
+          "coverage": 2.67,
+          "f1": 3.92,
+          "known": 149,
+          "precision": 75.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 1
+        },
+        "segment": {
+          "correct": 61,
+          "coverage": 100.0,
+          "f1": 40.94,
+          "known": 149,
+          "precision": 40.94,
+          "recall": 40.94,
+          "unknown_fills": 1,
+          "wrong": 88
+        },
+        "sequence": {
+          "correct": 3,
+          "coverage": 2.67,
+          "f1": 3.92,
+          "known": 149,
+          "precision": 75.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 1
+        },
+        "specproof": {
+          "correct": 3,
+          "coverage": 4.0,
+          "f1": 3.87,
+          "known": 149,
+          "precision": 50.0,
+          "recall": 2.01,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "typed": {
+          "correct": 0,
+          "coverage": 1.33,
+          "f1": 0.0,
+          "known": 149,
+          "precision": 0.0,
+          "recall": 0.0,
+          "unknown_fills": 0,
+          "wrong": 2
+        }
+      },
+      "products": 150,
+      "proposal_interval": [
+        -3.33,
+        0.0
+      ],
+      "proposed_delta": {
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "Office Products": {
+      "best": "prefix",
+      "comparisons": {
+        "dictionary": {
+          "gained": 18,
+          "lost": 13
+        },
+        "draft": {
+          "gained": 5,
+          "lost": 72
+        },
+        "ensemble": {
+          "gained": 7,
+          "lost": 71
+        },
+        "no_calibration": {
+          "gained": 0,
+          "lost": 11
+        },
+        "no_lock": {
+          "gained": 1,
+          "lost": 0
+        },
+        "prefix": {
+          "gained": 7,
+          "lost": 75
+        },
+        "previous": {
+          "gained": 1,
+          "lost": 5
+        },
+        "proposal": {
+          "gained": 5,
+          "lost": 72
+        },
+        "protected": {
+          "gained": 53,
+          "lost": 0
+        },
+        "ranker": {
+          "gained": 2,
+          "lost": 20
+        },
+        "segment": {
+          "gained": 9,
+          "lost": 74
+        },
+        "sequence": {
+          "gained": 3,
+          "lost": 14
+        },
+        "specproof": {
+          "gained": 0,
+          "lost": 0
+        },
+        "typed": {
+          "gained": 53,
+          "lost": 0
+        }
+      },
+      "fields": 300,
+      "interval": [
+        -25.56,
+        -12.42
+      ],
+      "methods": {
+        "dictionary": {
+          "correct": 51,
+          "coverage": 47.67,
+          "f1": 26.29,
+          "known": 260,
+          "precision": 39.84,
+          "recall": 19.62,
+          "unknown_fills": 15,
+          "wrong": 77
+        },
+        "draft": {
+          "correct": 123,
+          "coverage": 81.67,
+          "f1": 50.31,
+          "known": 260,
+          "precision": 53.71,
+          "recall": 47.31,
+          "unknown_fills": 16,
+          "wrong": 106
+        },
+        "ensemble": {
+          "correct": 120,
+          "coverage": 81.67,
+          "f1": 49.08,
+          "known": 260,
+          "precision": 52.4,
+          "recall": 46.15,
+          "unknown_fills": 16,
+          "wrong": 109
+        },
+        "no_calibration": {
+          "correct": 67,
+          "coverage": 39.67,
+          "f1": 36.12,
+          "known": 260,
+          "precision": 60.36,
+          "recall": 25.77,
+          "unknown_fills": 8,
+          "wrong": 44
+        },
+        "no_lock": {
+          "correct": 55,
+          "coverage": 31.67,
+          "f1": 31.61,
+          "known": 260,
+          "precision": 62.5,
+          "recall": 21.15,
+          "unknown_fills": 7,
+          "wrong": 33
+        },
+        "prefix": {
+          "correct": 124,
+          "coverage": 81.67,
+          "f1": 50.72,
+          "known": 260,
+          "precision": 54.15,
+          "recall": 47.69,
+          "unknown_fills": 16,
+          "wrong": 105
+        },
+        "previous": {
+          "correct": 60,
+          "coverage": 46.33,
+          "f1": 30.69,
+          "known": 260,
+          "precision": 45.8,
+          "recall": 23.08,
+          "unknown_fills": 8,
+          "wrong": 71
+        },
+        "proposal": {
+          "correct": 123,
+          "coverage": 81.67,
+          "f1": 50.31,
+          "known": 260,
+          "precision": 53.71,
+          "recall": 47.31,
+          "unknown_fills": 16,
+          "wrong": 106
+        },
+        "protected": {
+          "correct": 3,
+          "coverage": 3.67,
+          "f1": 2.21,
+          "known": 260,
+          "precision": 27.27,
+          "recall": 1.15,
+          "unknown_fills": 0,
+          "wrong": 8
+        },
+        "ranker": {
+          "correct": 74,
+          "coverage": 57.67,
+          "f1": 35.41,
+          "known": 260,
+          "precision": 46.84,
+          "recall": 28.46,
+          "unknown_fills": 15,
+          "wrong": 84
+        },
+        "segment": {
+          "correct": 121,
+          "coverage": 81.67,
+          "f1": 49.49,
+          "known": 260,
+          "precision": 52.84,
+          "recall": 46.54,
+          "unknown_fills": 16,
+          "wrong": 108
+        },
+        "sequence": {
+          "correct": 67,
+          "coverage": 50.33,
+          "f1": 33.33,
+          "known": 260,
+          "precision": 47.18,
+          "recall": 25.77,
+          "unknown_fills": 9,
+          "wrong": 75
+        },
+        "specproof": {
+          "correct": 56,
+          "coverage": 33.0,
+          "f1": 31.82,
+          "known": 260,
+          "precision": 60.87,
+          "recall": 21.54,
+          "unknown_fills": 7,
+          "wrong": 36
+        },
+        "typed": {
+          "correct": 3,
+          "coverage": 3.67,
+          "f1": 2.21,
+          "known": 260,
+          "precision": 27.27,
+          "recall": 1.15,
+          "unknown_fills": 0,
+          "wrong": 8
+        }
+      },
+      "products": 150,
+      "proposal_interval": [
+        -1.74,
+        0.82
+      ],
+      "proposed_delta": {
+        "gained": 2,
+        "lost": 3
+      }
+    }
+  },
+  "comparisons": {
+    "dictionary": {
+      "gained": 33,
+      "lost": 13
+    },
+    "draft": {
+      "gained": 9,
+      "lost": 169
+    },
+    "ensemble": {
+      "gained": 11,
+      "lost": 170
+    },
+    "no_calibration": {
+      "gained": 0,
+      "lost": 11
+    },
+    "no_lock": {
+      "gained": 2,
+      "lost": 0
+    },
+    "prefix": {
+      "gained": 13,
+      "lost": 175
+    },
+    "previous": {
+      "gained": 1,
+      "lost": 5
+    },
+    "proposal": {
+      "gained": 9,
+      "lost": 169
+    },
+    "protected": {
+      "gained": 64,
+      "lost": 0
+    },
+    "ranker": {
+      "gained": 5,
+      "lost": 20
+    },
+    "segment": {
+      "gained": 13,
+      "lost": 176
+    },
+    "sequence": {
+      "gained": 6,
+      "lost": 14
+    },
+    "specproof": {
+      "gained": 0,
+      "lost": 0
+    },
+    "typed": {
+      "gained": 64,
+      "lost": 0
+    }
+  },
+  "confirmed_unsupported": null,
+  "curve": [
+    {
+      "cut": 0,
+      "emitted": 130,
+      "matches": 71
+    },
+    {
+      "cut": 0.5,
+      "emitted": 98,
+      "matches": 55
+    },
+    {
+      "cut": 0.7,
+      "emitted": 89,
+      "matches": 50
+    },
+    {
+      "cut": 0.9,
+      "emitted": 55,
+      "matches": 31
+    },
+    {
+      "cut": 0.95,
+      "emitted": 55,
+      "matches": 31
+    }
+  ],
+  "fields": 600,
+  "freeze": {
+    "files": {
+      "benchmark/exclusions.json": "c6d556afe6ceb5db095dea3cb6906cc5e321032e5faece6de696957edc287dc9",
+      "benchmark/study.py": "935107e6426e88c17bf1473f014f6e1c222ee3991e00eb7ccb66de11a428b6b6",
+      "data/fields.json": "159c75ffd99b94cacb159fa87c8fff0b0c64f622d92908af8c5cfc2661c275e6",
+      "engine/__init__.py": "8d72513149dbfd7815db6e6f4e28dd9d3d7eb4d3dbb93feb860fd29eb2de00f7",
+      "engine/consensus.py": "c1f592b03403d19ce2fcac920dd90c6c098d32b863be970fad2cf4b7502fca6b",
+      "engine/dataset.py": "36ee80fb4eaae4ea6235cf31baac6279f598e6eb17948d860fbf4c57eedb864f",
+      "engine/evidence.py": "d5bd5be95903de5446c3b5f7215337f6383e39d87d9a5caf651a6ba5ac0dbf2d",
+      "engine/ledger.py": "fa995bc200e92687327ddef960ce9f695aaf96ab16d60eded4b4b4e8bfa822aa",
+      "engine/metrics.py": "5b7565a96f78435dd9bcf42815d13cb5fe844b91500a0fe42293b5f4a3ba463a",
+      "engine/observe.py": "6081a291cebff3d63c2eeebed13a94eb5fbe30c1ffcbbc6032b89583f0cac58c",
+      "engine/reason.py": "dc9613fbf0306656b61eff0ec63b1db935a2c7db3a89f3476337c026b1c6522b",
+      "engine/reports/calibration.json": "bd8b05bbe49cd03596d56c2dd39db9c97fe68303c6328d89e22c5cf813397e3a",
+      "engine/runtime.py": "23e1ca89060df603e008c18ced98ce8efcd6b092655f4c202c5cd6cf5714336a",
+      "models/Computers And Accessories.crf": "193e67a0c5bcda0f7b5f3c4a6b199532599d6fd5b0f6c7c09337e8a94ebcf2cf",
+      "models/Computers And Accessories.json": "147c57f85c702a691246349c7271e55910663ffa272f1fc0af7c358275e2c285",
+      "models/Grocery And Gourmet Food.crf": "553b21aa40741237eebd77fc0fafb87b006c340300a30b916192369cbda8b414",
+      "models/Grocery And Gourmet Food.json": "680b0d609ec2ea39c07d204852b9be3374ae10b8b3e209349b213c4136e0d847",
+      "models/Home And Garden.crf": "ee45f285cea278f7a7de115ca3dca7fe2525eecaef263ad00be988860b426bcb",
+      "models/Home And Garden.json": "77705fe19c0f40c86845e356e7e1be4eaaf15a5794c841593bb4b29289fb10c3",
+      "models/Jewelry.crf": "953cf58d71725d3523251497c63fc56c8216fedd33c0472b8fea10cf88d5e032",
+      "models/Jewelry.json": "1a5f077843932dcdf23a98bf7921c5d61ec4c7d2f9f24189d0cf25a93f311d4b",
+      "models/Office Products.crf": "5d1c266440a478120adb99fbe159e929d05fafb7c0e886d0e16d75a3cd9fcd67",
+      "models/Office Products.json": "4a43d5f897332cc84af8d22c05884af4d225b7f67b154cd13e4da72e7dfb0fb3",
+      "models/rank.joblib": "f9a67abd8d43e213c07a3d61675ac60f26529b8aa6d53d968757af5cb8701a4d",
+      "specproof/__init__.py": "4d770b6e39fdfeedadb7b1e0086c921a453c739c4e2fb14bf484b0b840a4a823",
+      "specproof/benchmark.py": "a6c6376d0e94e709e11fe3c2f1ad7af739d3dd0e59521bd7fb7c938bc447833c",
+      "specproof/data.py": "d64b48c9e2b21ef342f8c7e9841b47d9f7eae2616256655375acf16e366b8f0c",
+      "specproof/extractor.py": "63bf2ce850876ebc5d30afb176c9f9826639ac9b4cd4ea3b67f391a537485a2e",
+      "specproof/inference.py": "8d91b7ff7a661498abe38b170e4ea97b4b35403a8bf3640af489d237e8b1b655",
+      "specproof/omega.mjs": "01d35efa03bead5769537e4c557077608cafeff54cd53b32059c2d441212575e",
+      "specproof/policy.py": "42621f42583a66a3c0ce59bcfebc6e596085205b1c5fd9e4c5f5c14195d82c32",
+      "specproof/rank.py": "3e55234694bbac42cc1ddcd2e366647d2744004365d744b0683638dbe46082c4",
+      "specproof/server.py": "82a3221cfc31b39146ba6f1dc28b85e7bc6d2975badf305c255bcb55bba2697f",
+      "specproof/workflow.py": "dacf27dce1f2bd931a96e853c8e3e369b45ea2d9b86f83ccdde091fa9da25eb8",
+      "trust/pipeline.py": "6ef3dee59ec04f4a95f78001817e95698ebef12cfb041c45b5dfe251ec991d15",
+      "trust/worker.py": "16f05b76da4f130c3b99a2c139205275ff61b80ed50b4496fc98364e2b524ada"
+    },
+    "sample": {
+      "blinded": "c1f317cf70c27de9f0a4f72c5fe3377d40d54f63750a8d4641be18b59cf06bcf",
+      "exclusions": {
+        "id": 10,
+        "near": 2,
+        "short_or_family": 36
+      },
+      "rows": 450,
+      "source": "25124442d064d64b26f74082d6fa09438d679efc0c183cf28d19064a2b65a265"
+    },
+    "time": "2026-12-30T16:41:36.290113+00:00"
+  },
+  "interval": [
+    -27.81,
+    -18.34
+  ],
+  "methods": {
+    "dictionary": {
+      "correct": 51,
+      "coverage": 24.0,
+      "f1": 14.98,
+      "known": 552,
+      "precision": 39.53,
+      "recall": 9.24,
+      "unknown_fills": 15,
+      "wrong": 78
+    },
+    "draft": {
+      "correct": 231,
+      "coverage": 90.83,
+      "f1": 43.06,
+      "known": 552,
+      "precision": 44.34,
+      "recall": 41.85,
+      "unknown_fills": 24,
+      "wrong": 290
+    },
+    "ensemble": {
+      "correct": 230,
+      "coverage": 90.83,
+      "f1": 42.87,
+      "known": 552,
+      "precision": 44.15,
+      "recall": 41.67,
+      "unknown_fills": 24,
+      "wrong": 291
+    },
+    "no_calibration": {
+      "correct": 82,
+      "coverage": 26.17,
+      "f1": 23.4,
+      "known": 552,
+      "precision": 55.03,
+      "recall": 14.86,
+      "unknown_fills": 8,
+      "wrong": 67
+    },
+    "no_lock": {
+      "correct": 69,
+      "coverage": 22.0,
+      "f1": 20.38,
+      "known": 552,
+      "precision": 55.2,
+      "recall": 12.5,
+      "unknown_fills": 7,
+      "wrong": 56
+    },
+    "prefix": {
+      "correct": 233,
+      "coverage": 90.83,
+      "f1": 43.43,
+      "known": 552,
+      "precision": 44.72,
+      "recall": 42.21,
+      "unknown_fills": 24,
+      "wrong": 288
+    },
+    "previous": {
+      "correct": 75,
+      "coverage": 29.5,
+      "f1": 20.8,
+      "known": 552,
+      "precision": 44.38,
+      "recall": 13.59,
+      "unknown_fills": 8,
+      "wrong": 94
+    },
+    "proposal": {
+      "correct": 231,
+      "coverage": 90.83,
+      "f1": 43.06,
+      "known": 552,
+      "precision": 44.34,
+      "recall": 41.85,
+      "unknown_fills": 24,
+      "wrong": 290
+    },
+    "protected": {
+      "correct": 7,
+      "coverage": 4.67,
+      "f1": 2.41,
+      "known": 552,
+      "precision": 25.0,
+      "recall": 1.27,
+      "unknown_fills": 0,
+      "wrong": 21
+    },
+    "ranker": {
+      "correct": 86,
+      "coverage": 32.67,
+      "f1": 23.47,
+      "known": 552,
+      "precision": 47.51,
+      "recall": 15.58,
+      "unknown_fills": 15,
+      "wrong": 95
+    },
+    "segment": {
+      "correct": 234,
+      "coverage": 90.83,
+      "f1": 43.62,
+      "known": 552,
+      "precision": 44.91,
+      "recall": 42.39,
+      "unknown_fills": 24,
+      "wrong": 287
+    },
+    "sequence": {
+      "correct": 79,
+      "coverage": 30.0,
+      "f1": 21.85,
+      "known": 552,
+      "precision": 46.2,
+      "recall": 14.31,
+      "unknown_fills": 9,
+      "wrong": 92
+    },
+    "specproof": {
+      "correct": 71,
+      "coverage": 22.83,
+      "f1": 20.82,
+      "known": 552,
+      "precision": 54.62,
+      "recall": 12.86,
+      "unknown_fills": 7,
+      "wrong": 59
+    },
+    "typed": {
+      "correct": 7,
+      "coverage": 4.67,
+      "f1": 2.41,
+      "known": 552,
+      "precision": 25.0,
+      "recall": 1.27,
+      "unknown_fills": 0,
+      "wrong": 21
+    }
+  },
+  "products": 450,
+  "proposal_interval": [
+    -2.26,
+    0.38
+  ],
+  "proposed_delta": {
+    "gained": 11,
+    "lost": 14
+  },
+  "seal": {
+    "elapsed_s": 3.1659950000757817,
+    "finished": "2026-12-30T16:41:42.520975+00:00",
+    "median_ms": 6.855050000012852,
+    "p95_ms": 10.190345004957633,
+    "seal": "1a5608fff27cc93e6013da7b4fa4e188e8ea9b2294fb81b283b480cd7ee5d37c"
+  },
+  "values": {
+    "familiar": {
+      "best": "dictionary",
+      "comparisons": {
+        "dictionary": {
+          "gained": 1,
+          "lost": 13
+        },
+        "draft": {
+          "gained": 3,
+          "lost": 13
+        },
+        "ensemble": {
+          "gained": 5,
+          "lost": 13
+        },
+        "no_calibration": {
+          "gained": 0,
+          "lost": 0
+        },
+        "no_lock": {
+          "gained": 0,
+          "lost": 0
+        },
+        "prefix": {
+          "gained": 4,
+          "lost": 14
+        },
+        "previous": {
+          "gained": 0,
+          "lost": 5
+        },
+        "proposal": {
+          "gained": 3,
+          "lost": 13
+        },
+        "protected": {
+          "gained": 37,
+          "lost": 0
+        },
+        "ranker": {
+          "gained": 0,
+          "lost": 12
+        },
+        "segment": {
+          "gained": 6,
+          "lost": 14
+        },
+        "sequence": {
+          "gained": 1,
+          "lost": 5
+        },
+        "specproof": {
+          "gained": 0,
+          "lost": 0
+        },
+        "typed": {
+          "gained": 37,
+          "lost": 0
+        }
+      },
+      "fields": 67,
+      "interval": [
+        -21.78,
+        -4.13
+      ],
+      "methods": {
+        "dictionary": {
+          "correct": 51,
+          "coverage": 82.09,
+          "f1": 83.61,
+          "known": 67,
+          "precision": 92.73,
+          "recall": 76.12,
+          "unknown_fills": 0,
+          "wrong": 4
+        },
+        "draft": {
+          "correct": 49,
+          "coverage": 83.58,
+          "f1": 79.67,
+          "known": 67,
+          "precision": 87.5,
+          "recall": 73.13,
+          "unknown_fills": 0,
+          "wrong": 7
+        },
+        "ensemble": {
+          "correct": 47,
+          "coverage": 83.58,
+          "f1": 76.42,
+          "known": 67,
+          "precision": 83.93,
+          "recall": 70.15,
+          "unknown_fills": 0,
+          "wrong": 9
+        },
+        "no_calibration": {
+          "correct": 39,
+          "coverage": 62.69,
+          "f1": 71.56,
+          "known": 67,
+          "precision": 92.86,
+          "recall": 58.21,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "no_lock": {
+          "correct": 39,
+          "coverage": 62.69,
+          "f1": 71.56,
+          "known": 67,
+          "precision": 92.86,
+          "recall": 58.21,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "prefix": {
+          "correct": 49,
+          "coverage": 83.58,
+          "f1": 79.67,
+          "known": 67,
+          "precision": 87.5,
+          "recall": 73.13,
+          "unknown_fills": 0,
+          "wrong": 7
+        },
+        "previous": {
+          "correct": 44,
+          "coverage": 70.15,
+          "f1": 77.19,
+          "known": 67,
+          "precision": 93.62,
+          "recall": 65.67,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "proposal": {
+          "correct": 49,
+          "coverage": 83.58,
+          "f1": 79.67,
+          "known": 67,
+          "precision": 87.5,
+          "recall": 73.13,
+          "unknown_fills": 0,
+          "wrong": 7
+        },
+        "protected": {
+          "correct": 2,
+          "coverage": 4.48,
+          "f1": 5.71,
+          "known": 67,
+          "precision": 66.67,
+          "recall": 2.99,
+          "unknown_fills": 0,
+          "wrong": 1
+        },
+        "ranker": {
+          "correct": 51,
+          "coverage": 82.09,
+          "f1": 83.61,
+          "known": 67,
+          "precision": 92.73,
+          "recall": 76.12,
+          "unknown_fills": 0,
+          "wrong": 4
+        },
+        "segment": {
+          "correct": 47,
+          "coverage": 83.58,
+          "f1": 76.42,
+          "known": 67,
+          "precision": 83.93,
+          "recall": 70.15,
+          "unknown_fills": 0,
+          "wrong": 9
+        },
+        "sequence": {
+          "correct": 43,
+          "coverage": 68.66,
+          "f1": 76.11,
+          "known": 67,
+          "precision": 93.48,
+          "recall": 64.18,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "specproof": {
+          "correct": 39,
+          "coverage": 62.69,
+          "f1": 71.56,
+          "known": 67,
+          "precision": 92.86,
+          "recall": 58.21,
+          "unknown_fills": 0,
+          "wrong": 3
+        },
+        "typed": {
+          "correct": 2,
+          "coverage": 4.48,
+          "f1": 5.71,
+          "known": 67,
+          "precision": 66.67,
+          "recall": 2.99,
+          "unknown_fills": 0,
+          "wrong": 1
+        }
+      },
+      "products": 58,
+      "proposal_interval": [
+        -10.57,
+        0.33
+      ],
+      "proposed_delta": {
+        "gained": 1,
+        "lost": 3
+      }
+    },
+    "unfamiliar": {
+      "best": "segment",
+      "comparisons": {
+        "dictionary": {
+          "gained": 32,
+          "lost": 0
+        },
+        "draft": {
+          "gained": 6,
+          "lost": 156
+        },
+        "ensemble": {
+          "gained": 6,
+          "lost": 157
+        },
+        "no_calibration": {
+          "gained": 0,
+          "lost": 11
+        },
+        "no_lock": {
+          "gained": 2,
+          "lost": 0
+        },
+        "prefix": {
+          "gained": 9,
+          "lost": 161
+        },
+        "previous": {
+          "gained": 1,
+          "lost": 0
+        },
+        "proposal": {
+          "gained": 6,
+          "lost": 156
+        },
+        "protected": {
+          "gained": 27,
+          "lost": 0
+        },
+        "ranker": {
+          "gained": 5,
+          "lost": 8
+        },
+        "segment": {
+          "gained": 7,
+          "lost": 162
+        },
+        "sequence": {
+          "gained": 5,
+          "lost": 9
+        },
+        "specproof": {
+          "gained": 0,
+          "lost": 0
+        },
+        "typed": {
+          "gained": 27,
+          "lost": 0
+        }
+      },
+      "fields": 485,
+      "interval": [
+        -33.18,
+        -23.61
+      ],
+      "methods": {
+        "dictionary": {
+          "correct": 0,
+          "coverage": 15.26,
+          "f1": 0.0,
+          "known": 485,
+          "precision": 0.0,
+          "recall": 0.0,
+          "unknown_fills": 0,
+          "wrong": 74
+        },
+        "draft": {
+          "correct": 182,
+          "coverage": 95.88,
+          "f1": 38.32,
+          "known": 485,
+          "precision": 39.14,
+          "recall": 37.53,
+          "unknown_fills": 0,
+          "wrong": 283
+        },
+        "ensemble": {
+          "correct": 183,
+          "coverage": 95.88,
+          "f1": 38.53,
+          "known": 485,
+          "precision": 39.35,
+          "recall": 37.73,
+          "unknown_fills": 0,
+          "wrong": 282
+        },
+        "no_calibration": {
+          "correct": 43,
+          "coverage": 22.06,
+          "f1": 14.53,
+          "known": 485,
+          "precision": 40.19,
+          "recall": 8.87,
+          "unknown_fills": 0,
+          "wrong": 64
+        },
+        "no_lock": {
+          "correct": 30,
+          "coverage": 17.11,
+          "f1": 10.56,
+          "known": 485,
+          "precision": 36.14,
+          "recall": 6.19,
+          "unknown_fills": 0,
+          "wrong": 53
+        },
+        "prefix": {
+          "correct": 184,
+          "coverage": 95.88,
+          "f1": 38.74,
+          "known": 485,
+          "precision": 39.57,
+          "recall": 37.94,
+          "unknown_fills": 0,
+          "wrong": 281
+        },
+        "previous": {
+          "correct": 31,
+          "coverage": 25.15,
+          "f1": 10.21,
+          "known": 485,
+          "precision": 25.41,
+          "recall": 6.39,
+          "unknown_fills": 0,
+          "wrong": 91
+        },
+        "proposal": {
+          "correct": 182,
+          "coverage": 95.88,
+          "f1": 38.32,
+          "known": 485,
+          "precision": 39.14,
+          "recall": 37.53,
+          "unknown_fills": 0,
+          "wrong": 283
+        },
+        "protected": {
+          "correct": 5,
+          "coverage": 5.15,
+          "f1": 1.96,
+          "known": 485,
+          "precision": 20.0,
+          "recall": 1.03,
+          "unknown_fills": 0,
+          "wrong": 20
+        },
+        "ranker": {
+          "correct": 35,
+          "coverage": 25.98,
+          "f1": 11.46,
+          "known": 485,
+          "precision": 27.78,
+          "recall": 7.22,
+          "unknown_fills": 0,
+          "wrong": 91
+        },
+        "segment": {
+          "correct": 187,
+          "coverage": 95.88,
+          "f1": 39.37,
+          "known": 485,
+          "precision": 40.22,
+          "recall": 38.56,
+          "unknown_fills": 0,
+          "wrong": 278
+        },
+        "sequence": {
+          "correct": 36,
+          "coverage": 25.77,
+          "f1": 11.8,
+          "known": 485,
+          "precision": 28.8,
+          "recall": 7.42,
+          "unknown_fills": 0,
+          "wrong": 89
+        },
+        "specproof": {
+          "correct": 32,
+          "coverage": 18.14,
+          "f1": 11.17,
+          "known": 485,
+          "precision": 36.36,
+          "recall": 6.6,
+          "unknown_fills": 0,
+          "wrong": 56
+        },
+        "typed": {
+          "correct": 5,
+          "coverage": 5.15,
+          "f1": 1.96,
+          "known": 485,
+          "precision": 20.0,
+          "recall": 1.03,
+          "unknown_fills": 0,
+          "wrong": 20
+        }
+      },
+      "products": 430,
+      "proposal_interval": [
+        -2.96,
+        0.21
+      ],
+      "proposed_delta": {
+        "gained": 8,
+        "lost": 13
+      }
+    }
+  }
+}

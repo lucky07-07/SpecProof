@@ -1,0 +1,8 @@
+{
+  "data/fields.json": "159c75ffd99b94cacb159fa87c8fff0b0c64f622d92908af8c5cfc2661c275e6",
+  "data/offers.jsonl": "41dc74045fa83b65065ca81ea217d06ab684351fbb0756af924b8df96c8f56b7",
+  "data/pilot.jsonl": "9babce847f3a199520017cfcc99888ab43d083fcf187d0e4c28743d4262ddabf",
+  "data/test.jsonl": "c42d359c5c02b8f6d3699aababbe1ba50c1913a5f214995f77c542dfb27b38c5",
+  "data/train.jsonl": "065f3356bcba25a4cc348f29a86a7a7dfd7bfecb091bef466beef59782550578",
+  "data/train_large.jsonl": "7694786a0c35a2e5660cbc669a3834d2699d240f1fece0e4dff6d0a42ebf294d"
+}

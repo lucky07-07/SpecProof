@@ -6,7 +6,7 @@ from .store import Conflict
 from specproof.data import read
 from specproof.inference import sha
 from specproof.extractor import norm
-from v2.evidence import evidence
+from engine.evidence import evidence
 
 def report(name):
     return json.loads((REPORTS/(name+'.json')).read_text(encoding='utf8'))
@@ -17,7 +17,7 @@ def archive(split):
     info=report(split+'.predictions.run')
     outputs=read(REPORTS/(split+'.predictions.jsonl'))
     if sha(outputs)!=info['digest']:raise Conflict('Recorded output integrity check failed.')
-    sources=read(ROOT/'data/offers.jsonl' if split=='retrospective' else ROOT/'v2/data'/(split+'.jsonl'))
+    sources=read(ROOT/'data/offers.jsonl' if split=='retrospective' else ROOT/'engine/data'/(split+'.jsonl'))
     tests=read(REPORTS/(split+'.fi.jsonl'))
     with (REPORTS/(split+'.fields.csv')).open(encoding='utf-8-sig') as f:
         scores={(s['id'],s['field']):s for s in csv.DictReader(f)}
@@ -145,7 +145,7 @@ def view(db,job,kind):
         latency=d['review'].get('ms',0)+d['baseline'].get('ms',0)
         return dict(id=d['id'],title=d['title'],category=d['category'],withdrawn=d['withdrawn'],
                     assessments=d['assessments'],checks=d['reference_checks'],
-                    calls=d['review']['calls']+d['baseline'].get('calls',0),
+                    quality={k:d['review'].get(k) for k in ('preflight','postflight','regression','before_grounding','investigated')},calls=d['review']['calls']+d['baseline'].get('calls',0),
                     tokens=d['review']['tokens']+d['baseline'].get('tokens',0),model_ms=latency,
                     fields=[{k:v for k,v in c.items() if k not in ('detail','original_quote')} for c in d['fields']])
     return dict(id=job,products=[summary(d) for d in data])

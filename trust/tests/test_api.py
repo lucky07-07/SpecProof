@@ -9,8 +9,8 @@ from trust.server import parser,create
 from trust.store import Store,Conflict
 from trust.records import products,view,archive
 from trust.worker import SelectedFields
-from v2.consensus import Consensus
-from v2.ledger import finalize
+from engine.consensus import Consensus
+from engine.ledger import finalize
 
 ROW={'id':'sku-a','input_title':'Evergreen - Ink 2-Pack - Cyan','input_description':'Prints 700 pages.','fields':['Brand','Color(s)','Page Yield','Pack Quantity']}
 KEY='dummy-for-local-contract-suite-only-56'

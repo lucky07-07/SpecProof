@@ -43,7 +43,7 @@ try{
  await visit('evaluations','.grade');await shot('evaluations');
  await click('failure');await wait('.b-error');await click('glass');await wait('#sourceText');
  assert.match(await p.locator('#drawer').innerText(),/non_food_context/);
- assert.match(await p.locator('#drawer').innerText(),/SpecProof 1[\s\S]*Fashioned Anchor Fashioned/);
+ assert.match(await p.locator('#drawer').innerText(),/Original extractor[\s\S]*Fashioned Anchor Fashioned/);
  await shot('flavor');
  await p.keyboard.press('Escape');
  await visit('lab','#method');

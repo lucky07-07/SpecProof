@@ -1,4 +1,4 @@
-"""SpecProof Trust, authenticated JSON service and same-origin operator console."""
+"""SpecProof, authenticated JSON service and same-origin operator console."""
 import asyncio, argparse, os, json, re, shutil, secrets, time, hashlib, hmac
 from collections import defaultdict, deque
 from pathlib import Path
@@ -136,7 +136,7 @@ def create(args):
         res.del_cookie('sp_session')
         return res
     async def config(req):
-        return reply(dict(schemas=SCHEMAS,hosted=bool(creds),ollama=bool(shutil.which('ollama')),desktop=args.desktop,
+        return reply(dict(schemas=SCHEMAS,hosted=bool(creds),ollama=False,desktop=args.desktop,
                      dependencies=check_dependencies(),api_origin=origin))
     async def api(req):return reply(openapi())
     async def baseline(req):
@@ -152,7 +152,6 @@ def create(args):
         if not re.fullmatch(r'[a-zA-Z0-9_.-]{8,100}',tok):raise Problem(400,'Supply an Idempotency-Key of 8 to 100 URL-safe characters.')
         obj=await body(req,Request)
         if obj.hosted and not creds:raise Problem(503,'Hosted evaluations require both Future AGI keys.')
-        if obj.model=='hybrid' and not shutil.which('ollama'):raise Problem(503,'Ollama is unavailable. Choose Local.')
         if not all(check_dependencies().values()):raise Problem(503,'A required runtime is unavailable. Check /readyz.')
         job,new=db.submit(obj,tok)
         if new:svc.wake.set()
@@ -166,6 +165,8 @@ def create(args):
             if not result['ready']:raise Conflict('No complete, active catalog records.')
             return reply(dict(job=result['job'],products=result['ready'],published=False))
         return reply(result)
+    async def benchmark(req):
+        return reply(json.loads((ROOT/'benchmark/results.json').read_text()))
     async def guided(req):
         from .catalog import guide
         return reply(await asyncio.to_thread(guide))
@@ -223,14 +224,14 @@ def create(args):
         file=req.match_info['file']
         allow={f'{s}.{suffix}' for s in SPLITS for suffix in ('fields.csv','fi.json','fi.jsonl','scores.json','predictions.jsonl','predictions.run.json')}
         allow.update(('original-recheck.json','guarded.json','verification.json','sensitivity.json','legacy-audit.json'))
-        docs={'ARCHITECTURE.md','EXPERIMENTS.md','BENCHMARK_RESULTS.md','ERROR_ANALYSIS.md','RESEARCH.md'}
+        docs={'ARCHITECTURE.md','EVIDENCE_INDEX.md','BENCHMARK_RESULTS.md','KNOWN_LIMITATIONS.md','JUDGE_QA.md'}
         if file not in allow|docs:raise KeyError(file)
         return web.FileResponse((ROOT if file in docs else REPORTS)/file,headers={'Content-Disposition':'attachment; filename="'+file+'"'})
     app=web.Application(middlewares=[gate],client_max_size=256*1024,handler_args={"auto_decompress":False})
     app.add_routes([web.get('/',static),web.get('/healthz',health),web.get('/readyz',health),
         web.post('/api/login',login),web.post('/api/logout',logout),web.get('/api/config',config),
         web.get('/api/openapi.json',api),web.post('/api/baseline',baseline),web.get('/api/runs',runs),
-        web.post('/api/runs',runs),web.get('/api/runs/{job}',info),web.get('/api/guide',guided),web.get('/api/transfer',transfer),
+        web.post('/api/runs',runs),web.get('/api/runs/{job}',info),web.get('/api/guide',guided),web.get('/api/benchmark',benchmark),web.get('/api/transfer',transfer),
         web.get('/api/runs/{job}/catalog',catalog_output),web.get('/api/runs/{job}/feed',catalog_output),
         web.get('/api/runs/{job}/{view:claims|outputs|audit}',output),
         web.get('/api/runs/{job}/products/{sku}',product),web.post('/api/runs/{job}/products/{sku}/withdraw',modify),

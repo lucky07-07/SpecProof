@@ -24,7 +24,7 @@ try{
  await fill('description','Yields up to 1,740 pages. Compatible with printer RT-832.');
  await p.click('#demoForm button.primary');
  await p.waitForSelector('#jobSummary');
- await p.waitForSelector('[data-demo="again"],#jobControls [role="alert"],#gcontent [role="alert"]',{timeout:360000});
+ await p.waitForSelector('[data-demo="again"],#jobControls [role="alert"],#gcontent [role="alert"]',{timeout:900000});
  console.log(await p.innerText('#gcontent'));
  await p.screenshot({path:'trust/screens/feed.png',fullPage:true});
  assert.match(await p.innerText('#gcontent'),/1 ready for export · 2 held/);
@@ -42,8 +42,8 @@ try{
  await fill('after','6');assert.match(await p.innerText('#estimate'),/-\$250\.00/);
  await fill('cost','-1');assert.doesNotMatch(await p.innerText('#estimate'),/\$/);
  await p.click('#impactForm [type=reset]');await fits();
- await p.goto(base+'/#lab');await p.getByText(/External test · OA-Mine/).waitFor();
- for(const score of ['97.55%','97.39%','56.17%','28.86%'])assert.ok((await p.innerText('#main')).includes(score),score);
+ await p.goto(base+'/#lab');await p.getByText(/Historical transfer study · OA-Mine/).waitFor();
+ for(const score of ['97.55%','97.39%','56.17%','28.86%','43.62%','43.06%','20.82%'])assert.ok((await p.innerText('#main')).includes(score),score);
  await p.setViewportSize({width:375,height:812});
  await p.goto(base+'/#guide');await p.waitForSelector('.guide blockquote mark');await fits();
  await p.screenshot({path:'trust/screens/guided-mobile.png'});

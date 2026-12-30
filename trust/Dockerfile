@@ -9,8 +9,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 TRUST_HOME=/var/lib/specproof
 COPY --from=omega /usr/local/bin/node /usr/local/bin/node
 COPY --from=omega /app/node_modules /app/node_modules
 COPY requirements-lock.txt ./
+COPY submission/install.py submission/install.py
 RUN apt-get update && apt-get install --no-install-recommends -y libgomp1 libstdc++6 && rm -rf /var/lib/apt/lists/* \
-    && pip install --no-cache-dir --no-deps -r requirements-lock.txt && pip check
+    && PIP_NO_CACHE_DIR=1 python -m submission.install
 COPY . ./
 RUN python -m trust.build && useradd -m -u 10001 proof && mkdir -p /var/lib/specproof && chown proof /var/lib/specproof
 USER proof

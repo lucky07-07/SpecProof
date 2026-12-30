@@ -1,5 +1,0 @@
-{"at": 1798548135.4360049, "event": "serving", "port": 8812, "desktop": false}
-{"at": 1798548135.969412, "event": "worker_started", "job": "7c4001aa1da5dfa3742b446c"}
-{"at": 1798548140.799292, "event": "engine_ready", "hosted": false}
-{"at": 1798548145.8139935, "event": "worker_finished", "job": "7c4001aa1da5dfa3742b446c", "state": "done"}
-Container smoke passed 7c4001aa1da5dfa3742b446c {'Color(s)': 'Cyan', 'Pack Quantity': None, 'Page Yield': '2,100'}
