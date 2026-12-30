@@ -1,0 +1,166 @@
+{
+  "scope": "Descriptive replay, fixed comparators, pointwise intervals",
+  "draws": 5000,
+  "seed": 4021,
+  "sha256": "bd72ad1598dc4f89c706459e092c419fff9c0cd3bf113139ff2c19b682bfa979",
+  "cohorts": {
+    "natural": [
+      {
+        "method": "checked",
+        "comparator": "guarded",
+        "delta_f1_pp": -0.16,
+        "interval_95_pp": [
+          -0.81,
+          0.37
+        ],
+        "gained": 1,
+        "lost": 0,
+        "absent_reduction_95_pct": [
+          -500.0,
+          0.0
+        ],
+        "defined_reduction_draws": 3144
+      },
+      {
+        "method": "checked",
+        "comparator": "typed_rules",
+        "delta_f1_pp": -0.16,
+        "interval_95_pp": [
+          -0.81,
+          0.37
+        ],
+        "gained": 1,
+        "lost": 0,
+        "absent_reduction_95_pct": [
+          -500.0,
+          0.0
+        ],
+        "defined_reduction_draws": 3144
+      },
+      {
+        "method": "checked",
+        "comparator": "qwen",
+        "delta_f1_pp": 13.07,
+        "interval_95_pp": [
+          9.42,
+          16.77
+        ],
+        "gained": 35,
+        "lost": 5,
+        "absent_reduction_95_pct": [
+          58.33,
+          100.0
+        ],
+        "defined_reduction_draws": 5000
+      }
+    ],
+    "challenge": [
+      {
+        "method": "checked",
+        "comparator": "guarded",
+        "delta_f1_pp": 0.48,
+        "interval_95_pp": [
+          0.0,
+          1.47
+        ],
+        "gained": 1,
+        "lost": 0,
+        "absent_reduction_95_pct": [
+          0.0,
+          0.0
+        ],
+        "defined_reduction_draws": 3148
+      },
+      {
+        "method": "checked",
+        "comparator": "qwen",
+        "delta_f1_pp": 21.15,
+        "interval_95_pp": [
+          15.61,
+          26.96
+        ],
+        "gained": 11,
+        "lost": 4,
+        "absent_reduction_95_pct": [
+          90.91,
+          100.0
+        ],
+        "defined_reduction_draws": 5000
+      }
+    ],
+    "retrospective": [
+      {
+        "method": "checked",
+        "comparator": "specproof",
+        "delta_f1_pp": -2.59,
+        "interval_95_pp": [
+          -3.38,
+          -1.8
+        ],
+        "gained": 6,
+        "lost": 153,
+        "absent_reduction_95_pct": [
+          26.56,
+          55.36
+        ],
+        "defined_reduction_draws": 5000
+      },
+      {
+        "method": "checked",
+        "comparator": "consensus",
+        "delta_f1_pp": -1.5,
+        "interval_95_pp": [
+          -2.0,
+          -1.0
+        ],
+        "gained": 4,
+        "lost": 50,
+        "absent_reduction_95_pct": [
+          -11.11,
+          0.0
+        ],
+        "defined_reduction_draws": 5000
+      },
+      {
+        "method": "checked",
+        "comparator": "rules",
+        "delta_f1_pp": 14.95,
+        "interval_95_pp": [
+          13.05,
+          16.82
+        ],
+        "gained": 443,
+        "lost": 122,
+        "absent_reduction_95_pct": [
+          66.92,
+          84.06
+        ],
+        "defined_reduction_draws": 5000
+      }
+    ],
+    "titles": [
+      {
+        "method": "checked",
+        "comparator": "segment",
+        "delta_f1_pp": -22.79,
+        "interval_95_pp": [
+          -27.87,
+          -17.93
+        ],
+        "gained": 13,
+        "lost": 176
+      },
+      {
+        "method": "suggestions",
+        "comparator": "segment",
+        "delta_f1_pp": 0.0,
+        "interval_95_pp": [
+          0.0,
+          0.0
+        ],
+        "gained": 0,
+        "lost": 0
+      }
+    ]
+  }
+}

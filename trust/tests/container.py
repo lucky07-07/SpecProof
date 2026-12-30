@@ -1,6 +1,7 @@
 """Pipe this file into the container as the documented smoke test."""
 import json,os,secrets,time,urllib.request,urllib.error,subprocess,sys
 from pathlib import Path
+if os.name!='posix':raise RuntimeError('Run this smoke test inside the Linux image.')
 assert os.getuid()!=0
 assert not Path('trust/state').exists() and not Path('runs').exists()
 key=secrets.token_urlsafe(36)
@@ -23,7 +24,8 @@ try:
     except urllib.error.HTTPError as e:assert e.code==401
     else:raise RuntimeError('Access control failed')
     assert len(call('/api/runs/natural/claims')['products'])==112
-    assert call('/api/guide')['mode']=='recorded'
+    guide=call('/api/guide')
+    assert guide['mode']=='recorded' and len(guide['receipts'])==3
     assert call('/api/transfer')['verified']==60
     doc={'id':'test','input_title':'Elm - Ink Cartridge 2-Pack - Cyan','input_description':'Retail quantity: 8 units. Yields 2,100 pages.',
          'fields':['Color(s)','Pack Quantity','Page Yield'],'claims':{'Color(s)':'Black'}}

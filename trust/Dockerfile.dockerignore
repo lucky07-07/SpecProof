@@ -54,4 +54,6 @@ benchmark/**
 !package.json
 
 !submission/evidence/correction.json
+!submission/evidence/hosted-recheck.json
+!submission/evidence/hosted-final.json
 !submission/install.py

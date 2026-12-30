@@ -45,15 +45,24 @@ export async function mountGuide(root,ui){
  }
  function grades(){
   const tr=saved.trace;
+  const control=saved.control;
+  const role={correction:'First check','hosted-recheck':'Presentation','hosted-final':'Submission'};
+  const traceList=saved.receipts.map(r=>`<li>
+    <a target="_blank" rel="noreferrer noopener" href="https://github.com/lucky07-07/SpecProof/blob/main/submission/evidence/${encodeURIComponent(r.name)}.json">${esc(role[r.name])} ↗</a>
+    <code>${esc(r.trace)}</code><strong>${esc(r.before)} → ${esc(r.after)}</strong>
+    <span>${esc(r.receipt)}</span></li>`).join('');
+  const fixes=control.catalog.review[0].checks.map(c=>`<div><small>${esc(c.field)}</small>${c.draft===c.selected?`<strong>${esc(c.selected)} kept</strong>`:shift(c.draft,c.selected)}</div>`).join('');
   return `${record()}<h1>Did the revised output pass?</h1>
   <p class="gintro">Future AGI graded the two saved glassware outputs. This checks the claims made. It does not measure missing specifications.</p>
   <section class="gsheet"><small>Turing Flash · Grounding recheck</small>
   <div class="gsplit">${Object.entries(saved.grades).map(([k,g])=>`<div><small>${k==='v1'?'Original extraction':'After evidence checks'}</small><h2 class="${g.score===1?'ggood':'gbad'}">${g.status==='measured'?esc(g.score)+' / 1':esc(g.status)}</h2><p>${esc(g.reason||g.error)}</p></div>`).join('')}</div>
   ${line('Recheck · '+saved.receipt,saved.recheck)}</section>
-  ${saved.control?`<section class="gsheet"><small>Recorded control · Ink cartridge · Hosted evaluation</small>
-  <h2>${saved.control.review.before_grounding.score} / 1 → ${saved.control.after.grounding.score} / 1</h2>
-  <p>${esc(saved.control.review.before_grounding.reason)}</p><p>${esc(saved.control.after.grounding.reason)}</p>
-  ${detail('Inspect the correction and recovery',line('Provider receipt',saved.control.receipt)+line('Trace ID',saved.control.trace)+saved.control.events.map(s=>line(s.step,s.detail)).join(''))}</section>`:''}
+  <section class="gsheet"><small>Constructed cartridge · Separate hosted evaluation</small>
+  <h2>Grounding score <span class="gbad">${esc(control.review.before_grounding.score)} / 1</span> → <span class="ggood">${esc(control.after.grounding.score)} / 1</span></h2>
+  <div class="gchanges">${fixes}</div>
+  ${detail('Read both evaluator explanations',`<p><b>Before</b> · ${esc(control.review.before_grounding.reason)}</p><p><b>After</b> · ${esc(control.after.grounding.reason)}</p>`)}
+  ${detail('Inspect the correction and recovery',line('Provider receipt',control.receipt)+line('Trace ID',control.trace)+control.events.map(s=>line(s.step,s.detail)).join(''))}
+  ${detail('Compare hosted receipts',`<p>These are separate runs on the same supplier record. The scores above come from the submission run. Each link opens a saved evaluator response and restart log.</p><ul class="greceipts">${traceList}</ul>`)}</section>
   <section class="gsheet"><small>Separate Omega trace · ${esc(tr.service)}</small>
   <p>${tr.spans.length} saved spans, including ${tr.spans.filter(x=>x.name==='specproof.stage').length} staging attempts. The next step runs locally on your own input.</p>
   ${detail('Inspect the hosted spans',line('Trace ID',tr.trace)+tr.spans.map(s=>line(s.name,s.start_time)).join(''))}</section>`

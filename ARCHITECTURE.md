@@ -32,4 +32,6 @@ flowchart TD
 
 **Export boundary.** [The final gate](trust/catalog.py) checks required fields, active commit, grades, evidence revision, quote offsets and withdrawal. The source-checked values endpoint can include partial products. Only the feed endpoint represents complete ready records. It returns a conflict when none qualify. This service has no storefront publisher.
 
+Live export requires a measured initial check, passing regression and post-correction checks, plus measured schema, readback and evidence results. A failed initial check can start a correction. A missing check, stale passing score with error status, duplicate field or incomplete quotation holds the row. Historical fixtures can be inspected but cannot enter the live feed.
+
 See [OpenAPI](trust/docs/openapi.json) and [the measured example](submission/evidence/film.json).

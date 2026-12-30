@@ -10,7 +10,7 @@ The script creates a private project virtual environment, installs the pinned QA
 
 ## Use a trusted local workstation
 
-- Leave keys unset for local SDK checks. Review the two recorded hosted results in Guided demo. A recorded receipt cannot grade new data.
+- Leave keys unset for local SDK checks. In **Guided demo → Future AGI**, expand **Compare hosted receipts** to inspect the three runs on the same cartridge. They are separate from the glassware recheck. A recorded receipt cannot grade new data.
 - For live hosted evaluations set `FI_API_KEY` and `FI_SECRET_KEY` in the parent environment or add `-Keys C:\private\specproof` with two text files named `apikey.env` and `secretkey.env`, each containing only its own value. Keep these outside the repository. In Playground enable hosted evaluation only for data approved for external processing. The first listing is sampled. Third-party charges may apply.
 - Desktop mode grants this machine's browser access without a password. Use a private machine, never forward the port and never expose it through a tunnel. For service mode see [deployment](DEPLOY.md).
 - If upstream research downloads fail, acquire the three exact WDC files through the [official source](ATTRIBUTION.md) and run `.\.venv\Scripts\python.exe -m submission.restore --from-dir C:\private\wdc` before restarting. The script rejects changed files.

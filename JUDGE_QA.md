@@ -31,3 +31,11 @@ Readback checks the stored revision, exact source span and requested fields inde
 **What did you measure financially?**
 
 No human time or savings were measured. Use the calculator to enter review minutes, volume and costs. It can produce a negative result. A reviewer should measure actual labor on their catalog before making a purchasing decision.
+
+**Why do the video and the slides show different cartridge numbers?**
+
+The local restart challenge corrects 832 to 1,885 pages. The separate hosted evaluation corrects 920 to 1,240 pages. [Compare the recorded jobs](EVIDENCE_INDEX.md) by trace ID and job ID. Repeating one control tests repeatability on that input only.
+
+**What would fail a release check?**
+
+Try changing “2-Pack” to “8 units” in just one place. A conflict should hold that item. A missing evaluation, failed readback or incomplete source quote should also keep it out of the ready feed. The full audit still shows the exception. The [matched comparisons](BENCHMARK_RESULTS.md) show how much coverage strict checks can cost.

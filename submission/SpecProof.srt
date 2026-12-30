@@ -4,7 +4,7 @@ What flavor is a rocks glass?
 
 2
 00:00:02,644 --> 00:00:07,348
-A catalog extractor answered, Fashioned Anchor Fashioned.
+A catalog extractor answered “Fashioned Anchor Fashioned.”
 
 3
 00:00:07,348 --> 00:00:12,942
@@ -16,17 +16,17 @@ SpecProof kept that claim out of the flavor field.
 
 5
 00:00:16,750 --> 00:00:25,854
-It can also restore a missing zero. And when a proposed correction would
-change a supported drive code, it leaves the code alone.
+It can also restore a missing zero. And when a proposed correction
+would change a supported drive code, it leaves the code alone.
 
 6
 00:00:25,854 --> 00:00:30,997
-Here, Future A G I checked both versions of the glassware record.
+Here, Future AGI checked both versions of the glassware record.
 
 7
 00:00:30,997 --> 00:00:38,335
-In a separate hosted test, the evaluator caught an incorrect color and a
-printer model mistaken for page yield.
+In a separate hosted test, the evaluator caught an incorrect color and
+a printer model mistaken for page yield.
 
 8
 00:00:38,335 --> 00:00:43,054
@@ -34,12 +34,12 @@ SpecProof checked the source again and passed the second evaluation.
 
 9
 00:00:43,054 --> 00:00:48,878
-Here's our recorded local challenge. You can change any of these inputs.
+Here's our recorded local challenge. You can change any of these
+inputs.
 
 10
 00:00:48,878 --> 00:00:56,441
-The supplier says cyan and eighteen hundred eighty five pages. The draft
-says black and eight thirty two.
+The supplier says cyan and 1,885 pages. The draft says black and 832.
 
 11
 00:00:56,441 --> 00:01:00,625
@@ -69,8 +69,7 @@ saved step and checked all three records. Zero duplicates.
 
 17
 00:01:32,527 --> 00:01:38,171
-Look at the page yield. Eight thirty two belongs to the compatible
-printer.
+Look at the page yield. 832 belongs to the compatible printer.
 
 18
 00:01:38,171 --> 00:01:42,725
@@ -83,21 +82,18 @@ storefront.
 
 20
 00:01:48,653 --> 00:02:00,386
-We replayed our original tests. On one hundred twelve natural listings,
-field F one was ninety seven point three nine percent. Guarded rules
-narrowly led.
+We replayed our original tests. On 112 natural listings, field F1 was
+97.39%. Guarded rules narrowly led.
 
 21
 00:02:00,386 --> 00:02:11,034
-On forty eight altered listings, absent field errors fell from thirty
-eight with raw Qwen to one. That's a ninety seven point three seven
-percent reduction.
+On 48 altered listings, absent field errors fell from 38 with raw Qwen
+to 1. That’s a 97.37% reduction.
 
 22
 00:02:11,034 --> 00:02:22,086
-On four hundred fifty short titles, simple rules won. We kept their
-suggestions for review. Matching their score on replay is no independent
-win.
+On 450 short titles, simple rules won. We kept their suggestions for
+review. Matching their score on replay is no independent win.
 
 23
 00:02:22,086 --> 00:02:26,795
@@ -105,5 +101,5 @@ The stricter checks improved precision but left many fields blank.
 
 24
 00:02:26,795 --> 00:02:34,423
-Give SpecProof a listing. Interrupt the job. Inspect the evidence behind
-every decision.
+Give SpecProof a listing. Interrupt the job. Inspect the evidence
+behind every decision.

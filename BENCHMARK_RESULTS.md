@@ -13,6 +13,23 @@ We ran the serving extractor, local correction and verification on the original 
 
 [Field outcomes](benchmark/matched-fields.jsonl) · [All competitors, correct values, losses, false fills, precision, recall and coverage](benchmark/matched.json) · [Current file hashes](benchmark/matched-lock.json) · [Replay code](benchmark/compare.py)
 
+### How certain are the differences?
+
+These **descriptive** intervals use the same outcomes as the table above. We drew 5,000 paired bootstrap samples within each cohort, keeping each product's fields together. Positive differences favor the checked output. Gains and losses count field matches on individual rows. We calculated differences before rounding.
+
+| Checked output compared with | F1 difference in points | 95% interval | Matches gained | Matches lost |
+| --- | ---: | ---: | ---: | ---: |
+| Natural listings vs. guarded rules | −0.16 | −0.81 to +0.37 | 1 | 0 |
+| Controlled stress vs. guarded rules | +0.48 | 0.00 to +1.47 | 1 | 0 |
+| Controlled stress vs. raw Qwen | +21.15 | +15.61 to +26.96 | 11 | 4 |
+| WDC vs. original extractor | −2.59 | −3.38 to −1.80 | 6 | 153 |
+| WDC vs. historical hybrid | −1.50 | −2.00 to −1.00 | 4 | 50 |
+| Short titles vs. title and color rules | −22.79 | −27.87 to −17.93 | 13 | 176 |
+
+Guarded rules had fewer false fills on natural listings despite one fewer correct match. On stress cases, the relative reduction in absent-field fills against raw Qwen was 97.37% (pointwise interval 90.91% to 100%). Against guarded rules the reduction was zero. On WDC even the historical hybrid had one fewer absent fill than current checks. The added safeguards cost useful information.
+
+The comparisons use fixed baselines selected after seeing the results. They do not correct for multiple comparisons, possible dependence between related variants or selection bias. None establishes a general advantage over rules. The original, frozen title study below reselected the best rule in each resample. That distinction accounts for slightly different estimates. Reproduce these additional intervals with `python -m benchmark.paired` using the [public field codes](benchmark/matched-fields.jsonl). The [paired results](benchmark/paired.json) include the input digest, seed and additional comparators.
+
 ### What the two historical percentages mean
 
 **97.39% F1** was the original hybrid result on 112 natural Best Buy listings. The current local checks reproduced the counts on the same data. Brand, color, stock number, pack quantity and page yield account for 292 present and 268 absent fields. There were 280 correct fills, 3 fills against an absent reference, 0 wrong present values and 12 misses. Precision was 98.94% and recall 95.89%. Guarded rules alone got 279 right with just 1 absent fill. Removing the evidence lock reached 97.56% on this set, but removes a required protection against harmful edits.

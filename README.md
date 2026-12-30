@@ -26,17 +26,28 @@ On the original 112 Best Buy listings the checked pipeline reproduced **97.39% f
 
 The [matched replay](BENCHMARK_RESULTS.md) keeps suggestions separate from checked fields. On 450 already-scored titles we adopted the strongest simple title rule for review, matching its 43.62% F1 in replay. On 354 WDC products the earlier extractor had higher F1, 87.91% versus 85.31% checked, but made 56 absent fills versus 33. No universal accuracy win is claimed.
 
-[Inspect the new hosted trace and recovery](submission/evidence/hosted-final.json) · [See the dashboard](trust/screens/lab.png)
+[Compare the three trace receipts](EVIDENCE_INDEX.md) · [Review paired intervals](BENCHMARK_RESULTS.md#how-certain-are-the-differences) · [See the dashboard](trust/screens/lab.png)
 
 ## Why use an agent?
 
 A simple title rule was the best extractor on our held-out study. Use that evidence when choosing an extractor. SpecProof addresses the next job. It separates suggestions from releasable claims, preserves a supplier revision across a worker failure and shows exactly why a product was held. These controls could also wrap another extractor.
 
 - On the [filmed run](submission/evidence/film.json), one of three constructed records qualified for export. A conflicting count and an incomplete listing were held. Omega resumed after the write with zero duplicate rows.
-- In a [separate hosted control](submission/evidence/correction.json), Future AGI graded the draft 0/1 and the corrected output 1/1. The returned trace ID was confirmed. Local checks and recorded evidence have separate labels.
+- In a [separate hosted control](submission/evidence/hosted-final.json), Future AGI graded the draft 0/1 and the corrected output 1/1. Three recorded runs of that cartridge have separate, confirmed trace IDs. In Guided demo, choose **Future AGI → Compare hosted receipts** to inspect each one.
 - In the original frozen study on 450 held-out US titles, title and color rules scored **43.62% F1**, SpecProof proposals **43.06%** and source-checked fields **20.82%**. Source checks increased precision to 54.62% at 22.83% coverage. No extraction win was established. [Full results and uncertainty](BENCHMARK_RESULTS.md)
 
 The review-time calculator uses your assumptions. There are no measured customer savings, independent human review times or storefront writes.
+
+## What to inspect in three minutes
+
+| In the workspace | What to look for |
+| --- | --- |
+| Guided demo → The claim | A quotation about a rocks glass can be accurate while its association with flavor is false. |
+| Future AGI | Compare the failed and corrected cartridge grades. Open the linked receipts for the repeated checks. |
+| Live catalog | Change the yield and interrupt the write. Compare worker IDs, the number of staged rows and the downloaded record. |
+| Research lab | Compare guarded rules with the learned suggestions and see how many fields the source check withheld. |
+
+The [recorded walkthrough](DEMO_SCRIPT.md) shortens waits. Cold starts and live retries can take longer than three minutes.
 
 ## Submission
 

@@ -20,6 +20,15 @@ async function research(){
 }
 try {
  if(process.argv.includes('--research-only'))await research();
+ else if(process.argv.includes('--receipts-only')){
+  await p.goto(url+'/#guide');await p.waitForSelector('.guide mark');await act(2);
+  const summary=p.getByText('Compare hosted receipts');
+  await summary.click();await center(p.locator('.gchanges'),130);
+  assert.equal(await p.locator('.greceipts a').count(),3);
+  await shot('receipts');
+  await p.setViewportSize({width:375,height:812});await center(p.locator('.gchanges'),110);
+  await shot('receipts-mobile');
+ }
  else {
  await p.goto(url+'/#guide');await p.waitForSelector('.guide mark');
  await shot('glass');
@@ -27,6 +36,7 @@ try {
  await act(1);await p.getByText('Compare the proposed change').click();await shot('repair');
  await act(2);await shot('grade');
  const receipt=p.getByText('Inspect the correction and recovery');await receipt.click();await center(receipt,295);await shot('hosted');
+ await receipt.click();await p.getByText('Compare hosted receipts').click();await center(p.locator('.gchanges'),130);await shot('receipts');
  await act(3);await shot('form');
  await p.fill('[name=title]','Summit - Ink Cartridge 2-Pack - Cyan');
  await p.fill('[name=description]','Yields up to 1,885 pages. Compatible with printer RT-832.');

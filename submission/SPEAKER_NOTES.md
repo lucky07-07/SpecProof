@@ -34,7 +34,7 @@ We stopped the Omega worker just after the database write, before it could ackno
 
 We tested a different cartridge with Future AGI. Its hosted evaluator flagged a black cartridge and a yield of nine hundred and twenty pages. The agent checked the supplier text again. Cyan and twelve hundred and forty pages passed the second evaluation. The trace records both checks.
 
-*Reference for questions.* Two runs of the same constructed control earned confirmed receipts. Turing Flash judges grounding of emitted claims. It cannot establish completeness.
+*Reference for questions.* This is the second of three confirmed runs on the same constructed cartridge. Compare the three receipts in Guided demo under Future AGI. Turing Flash judges grounding of emitted claims. It cannot establish completeness.
 
 ## 7. Field scores · 1:49–2:16
 

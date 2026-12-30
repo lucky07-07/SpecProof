@@ -17,6 +17,15 @@ try{
  await p.screenshot({path:'trust/screens/guided.png'});
  await act(1);assert.match(await p.innerText('#gcontent'),/S3500015/);
  await act(2);assert.match(await p.innerText('#gcontent'),/0 \/ 1[\s\S]*1 \/ 1/);
+ await p.getByText('Compare hosted receipts').click();
+ const traceLinks=p.locator('.greceipts a');
+ assert.equal(await traceLinks.count(),3);
+ assert.ok((await traceLinks.last().getAttribute('href')).endsWith('/hosted-final.json'));
+ const controls=await (await p.request.get(base+'/api/guide')).json();
+ assert.match(await p.innerText('.greceipts'),new RegExp(controls.control.trace));
+ for(const row of controls.control.catalog.review[0].checks)assert.ok((await p.innerText('.gchanges')).includes(row.selected));
+ await p.setViewportSize({width:360,height:800});await fits();
+ await p.setViewportSize({width:1280,height:850});await fits();
  await act(3);
  await fill('claims','{');await p.click('#demoForm button.primary');
  await p.waitForSelector('#demofail:not(:empty)');

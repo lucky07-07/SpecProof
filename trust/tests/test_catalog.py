@@ -2,6 +2,7 @@
 import json, unittest
 from pathlib import Path
 from collections import Counter
+from unittest.mock import patch
 from trust.catalog import candidate, catalog, guide
 from trust.store import Conflict
 
@@ -20,6 +21,7 @@ class CatalogTest(unittest.TestCase):
     def test_active(self):
         review,row=candidate(self.p)
         self.assertFalse(review['reasons'])
+        assert row is not None
         self.assertEqual(set(row['attributes']),set(self.p['source']['fields']))
         self.assertEqual(row['commit'],self.p['journal'][-1]['link'])
 
@@ -45,6 +47,42 @@ class CatalogTest(unittest.TestCase):
     def test_withdrawal(self):
         self.p['withdrawn']=True
         self.assertIsNone(candidate(self.p)[1])
+
+    def test_live_export_requires_complete_measured_review(self):
+        run=dict(state='done',verified_items=1,total=1,duplicates=0,hosted=False)
+        with patch('trust.catalog.status',return_value=run), patch('trust.catalog.products',return_value=[self.p]):
+            for missing in ('preflight','postflight','regression',None):
+                self.p['review']={k:dict(score=int(k!='preflight'),status='measured')
+                                  for k in ('preflight','postflight','regression') if k!=missing}
+                with self.subTest(missing=missing):
+                    ready=catalog(None,'live')['ready']
+                    assert isinstance(ready,list)
+                    self.assertEqual(len(ready),int(missing is None))
+            self.p['review']['postflight']['status']='error'
+            self.assertFalse(catalog(None,'live')['ready'])
+            self.p['review']={}
+            self.assertFalse(catalog(None,'live')['ready'])
+
+    def test_incomplete_quote_or_failed_measurement_holds_item(self):
+        self.p['assessments']['readback']['status']='error'
+        self.assertIsNone(candidate(self.p)[1])
+        self.p['assessments']['readback']['status']='measured'
+        del self.p['fields'][0]['detail']['evidence']['end']
+        self.assertIsNone(candidate(self.p)[1])
+
+    def test_guide_links_each_hosted_repeat_to_its_own_receipt(self):
+        g=guide()
+        receipts=g['receipts']
+        self.assertEqual(len({r['trace'] for r in receipts}),3)
+        self.assertEqual(g['control']['trace'],receipts[-1]['trace'])
+        for item in receipts:
+            actual=read('submission/evidence/'+item['name']+'.json')
+            self.assertEqual(item['trace'],actual['trace'])
+            self.assertEqual(item['revision'],actual['catalog']['ready'][0]['source_revision'])
+            self.assertEqual(item['before'],actual['review']['before_grounding']['score'])
+            self.assertEqual(item['after'],actual['after']['grounding']['score'])
+            self.assertEqual((item['commits'],item['duplicates']),(1,0))
+        self.assertEqual(len({r['revision'] for r in receipts}),1)
 
     def test_no_historical_feed(self):
         with self.assertRaises(Conflict):catalog(None,'natural')

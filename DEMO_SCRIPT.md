@@ -17,7 +17,7 @@ Allow for variable startup and queue time. Preinstall and start the service befo
 
 ## Recreate the recording
 
-A separate Windows machine needs Chrome, FFmpeg with libass, Windows speech synthesis and the browser dependencies in [Quickstart](QUICKSTART.md). Start the desktop app and set SP_URL to its exact origin. Use a dedicated state directory with synthetic inputs. Capture creates a fresh live job and verifies the download.
+A separate Windows machine needs Chrome, FFmpeg with libass, Poppler's `pdftoppm`, Windows speech synthesis and the browser dependencies in [Quickstart](QUICKSTART.md). Start the desktop app and set SP_URL to its exact origin. Use a dedicated state directory with synthetic inputs. Capture creates a fresh live job and verifies the download.
 
 ```powershell
 $env:SP_URL='http://127.0.0.1:8812'
@@ -26,4 +26,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File submission/narrate.ps1
 .\.venv\Scripts\python.exe -m submission.render
 ```
 
-The narration describes the published recording. Check actual elapsed time, outcomes and receipt against a new capture and revise the script if they differ.
+The 2:34 film combines real UI captures, the released slides, synthetic narration and captions. The local job, hosted control and benchmarks are separate. The edit shortens waits. The slide with the evaluator quotation uses the presentation receipt. The next screen shows all three receipts for that same input. The final download belongs to the filmed local run. Check elapsed time, worker IDs, outcomes and receipt against a new capture before reusing the narration or slide illustrations.

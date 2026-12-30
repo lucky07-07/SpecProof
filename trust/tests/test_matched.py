@@ -6,6 +6,18 @@ from trust.pipeline import review_proposals, allowed, segment
 from benchmark.compare import score
 
 class MatchedTests(unittest.TestCase):
+    def test_paired_intervals_reproduce(self):
+        from benchmark.paired import report
+        result=report()
+        self.assertEqual(result,json.loads(Path('benchmark/paired.json').read_bytes()))
+        scored=json.loads(Path('benchmark/matched.json').read_bytes())
+        for split,comparisons in result['cohorts'].items():
+            scores=scored[split]['methods']
+            for r in comparisons:
+                a,b=scores[r['method']],scores[r['comparator']]
+                self.assertEqual(r['gained']-r['lost'],a['correct']-b['correct'])
+                self.assertAlmostEqual(r['delta_f1_pp'],a['f1']-b['f1'],delta=.011)
+
     def test_comparison_recounts(self):
         summary=json.loads(Path('benchmark/matched.json').read_bytes())
         with Path('benchmark/matched-fields.jsonl').open() as file:
